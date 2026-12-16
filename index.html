@@ -317,6 +317,7 @@ h2{font-weight:900;font-size:18px;text-transform:uppercase;letter-spacing:-.3px;
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .rlist{display:flex;flex-direction:column;margin-top:22px;max-width:720px}
 #sq::-webkit-search-cancel-button{-webkit-appearance:none;display:none}@media(max-width:760px){#msearch #sq::-webkit-search-cancel-button{-webkit-appearance:searchfield-cancel-button;display:block}}
+.sflash{animation:sflash 1.6s ease}@keyframes sflash{0%,40%{background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:6px}100%{background:transparent}}
 .rdate{font-size:12px;color:var(--muted);white-space:nowrap;flex:none}
 .clipnew{padding:14px;margin-bottom:16px}.clipnew textarea{width:100%;min-height:110px;resize:vertical;border:0;background:transparent;font:inherit;color:var(--ink);outline:none;line-height:1.55;box-sizing:border-box}
 .cliplist{display:flex;flex-direction:column;gap:12px}.clip{padding:14px 16px}.cliphd{display:flex;align-items:center;gap:8px;margin-bottom:8px}.cliptx{white-space:pre-wrap;word-break:break-word;line-height:1.55;user-select:text}
@@ -706,10 +707,13 @@ function hubFind(ks,name,icon){const q=Q(),has=t=>(t||'').toLowerCase().includes
   return res.length?`<div class="hub">${res.slice(0,60).join('')}</div>`:`<div class="empty pe">Nothing found in ${esc(hubG)}.</div>`}
 $('#tabbar').addEventListener('click',e=>{if(e.target.closest('#tbsearch'))return tbSearch();const b=e.target.closest('.tb');if(!b)return;const t=b.dataset.tab;
   if(t==='settings')return go('settings');
-  // tab grup: kalau lagi di grup itu, balik ke daftarnya; kalau dari grup lain, buka halaman terakhir di grup itu
-  if(b.classList.contains('on'))return goHub(t);
-  lastIn[t]?go(lastIn[t]):goHub(t)});
-function tbSearch(){const b=$('#tbsearch');if(b.classList.contains('off'))return;srch.open[SK()]?closeSearch():openSearch()}
+  // tab grup selalu buka daftar halaman di grup itu
+  goHub(t)});
+// search di tab bar: di Settings nyari isi Settings, di tempat lain nyari halaman-halaman di grup yang lagi aktif
+function tbSearch(){if(S.page==='settings')return srch.open.settings?closeSearch():openSearch();
+  const g=S.page==='hub'?hubG:grpOf(S.page)||hubG;
+  if(S.page!=='hub'||hubG!==g){hubG=g;srch.q.hub='';srch.open.hub=true;go('hub');return}
+  srch.open.hub?closeSearch():openSearch()}
 
 /* ---------- pages ---------- */
 const M=$('#main');
@@ -772,7 +776,7 @@ function mobSearch(){const tb=$('#tbsearch');if(!tb)return;let box=$('#msearch')
   if(!MOB.matches){box?.replaceChildren();return}
   if(!box){box=document.createElement('div');box.id='msearch';document.body.append(box)}
   const has=!!M.querySelector('#sbtn,.sbar'),bar=M.querySelector('.sbar'),fn=[...M.querySelectorAll('.fnav')];
-  tb.classList.toggle('off',!has);tb.classList.toggle('on',!!bar);box.replaceChildren();
+  tb.classList.remove('off');tb.classList.toggle('on',!!bar);box.replaceChildren();
   document.body.classList.toggle('msrch',!!bar);
   if(bar){const c=document.createElement('button');c.className='mcancel';c.title='Close search';c.setAttribute('aria-label','Close search');c.innerHTML=ic('x');c.onmousedown=e=>e.preventDefault();c.onclick=closeSearch;box.append(...fn,bar,c);focusSearch();vvFit()}}
 // search bar nempel di atas keyboard HP
@@ -2255,8 +2259,18 @@ function privWire(){const re=()=>{const y=M.scrollTop;pSettings();M.scrollTop=y}
   M.querySelectorAll('[data-edsave]').forEach(b=>b.onclick=async()=>{clearTimeout(pvT);await privSave();eduEdit=null;toast('Saved');re()});
   M.querySelectorAll('[data-pv]').forEach(i=>i[i.tagName==='SELECT'?'onchange':'oninput']=()=>{const k=i.dataset.pv,was=PRIV.data.country;PRIV.data[k]=i.value.trim();if(k==='country'&&((was||'ID')==='ID')!==((i.value||'ID')==='ID')){PRIV.data.region='';privSoon();return re()}privSoon()});
   M.querySelectorAll('[data-ed]').forEach(i=>i.oninput=()=>{const e=PRIV.data.edu=PRIV.data.edu||{},o=e[i.dataset.ed]=e[i.dataset.ed]||{};o[i.dataset.f]=i.value.trim();privSoon()})}
+// search isi Settings: nyari judul bagian, nama kolom, dan pilihan di semua tab Settings
+const STN={profil:'Profile',edu:'Education',tampilan:'Appearance',app:'Apps',data:'Data',about:'About'};
+function setFind(){const q=Q(),st=M.querySelector('.stabs');if(!q||!st)return;const res=[];
+  st.querySelectorAll('section[data-sec]').forEach(sec=>sec.querySelectorAll('h2,label').forEach(el=>{const t=el.textContent.trim();if(t&&t.toLowerCase().includes(q)&&t.length<80)res.push([sec.dataset.sec,t,el])}));
+  st.style.display='none';const box=document.createElement('div');box.className='hub';box.style.maxWidth='460px';
+  box.innerHTML=res.length?res.slice(0,40).map(([sec,t],i)=>`<div class="hi" data-sf="${i}"><span style="min-width:0"><b style="display:block;font-weight:600">${esc(t)}</b><span class="muted" style="font-size:12px">${STN[sec]||sec}</span></span><span class="chev" style="margin-left:auto">${ic('right')}</span></div>`).join(''):'<div class="empty pe">Nothing found in Settings.</div>';
+  st.before(box);
+  box.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{const [sec,t]=res[+b.dataset.sf];srch.open.settings=false;srch.q.settings='';setTab=sec;render();
+    const el=[...M.querySelectorAll(`section[data-sec="${sec}"] h2,section[data-sec="${sec}"] label`)].find(x=>x.textContent.trim()===t);
+    if(el){el.scrollIntoView({block:'center'});el.classList.add('sflash');setTimeout(()=>el.classList.remove('sflash'),1600)}})}
 function pSettings(){if(PRIV.key&&S.me.name){if(!PRIV.data.name)PRIV.data.name=S.me.name;delete S.me.name;privSoon();save()}if(PRIV.key&&PRIV.data.user!==undefined){if(!S.me.user)S.me.user=PRIV.data.user;delete PRIV.data.user;privSoon();save()}
-  M.innerHTML=head('','Settings')+`<div class="row">${[['profil','notes','Profile'],['edu','grad','Education'],['tampilan','sun','Appearance'],['app','play','Apps'],['data','down','Data'],['about','info','About']].map(([v,i,l])=>`<button class="opt ${setTab===v?'on':''}" data-st="${v}">${ic(i)} ${l}</button>`).join('')}</div>
+  M.innerHTML=head('','Settings')+`<div class="row">${[['profil','notes','Profile'],['edu','grad','Education'],['tampilan','sun','Appearance'],['app','play','Apps'],['data','down','Data'],['about','info','About']].map(([v,i,l])=>`<button class="opt ${setTab===v?'on':''}" data-st="${v}">${ic(i)} ${l}</button>`).join('')}<span style="margin-left:auto;display:flex;gap:8px">${sbox()}</span></div>
     <div class="stabs" data-on="${setTab}" style="max-width:460px"><section data-sec="profil">
     <h2>Profile</h2><label>Username</label><input id="su" value="${esc(S.me.user||'')}" autocomplete="off"><label>Class</label><input id="sk" value="${esc(S.me.kelas)}" placeholder="TI 3A"><div class="muted" id="skh" style="margin-top:6px">${/\d/.test(S.me.kelas||'')?`Courses will open on semester ${S.sem||3}.`:''}</div>
     <label>City</label><select id="scity"><option>${esc(cityLbl(sholatCfg().mqName||sholatCfg().city||'')||'Choose city')}</option></select>
@@ -2311,6 +2325,7 @@ function pSettings(){if(PRIV.key&&S.me.name){if(!PRIV.data.name)PRIV.data.name=S
   cacheSize().then(n=>{const e=$('#cst');if(e&&n!=null)e.textContent=`Cache ${mbS(n)} MB: online search results, posters and fonts that were downloaded. Your data and covers are not deleted.`});
   $('#clc').onclick=async()=>{const n=await clearCache();toast(`Cache cleared${n?`, ${mbS(n)} MB freed`:''}`);pSettings()};
   M.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{setTab=b.dataset.st;M.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b));M.querySelector('.stabs').dataset.on=setTab;M.scrollTop=0});
+  setFind();
   const pr=()=>{S.me={...S.me,user:$('#su').value.trim(),kelas:$('#sk').value.trim(),agama:$('#sa').value};const sm=S.me.kelas.match(/\d+/);if(sm&&+sm[0]>=1&&+sm[0]<=14)S.sem=+sm[0];const h=$('#skh');if(h)h.textContent=sm?`Courses will open on semester ${S.sem}.`:'';save();renderNav()};privWire();const sc=$('#scity');sc.onmousedown=e=>e.preventDefault();sc.onkeydown=e=>{if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();sc.click()}};sc.onclick=()=>pickCity(()=>{const y=M.scrollTop;pSettings();M.scrollTop=y});$('#su').oninput=pr;$('#sk').oninput=pr;$('#sa').onchange=pr;$('#stm').oninput=e=>{S.tmdb=e.target.value.trim();save();clearTimeout(window.__pvT);if(S.tmdb.length>20)window.__pvT=setTimeout(()=>{['movies','series'].forEach(c=>(S[c]||[]).forEach(x=>delete x.pvTried));posterQueue()},1500)};$('#smu').onchange=e=>{S.musicApp=e.target.value;save()};$('#swa').onchange=e=>{S.watchApp=e.target.value;save()};$('#srd').onchange=e=>{S.readApp=e.target.value;save()};$('#sbd').oninput=e=>{S.bookDir=e.target.value.trim();save()};
   M.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{if((S.lang||'en')===b.dataset.lang)return;S.lang=b.dataset.lang;save();location.reload()});
   M.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();pSettings()});
