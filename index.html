@@ -2183,7 +2183,7 @@ async function syEnc(t,pw){const salt=crypto.getRandomValues(new Uint8Array(16))
   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await syKey(pw,salt),await gz(t));return JSON.stringify({v:1,salt:b64e(salt),iv:b64e(iv),ct:b64e(new Uint8Array(ct))})}
 async function syDec(t,pw){const o=JSON.parse(t);return ungz(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(o.iv)},await syKey(pw,b64d(o.salt)),b64d(o.ct)))}
 async function gh(c,path,opt={}){const r=await fetch('https://api.github.com'+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+c.tok,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
-  if(r.status===401)throw new Error('token');if(!r.ok)throw new Error('http '+r.status);return r.json()}
+  if(r.status===401)throw new Error('token');if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;e.scopes=r.headers.get('x-oauth-scopes');throw e}return r.json()}
 async function syFind(c){for(let p=1;p<=10;p++){const l=await gh(c,`/gists?per_page=100&page=${p}`);const g=l.find(x=>x.description==='persona-sync'&&x.files?.[GFILE]);if(g)return g.id;if(l.length<100)break}return null}
 async function syRead(c){const g=await gh(c,'/gists/'+c.gid),f=g.files?.[GFILE];if(!f)return null;
   const txt=f.truncated?await (await fetch(f.raw_url,{cache:'no-store'})).text():f.content;return JSON.parse(await syDec(txt,c.pw))}
@@ -2198,13 +2198,19 @@ function syApply(p){syApplying=true;try{S=Object.assign({},blank,JSON.parse(p.d)
 async function syPull(force){const c=syncCfg();if(!c?.gid||!net()||syBusy)return;syBusy=true;let p=null;
   try{p=await syRead(c);setSync({...syncCfg(),err:''})}catch(e){setSync({...syncCfg(),err:e.message==='token'?'token':e.name==='OperationError'?'pw':'net'})}finally{syBusy=false}
   if(p&&(force||p.t>localT())){syApply(p);setSync({...syncCfg(),rt:p.t,last:Date.now()});toast('Synced from cloud')}else if(p&&localT()>p.t)await syPush();else if(p)setSync({...syncCfg(),last:Date.now()});syStat()}
+// alasan gagal connect yang jelas, biar tau harus benerin apa
+function syWhy(e){const st=e.status;
+  if(e.message==='token')return 'GitHub rejected this token (401).\n\nThe token is wrong, expired, or was deleted. Make a new one and paste it again. Check there is no space at the start or end.';
+  if(st===403||st===404)return `This token can't use Gists (${st}).\n\nClassic token: tick the "gist" scope.\nFine-grained token: Account permissions > Gists > Read and write.\n\nThen paste the new token again.`;
+  if(e instanceof TypeError)return 'Couldn’t reach GitHub. Check your internet, VPN, or content blocker, then try again.';
+  return 'Couldn’t connect to GitHub ('+(e.message||'unknown error')+'). Try again.'}
 async function syConnect(tok,pw){const c={tok:tok.trim(),pw};if(!c.tok||pw.length<6)return toast('Enter your token and a sync password (6+ characters)');
   if(!net())return toast(offMsg());toast('Connecting…');
   try{c.gid=await syFind(c);
     if(c.gid){let p;try{p=await syRead(c)}catch(e){return toast(e.name==='OperationError'?'Wrong sync password':'Couldn’t read cloud data')}
       setSync(c);if(p&&confirm(`Cloud data found (saved ${new Date(p.t).toLocaleString(LOC())}). Replace this device’s data with it?\n\nCancel keeps this device’s data and uploads it instead.`)){syApply(p);setSync({...c,rt:p.t,last:Date.now()});toast('Synced from cloud')}else await syPush()}
     else{const g=await gh(c,'/gists',{method:'POST',body:JSON.stringify({description:'persona-sync',public:false,files:{[GFILE]:{content:'{}'}}})});c.gid=g.id;setSync(c);await syPush();toast('Cloud sync is on')}}
-  catch(e){toast(e.message==='token'?'GitHub token was rejected. Check it has the gist permission.':'Couldn’t connect. Try again.')}
+  catch(e){alert(syWhy(e))}
   if(S.page==='settings')render()}
 function syStat(){const el=$('#syst'),c=syncCfg();if(!el||!c?.gid)return;
   el.textContent=c.err==='token'?'GitHub token was rejected. Disconnect and connect again with a new token.':c.err==='pw'?'Wrong sync password. Disconnect and connect again.':c.err==='net'?'Last sync failed, will retry.':c.last?'Last synced '+new Date(c.last).toLocaleString(LOC()):'Not synced yet'}
