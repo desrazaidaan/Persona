@@ -785,6 +785,9 @@ function mobHead(){if(!MOB.matches)return;const h=M.querySelector('.nhead>h1, :s
   const row=h.nextElementSibling;const w=document.createElement('div');w.className='h1row';h.before(w);w.append(h);
   // tombol back jadi panah besar di kiri judul, tulisan nama grup di atasnya ilang
   const bk=w.parentElement.querySelector(':scope>.back');if(bk){bk.innerHTML=ic('left');bk.setAttribute('aria-label','Back');w.prepend(bk)}
+  // back naik satu tingkat: tutup detail film dulu, lalu item yang kebuka (playlist, catatan, dll) balik ke tab induknya, baru ke daftar grup
+  if(bk&&!bk.__up){bk.__up=1;const g=bk.getAttribute('onclick');bk.removeAttribute('onclick');bk.onclick=()=>{const wc=document.querySelector('.wclose');if(wc&&wc.offsetParent)return wc.click();
+    const op=M.querySelector('.nopen');let par=op&&op.previousElementSibling;while(par&&par.classList.contains('nopen'))par=par.previousElementSibling;if(par)return par.click();new Function(g)()}}
   if(row&&row.classList.contains('row')){const kids=[...row.children],i=kids.findIndex(c=>c.style.marginLeft==='auto');
     if(i>=0){const a=document.createElement('div');a.className='hact';kids.slice(i).forEach(c=>{c.style.marginLeft='';a.append(c)});w.append(a)}
     if(row.children.length)row.classList.add('mtabs');else row.remove()}}
