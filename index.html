@@ -725,7 +725,7 @@ $('#tabbar').addEventListener('click',e=>{if(e.target.closest('#tbsearch'))retur
   // tab grup selalu buka daftar halaman di grup itu
   goHub(t)});
 // search di tab bar: di Settings nyari isi Settings, di tempat lain nyari halaman-halaman di grup yang lagi aktif
-function tbSearch(){if(S.page==='settings')return srch.open.settings?closeSearch():openSearch();
+function tbSearch(){if(S.page==='settings'||(S.page!=='hub'&&M.querySelector('#sbtn,.sbar')))return srch.open[SK()]?closeSearch():openSearch();
   const g=S.page==='hub'?hubG:grpOf(S.page)||hubG;
   if(S.page!=='hub'||hubG!==g){hubG=g;srch.q.hub='';srch.open.hub=true;go('hub');return}
   srch.open.hub?closeSearch():openSearch()}
