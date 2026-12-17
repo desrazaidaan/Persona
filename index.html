@@ -450,7 +450,7 @@ label{display:block;font:600 11px var(--f);letter-spacing:1.5px;text-transform:u
   body.msrch #tabbar{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
   #msearch>*,body #msearch>.sbar{animation:msin .38s ease-in-out!important}#msearch.out>*,body #msearch.out>.sbar{animation:msout .38s ease-in-out forwards!important}
   @keyframes msin{from{transform:translateY(90px)}}@keyframes msout{to{transform:translateY(90px)}}
-  #msearch{bottom:calc(env(safe-area-inset-bottom) + 10px);gap:10px;padding:0;background:none}
+  #msearch{bottom:max(12px,calc(env(safe-area-inset-bottom) - 12px));gap:10px;padding:0;background:none}
   #msearch .sbar{flex:1;width:auto!important;max-width:none;height:46px!important;display:flex!important;align-items:center;gap:8px;padding:0 16px!important;border-radius:999px!important;animation:none!important;background:color-mix(in srgb,var(--bg) 70%,transparent)!important;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important;box-shadow:0 6px 20px rgba(0,0,0,.28),inset 0 1px 0 color-mix(in srgb,#fff 10%,transparent)!important;color:var(--muted)}
   #msearch .sbar>svg{display:block!important;width:18px;height:18px;flex:none;color:var(--muted)}#msearch .sbar>button{display:none!important}
   #msearch #sq{-webkit-appearance:none;appearance:none;flex:1;min-width:0;width:auto;font-size:17px;color:var(--ink);background:none;border:0;padding:0;outline:none}
@@ -536,7 +536,7 @@ body.sidecol .wsbg{width:0}.wsbg{transition:opacity .8s,width .22s ease}
 
 /* ===== Tab bar iPhone: ikut template resmi Apple (iOS 27 Tab Bar, Figma community) ===== */
 @media(max-width:760px){
-  #tabbar{left:25px!important;right:25px!important;bottom:calc(env(safe-area-inset-bottom) + 21px)!important;padding:4px 6px!important;gap:0!important;border:0!important;border-radius:1000px!important;
+  #tabbar{left:25px!important;right:25px!important;bottom:max(12px,calc(env(safe-area-inset-bottom) - 12px))!important;padding:4px 6px!important;gap:0!important;border:0!important;border-radius:1000px!important;
     background:color-mix(in srgb,#fafafa 72%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;backdrop-filter:blur(18px) saturate(1.7)!important;
     box-shadow:1.25px 0 0 -.75px #d0d0d0,-1.25px 0 0 -.75px #d0d0d0,0 0 0 .5px #e8e8e8,0 8px 15px rgba(0,0,0,.02)!important;
     grid-template-columns:repeat(5,minmax(0,1fr))!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
@@ -884,7 +884,7 @@ function navBack(fn,dir,dx=0,inner=false){if(!MOB.matches||matchMedia('(prefers-
   const setX=(f,v,tr)=>{[MM,...MM.children].forEach(c=>{c.style.transition=tr||'none';c.style.transform=''});parts(f).forEach(c=>{c.style.transition=tr||'none';c.style.transform=v?`translateX(${v}px)`:''})};
   MM.addEventListener('touchstart',e=>{g=null;if(!MOB.matches||e.touches.length>1)return;const t=e.touches[0];if(t.clientX<28||document.body.classList.contains('msrch'))return;
     if(!curTab()&&!inner())return;
-    if(e.target.closest('input,textarea,select,[contenteditable],.scroll,.chips,.mgrid,.dnav'))return;g={x:t.clientX,y:t.clientY,on:false,dx:0,T:{'1':target(1),'-1':target(-1)}}},{passive:true});
+    if(e.target.closest('input,textarea,select,[contenteditable],.scroll,.chips,.dnav,.nhead .row'))return;g={x:t.clientX,y:t.clientY,on:false,dx:0,T:{'1':target(1),'-1':target(-1)}}},{passive:true});
   MM.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
     if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){g=null;return}if(Math.abs(dx)<10)return;g.on=true}
     const f=g.T[dx<0?1:-1];let v=dx;if(!f)v=dx/4;g.dx=v;setX(f||g.T[dx<0?-1:1]&&null,v)},{passive:true});
