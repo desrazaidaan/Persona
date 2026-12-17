@@ -4793,6 +4793,181 @@ body.sidecol .wsbg {
     font-weight: 600;
   }
 }
+.mlog {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 26px 20px 22px;
+}
+/* cahaya melingkar di belakang bunga, warnanya ngikutin mood dan dicampur warna kartu tema, bergerak pelan kayak napas */
+.mlog::before {
+  content: '';
+  position: absolute;
+  inset: -80px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 340px at 50% 205px,
+    color-mix(in srgb, var(--mc) 38%, var(--card)) 0,
+    color-mix(in srgb, var(--mc) 13%, var(--card)) 150px,
+    var(--card) 340px
+  );
+  transform-origin: 50% 205px;
+  animation: mbreathe 5s ease-in-out infinite;
+}
+@keyframes mbreathe {
+  0%,
+  100% {
+    transform: scale(0.88);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mlog::before {
+    animation: none;
+  }
+}
+.mq {
+  font-size: 17px;
+  font-weight: 600;
+}
+.mart {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mart .mshape {
+  filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--mc) 45%, transparent));
+  animation: mpop 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+@keyframes mpop {
+  from {
+    transform: scale(0.9);
+  }
+}
+.mlbl {
+  font: 700 26px var(--f);
+  letter-spacing: -0.3px;
+  color: var(--ink);
+}
+.mslider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  max-width: 360px;
+  height: 8px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6d5bd0, #3d8bd6, #4fb3a5, #f0b33a, #f2842b) !important;
+  cursor: pointer;
+  margin: 8px 0 0;
+}
+.mslider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  /* warna tombol ngikutin warna jalur di belakangnya */
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--mc) 55%, #fff), var(--mc) 70%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.mslider::-webkit-slider-thumb {
+  transition:
+    width 0.25s cubic-bezier(0.34, 1.4, 0.64, 1),
+    height 0.25s cubic-bezier(0.34, 1.4, 0.64, 1),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+/* ditahan: lensa kaca bening, sedikit membesar, tepi terang dan kilau dalam */
+.mslider.mdrag::-webkit-slider-thumb {
+  width: 46px;
+  height: 34px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--mc) 45%, rgba(255, 255, 255, 0.35)),
+    color-mix(in srgb, var(--mc) 30%, transparent) 55%,
+    color-mix(in srgb, var(--mc) 45%, rgba(255, 255, 255, 0.2))
+  );
+  border: 1px solid color-mix(in srgb, var(--mc) 35%, rgba(255, 255, 255, 0.8));
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.25),
+    0 6px 16px rgba(0, 0, 0, 0.22);
+}
+.mslider.mdrag::-moz-range-thumb {
+  width: 40px;
+  height: 30px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mc) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mc) 35%, rgba(255, 255, 255, 0.8));
+}
+.mslider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--mc);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+.mends {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+.mlog #mnote {
+  max-width: 360px;
+  margin-top: 6px;
+}
+.mbtn {
+  width: 100%;
+  max-width: 360px;
+  height: 46px;
+  border-radius: 999px;
+  justify-content: center;
+}
+.mweek {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 18px;
+}
+.mday {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.mdot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--soft);
+  border: 1.5px dashed var(--line);
+}
+.mdot[style] {
+  border: 0;
+}
+.mmini {
+  display: flex;
+  flex: none;
+  margin-right: 4px;
+}
 /* samain ukuran visual ikon tab bar (bentuk aslinya beda-beda besarnya) */
 @media (max-width: 760px) {
   #tabbar [data-tab='Entertainment'] svg {

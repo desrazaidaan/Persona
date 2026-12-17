@@ -190,6 +190,7 @@ const blank = {
   motor: null,
   playlists: [],
   reminders: [],
+  mood: [],
   sholat: null,
   me: { name: '', kelas: '' },
   theme: 'system',
@@ -1346,7 +1347,7 @@ function renderNav() {
     )
     .join('');
   document.querySelector('.navfoot .nav').classList.toggle('on', S.page === 'settings');
-  ['sholat', 'finance', 'motor'].forEach(id =>
+  ['sholat', 'mood', 'finance', 'motor'].forEach(id =>
     document
       .querySelector(`.nav[data-id=${id}]`)
       .classList.toggle('on', S.page === id || (id === 'motor' && ['fuel', 'car', 'veh'].includes(S.page)))
@@ -1368,10 +1369,12 @@ $('#nav').addEventListener('dragover', e => {
 });
 $('#nav').addEventListener('dragend', () => renderNav());
 // Pray, Finance, Vehicle juga bisa diatur urutannya (S.sorder)
-const SORD = ['sholat', 'finance', 'motor'];
+const SORD = ['sholat', 'mood', 'finance', 'motor'];
 function applySorder() {
   const o = (S.sorder || []).filter(x => SORD.includes(x));
-  SORD.forEach(x => o.includes(x) || o.push(x));
+  SORD.forEach(x => x === 'mood' || o.includes(x) || o.push(x));
+  // Mood baru: taruh tepat di bawah Pray
+  if (!o.includes('mood')) o.splice(o.indexOf('sholat') + 1, 0, 'mood');
   S.sorder = o;
   const w = $('#nav2');
   o.forEach(id => w.append(w.querySelector(`.nav[data-id=${id}]`)));
@@ -1852,7 +1855,7 @@ applySide();
 applyZoom();
 const isMobile = () => matchMedia('(max-width:760px)').matches;
 // tab bar mobile: Workspace, Entertainment, Life, Settings, plus tombol search di kanan
-const LIFEP = ['sholat', 'finance', 'motor', 'fuel', 'car', 'veh'];
+const LIFEP = ['sholat', 'mood', 'finance', 'motor', 'fuel', 'car', 'veh'];
 const grpOf = p => (ENT.includes(p) ? 'Entertainment' : LIFEP.includes(p) ? 'Life' : p in PAGES ? 'Workspace' : null);
 let hubG = 'Workspace';
 const lastIn = {};
@@ -2315,7 +2318,7 @@ function pHub() {
       : Array.isArray(S[k])
         ? S[k].length || ''
         : '';
-  const LN = { sholat: 'Pray', finance: 'Finance', motor: 'Vehicle' },
+  const LN = { sholat: 'Pray', mood: 'Mood', finance: 'Finance', motor: 'Vehicle' },
     icon = k => (PAGES[k] ? ic(PAGES[k][0]) : $(`#nav2 .nav[data-id=${k}] span`)?.innerHTML || ''),
     name = k => (PAGES[k] ? PAGES[k][1] : LN[k]);
   if (MOB.matches) hubEdit = false;
@@ -2517,7 +2520,8 @@ function render() {
       notes: pNotes,
       courses: pCourses,
       settings: pSettings,
-      finance: pFinance
+      finance: pFinance,
+      mood: pMood
     })[S.page] || pMedia
   )(S.page);
 }
@@ -8528,6 +8532,163 @@ function donut(segs, label, val, sign) {
   return `<div class="dnut"><svg viewBox="0 0 200 200">${arcs}</svg>${badges}<div class="dmid"><span class="step">${label}</span><b style="${sign && !hide ? `color:${val < 0 ? 'var(--live)' : '#3f8a4a'}` : ''}">${T ? amt : 'No data yet'}</b>${T ? `<button class="deye" id="deye" title="${hide ? 'Show' : 'Hide'} amounts">${ic(hide ? 'eyeoff' : 'eye')}</button>` : ''}</div></div>`;
 }
 let finTab = 'cash';
+// Mood harian ala State of Mind di app Health iOS: slider 5 tingkat dari Very Unpleasant sampai Very Pleasant
+const MOODS = [
+  ['Very Unpleasant', '#6d5bd0', 9, 0.2],
+  ['Unpleasant', '#3d8bd6', 7, 0.11],
+  ['Neutral', '#4fb3a5', 1, 0],
+  ['Pleasant', '#f0b33a', 6, 0.1],
+  ['Very Pleasant', '#f2842b', 8, 0.17]
+];
+// bentuk bunga: makin gak enak makin runcing, netral bulat, makin enak makin mekar
+// jari-jari bunga per sudut untuk satu tingkat mood (bilangan bulat 1..5)
+function moodR(v) {
+  const [, , n, a] = MOODS[v - 1];
+  return [...Array(181)].map((_, i) => {
+    const w = Math.cos(n * (i / 180) * Math.PI * 2);
+    return 36 * (1 + a * (v < 3 ? Math.sign(w) * Math.abs(w) ** 0.6 : w));
+  });
+}
+const moodHex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+// warna di antara dua tingkat (v boleh pecahan, misalnya 3.4)
+function moodColor(v) {
+  const a = Math.floor(v),
+    b = Math.min(5, a + 1),
+    f = v - a,
+    A = moodHex(MOODS[a - 1][1]),
+    B = moodHex(MOODS[b - 1][1]);
+  return '#' + A.map((x, i) => Math.round(x + (B[i] - x) * f).toString(16).padStart(2, '0')).join('');
+}
+// v pecahan = bentuk di tengah-tengah dua tingkat, jadi bunga bisa berubah bentuk mulus saat slider digeser
+function moodShape(v, size = 160, glow = true) {
+  const lo = Math.floor(v),
+    hi = Math.min(5, lo + 1),
+    f = v - lo,
+    ra = moodR(lo),
+    rb = moodR(hi),
+    c = moodColor(v),
+    pts = ra.map((r0, i) => {
+      const r = r0 + (rb[i] - r0) * f,
+        t = (i / 180) * Math.PI * 2 - Math.PI / 2;
+      return `${(50 + r * Math.cos(t)).toFixed(2)},${(50 + r * Math.sin(t)).toFixed(2)}`;
+    });
+  const id = 'mg' + size + (glow ? 'g' : '') + Math.round(v * 100),
+    P = pts.join(' ');
+  // efek liquid glass: badan kaca tembus pandang berwarna, kilau putih di atas, pantulan di bawah, tepi kaca terang
+  return `<svg class="mshape" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><defs>
+    <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset=".6" stop-color="${c}" stop-opacity=".78"/><stop offset="1" stop-color="${c}" stop-opacity=".95"/></linearGradient>
+    <radialGradient id="${id}h" cx="38%" cy="22%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}c" cx="55%" cy="92%" r="45%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset=".75" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+    <clipPath id="${id}k"><polygon points="${P}"/></clipPath>
+    <filter id="${id}i" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>
+  </defs>${glow ? `<circle cx="50" cy="50" r="46" fill="${c}" opacity=".16"/>` : ''}
+  <polygon points="${P}" fill="url(#${id}b)"/>
+  <g clip-path="url(#${id}k)"><polygon points="${P}" fill="none" stroke="${c}" stroke-width="9" stroke-opacity=".55" filter="url(#${id}i)"/>
+    <ellipse cx="44" cy="30" rx="30" ry="20" fill="url(#${id}h)"/><ellipse cx="54" cy="84" rx="26" ry="10" fill="url(#${id}c)"/></g>
+  <polygon points="${P}" fill="none" stroke="url(#${id}r)" stroke-width="${glow ? 1.1 : 2}"/></svg>`;
+}
+let moodPick = null,
+  moodNote = '';
+function pMood() {
+  if (!Array.isArray(S.mood)) S.mood = [];
+  const today = todayStr(),
+    cur = S.mood.find(x => x.date === today),
+    v = moodPick || cur?.v || 3,
+    list = [...S.mood].sort((a, b) => b.date.localeCompare(a.date));
+  const week = [...Array(7)].map((_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - 6 + i);
+    const ds = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10),
+      m = S.mood.find(x => x.date === ds);
+    return `<div class="mday"><span class="mdot" ${m ? `style="background:${MOODS[m.v - 1][1]}"` : ''} title="${m ? MOODS[m.v - 1][0] : ''}"></span><span class="muted">${d.toLocaleDateString(LOC(), { weekday: 'narrow' })}</span></div>`;
+  });
+  M.innerHTML =
+    head('', 'Mood') +
+    `<div class="card mlog" style="--mc:${MOODS[v - 1][1]}">
+      <div class="mq">${cur ? 'Today you felt' : 'How are you feeling today?'}</div>
+      <div class="mart">${moodShape(v)}</div>
+      <div class="mlbl">${MOODS[v - 1][0]}</div>
+      <input type="range" class="mslider" id="mrange" min="1" max="5" step="0.01" value="${v}" aria-label="Mood">
+      <div class="mends"><span>Very Unpleasant</span><span>Very Pleasant</span></div>
+      <input id="mnote" placeholder="Add a note (optional)" value="${esc((moodPick ? moodNote : cur?.note) || '')}" autocomplete="off">
+      <button class="btn mbtn" id="msave">${cur ? 'Update' : 'Log Mood'}</button>
+    </div>
+    <h2>Last 7 days</h2><div class="card mweek">${week.join('')}</div>
+    <h2>History</h2><div class="card">${
+      list
+        .map(
+          x =>
+            `<div class="task" data-id="${x.date}"><span class="mmini">${moodShape(x.v, 34, false)}</span><span class="tt">${MOODS[x.v - 1][0]}<br><span class="muted">${fmt(x.date + 'T12:00')}${x.note ? ' · ' + esc(x.note) : ''}</span></span><button class="x" data-del title="Delete">${ic('x')}</button></div>`
+        )
+        .join('') || '<div class="muted">No mood logged yet.</div>'
+    }</div>`;
+  const rg = $('#mrange'),
+    card = M.querySelector('.mlog');
+  const art = M.querySelector('.mart');
+  // gambar bentuk di posisi slider (pecahan), tanpa animasi pop biar morph-nya mulus
+  const paint = x => {
+    card.style.setProperty('--mc', moodColor(x));
+    art.innerHTML = moodShape(x);
+    art.firstChild.style.animation = 'none';
+    M.querySelector('.mlbl').textContent = MOODS[Math.round(x) - 1][0];
+  };
+  // lepas jari: bunga lanjut berubah bentuk pelan ke tingkat terdekat
+  let raf = 0;
+  const snap = () => {
+    const from = +rg.value,
+      to = Math.round(from),
+      t0 = performance.now(),
+      D = 380;
+    cancelAnimationFrame(raf);
+    const step = now => {
+      const k = Math.min(1, (now - t0) / D),
+        e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2,
+        x = from + (to - from) * e;
+      rg.value = x;
+      paint(x);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    moodPick = to;
+  };
+  rg.oninput = () => {
+    cancelAnimationFrame(raf);
+    moodPick = Math.round(+rg.value);
+    moodNote = $('#mnote').value;
+    paint(+rg.value);
+  };
+  // ditahan/digeser: tombol slider jadi lensa kaca bening kayak pill tab bar
+  const hold = on => rg.classList.toggle('mdrag', on);
+  rg.addEventListener('pointerdown', () => hold(true));
+  rg.addEventListener('touchstart', () => hold(true), { passive: true });
+  ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'blur'].forEach(ev => rg.addEventListener(ev, () => hold(false)));
+  rg.onchange = snap;
+  rg.addEventListener('pointerup', snap);
+  rg.addEventListener('touchend', snap);
+  $('#msave').onclick = () => {
+    const n = Math.round(+rg.value),
+      note = $('#mnote').value.trim();
+    S.mood = S.mood.filter(x => x.date !== today);
+    S.mood.push({ date: today, v: n, note, at: Date.now() });
+    moodPick = null;
+    moodNote = '';
+    save();
+    toast(`Logged: ${MOODS[n - 1][0]}`);
+    pMood();
+  };
+  M.querySelectorAll('.task [data-del]').forEach(
+    b =>
+      (b.onclick = () => {
+        const d = b.closest('.task').dataset.id;
+        if (confirm('Delete this mood entry?')) {
+          S.mood = S.mood.filter(x => x.date !== d);
+          save();
+          pMood();
+        }
+      })
+  );
+}
 function pFinance() {
   const today = todayStr();
   const sum = a => a.reduce((t, x) => t + x.amount, 0);
