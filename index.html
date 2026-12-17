@@ -833,13 +833,29 @@ function toggleSide(){S.sideCol=!S.sideCol;save();applySide()}
     if(acts.length)acts[0].classList.add('sidepush');else b.style.marginLeft='auto';row.append(b)}
   else{const h=nh.querySelector('h1');b.classList.add('sideabs');nh.append(b);if(h)b.style.top=(h.offsetTop+(h.offsetHeight-34)/2)+'px'}};
   setTimeout(()=>{new MutationObserver(()=>place()).observe(M,{childList:true,subtree:false});new MutationObserver(()=>place()).observe(document.body,{attributes:true,attributeFilter:['class']});MOB.addEventListener('change',place);place()},0)}
-// HP: geser dari tepi kiri ke tengah layar = back (kayak app iPhone)
-{let sx=0,sy=0,on=false,dx=0;const bk=()=>MOB.matches&&!document.body.classList.contains('msrch')&&M.querySelector('.h1row>.back');
-  document.addEventListener('touchstart',e=>{const t=e.touches[0];on=e.touches.length===1&&t.clientX<28&&!!bk();if(on){sx=t.clientX;sy=t.clientY;dx=0}},{passive:true});
-  document.addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0];dx=t.clientX-sx;if(Math.abs(t.clientY-sy)>Math.max(40,dx)){on=false;M.style.transform='';return}
-    if(dx>0){e.preventDefault();M.style.transition='none';M.style.transform=`translateX(${dx}px)`}},{passive:false});
-  document.addEventListener('touchend',()=>{if(!on)return;on=false;const b=bk(),ok=dx>innerWidth*.4;M.style.transition='transform .2s ease';
-    if(ok&&b){M.style.transform=`translateX(${innerWidth}px)`;setTimeout(()=>{M.style.transition='none';M.style.transform='';window.__swiped=true;b.click()},180)}else M.style.transform=''})}
+// HP: geser dari tepi kiri ke tengah layar = back (kayak app iPhone).
+// Halaman tujuan langsung dirender di belakang begitu jari mulai geser, jadi gak ada layar kosong. Kalau batal, state dikembaliin.
+{let sx=0,sy=0,on=false,live=false,dx=0,top=null,snap=null;const W=()=>innerWidth,ease='cubic-bezier(.65,0,.35,1)';
+  const bk=()=>MOB.matches&&!document.body.classList.contains('msrch')&&!document.querySelector('body>.modal')&&M.querySelector('.h1row>.back');
+  const paint=x=>{top.style.transform=`translateX(${x}px)`;const p=x/W();M.style.transform=`translateX(${(-.3*(1-p))*100}%)`;M.style.filter=`brightness(${.85+.15*p})`};
+  const start=()=>{const b=bk();if(!b)return false;
+    snap={page:S.page,hubG,curNote,curPl,prevCur,dzCur,noteTab,plEdit,tab:JSON.parse(JSON.stringify(tab)),y:scrollY,my:M.scrollTop};
+    const r=M.getBoundingClientRect();top=M.cloneNode(true);top.setAttribute('aria-hidden','true');top.className=M.className+' navold';
+    Object.assign(top.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:0,pointerEvents:'none',zIndex:4,background:'var(--bg)',minHeight:(W()&&innerHeight-r.top)+'px',boxShadow:'-8px 0 24px rgba(0,0,0,.18)'});
+    document.body.append(top);const ref=M.firstElementChild,c=top.firstElementChild;if(c&&ref)top.style.top=(parseFloat(top.style.top)+ref.getBoundingClientRect().top-c.getBoundingClientRect().top)+'px';
+    window.__instant=true;b.click();window.__instant=false;M.style.transition='none';M.style.willChange='transform';return true};
+  const clean=()=>{M.style.transform='';M.style.filter='';M.style.transition='';M.style.willChange='';top?.remove();top=null};
+  document.addEventListener('touchstart',e=>{const t=e.touches[0];on=e.touches.length===1&&t.clientX<28&&!!bk();live=false;if(on){sx=t.clientX;sy=t.clientY;dx=0}},{passive:true});
+  document.addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0];dx=Math.max(0,t.clientX-sx);
+    if(!live){if(Math.abs(t.clientY-sy)>Math.max(12,dx)){on=false;return}if(dx<8)return;if(!start()){on=false;return}live=true}
+    e.preventDefault();paint(dx)},{passive:false});
+  const end=()=>{if(!on)return;on=false;if(!live)return;live=false;const ok=dx>W()*.35;const d=ok?Math.max(140,280*(1-dx/W())):220;
+    top.animate([{transform:`translateX(${dx}px)`},{transform:`translateX(${ok?W():0}px)`}],{duration:d,easing:ease,fill:'forwards'});
+    M.animate([{transform:M.style.transform,filter:M.style.filter},{transform:ok?'none':'translateX(-30%)',filter:ok?'none':'brightness(.85)'}],{duration:d,easing:ease,fill:'forwards'}).onfinish=()=>{
+      M.getAnimations().forEach(a=>a.cancel());clean();
+      if(!ok&&snap){const z=snap;S.page=z.page;hubG=z.hubG;curNote=z.curNote;curPl=z.curPl;prevCur=z.prevCur;dzCur=z.dzCur;noteTab=z.noteTab;plEdit=z.plEdit;Object.keys(tab).forEach(k=>delete tab[k]);Object.assign(tab,z.tab);
+        renderNav();render();scrollTo(0,z.y);M.scrollTop=z.my}snap=null}};
+  document.addEventListener('touchend',end);document.addEventListener('touchcancel',end)}
 // tab bar: pill aktif geser ke tab yang dipilih, dan bisa digeser pakai jari
 {const ind=()=>{const tb=$('#tabbar');if(!tb)return null;let d=$('#tbind');if(!d){d=document.createElement('div');d.id='tbind';tb.prepend(d)}return d};
   const place=(x,w)=>{const d=ind();if(!d)return;const on=$('#tabbar .tb.on');if(x==null){if(!on){d.style.opacity=0;return}x=on.offsetLeft;w=on.offsetWidth}
@@ -898,7 +914,7 @@ function navPush(fn){if(!MOB.matches||matchMedia('(prefers-reduced-motion: reduc
   fn();const ease='cubic-bezier(.65,0,.35,1)',d=320,pz=M.style.position,zi=M.style.zIndex,bg=M.style.background,mh=M.style.minHeight;M.style.position='relative';M.style.zIndex=2;M.style.background='var(--bg)';M.style.minHeight='100vh';
   M.animate([{transform:'translateX(100%)',boxShadow:'-8px 0 24px rgba(0,0,0,0)'},{transform:'none',boxShadow:'-8px 0 24px rgba(0,0,0,.18)'}],{duration:d,easing:ease});
   old.animate([{transform:'none',filter:'none'},{transform:'translateX(-30%)',filter:'brightness(.85)'}],{duration:d,easing:ease}).onfinish=()=>{old.remove();M.style.position=pz;M.style.zIndex=zi;M.style.background=bg;M.style.minHeight=mh}}
-function navBack(fn,dir,dx=0,inner=false){if(!MOB.matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return fn();
+function navBack(fn,dir,dx=0,inner=false){if(window.__instant)return fn();if(!MOB.matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return fn();
   const sw=window.__swiped;window.__swiped=false;let old=null;
   if(!sw){const r=M.getBoundingClientRect();old=M.cloneNode(true);/* id #main tetep dipakai biar style-nya sama persis; elemen asli tetep yang pertama */old.setAttribute('aria-hidden','true');old.className=M.className+' navold';
     Object.assign(old.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:0,pointerEvents:'none',zIndex:4,background:'var(--bg)',minHeight:(innerHeight-r.top)+'px',boxShadow:'-8px 0 24px rgba(0,0,0,.18)'})}
@@ -1245,7 +1261,7 @@ function pPrev(){prevExpire();const d=prevDoc0(),md=d&&/\.(md|markdown|mdx|mdown
   :`<label class="mddrop ${pd().length?'sm':''}" id="pvd" for="pvf">${ic('upload')}<b>Drop a .md file here</b><span class="muted">or click to choose one. Text files like .txt and .json work too. Files are kept for 30 days after you last open them.</span></label>
     ${pd().length?`<div class="ngrid" style="margin-top:14px">${[...pd()].sort((a,b)=>(b.last||b.at)-(a.last||a.at)).map(x=>`<div class="ncard" data-pv="${x.id}"><b>${esc(x.name)}</b>${snip(x.text)?`<p>${esc(snip(x.text))}</p>`:''}<span>${kb(x.size)}</span></div>`).join('')}</div>`:''}`}`;
   M.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{if(b.dataset.nt==='prev'){prevCur=null;return pPrev()}noteTab=b.dataset.nt;curNote=null;pNotes()});
-  M.querySelectorAll('[data-pv]').forEach(c=>c.onclick=()=>{prevCur=c.dataset.pv;const x=prevDoc0();if(x){x.last=Date.now();save()}pPrev();M.scrollTop=0});
+  M.querySelectorAll('[data-pv]').forEach(c=>c.onclick=()=>navPush(()=>{prevCur=c.dataset.pv;const x=prevDoc0();if(x){x.last=Date.now();save()}pPrev();M.scrollTop=0}));
   $('#pvo').onclick=()=>$('#pvf').click();$('#pvf').onchange=e=>prevOpen(e.target.files);
   $('#pvx')?.addEventListener('click',()=>{if(!confirm('Delete this file from Preview?'))return;S.previews=pd().filter(x=>x.id!==prevCur);prevCur=null;save();pPrev()});
   M.querySelectorAll('.mdcp').forEach(b=>b.onclick=()=>navigator.clipboard?.writeText(b.parentNode.querySelector('code').textContent).then(()=>toast('Copied')));
@@ -1355,9 +1371,9 @@ function pNotes(){
   :`<div class="ngrid">${cards.map(c=>`<div class="ncard" data-id="${c.id}"><b>${c.lk?ic('lock','nlk'):''}${esc(c.t)}</b>${c.p.trim()?`<p>${esc(c.p.slice(0,140))}</p>`:''}<span>${fmt(c.at)}</span></div>`).join('')}</div>${cards.length?'':`<div class="empty pe">${qt?'No quick notes yet.':'No notes yet.'}</div>`}`}`;
   headScroll();
   $('#nnew').onclick=()=>{if(qt){curNote=null;go('quick');return}
-    const x={id:uid(),title:'',body:'',at:Date.now()};S.notes.unshift(x);curNote=x.id;save();pNotes();$('#nt').focus()};
+    const x={id:uid(),title:'',body:'',at:Date.now()};S.notes.unshift(x);curNote=x.id;save();navPush(pNotes);$('#nt').focus()};
   M.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{if(n&&!n.title.trim()&&!PT(n,'body').trim()){S.notes=S.notes.filter(x=>x!==n);save()}if(q&&!PT(q,'text').trim()){S.quick=S.quick.filter(x=>x!==q);save()}noteTab=b.dataset.nt;curNote=null;pNotes()});
-  M.querySelectorAll('.ncard').forEach(el=>el.onclick=()=>{curNote=el.dataset.id;pNotes()});
+  M.querySelectorAll('.ncard').forEach(el=>el.onclick=()=>navPush(()=>{curNote=el.dataset.id;pNotes()}));
   // note yang masih kosong: tombol + dan Hapus disembunyiin dulu to ada isi
   const isEmpty=()=>n?!n.title.trim()&&!PT(n,'body').trim():q?!PT(q,'text').trim():false;
   const syncBtns=()=>{const e=isEmpty();['#nnew','#ndel','#qconv'].forEach(id=>{const b=M.querySelector(id);if(b)b.style.display=e?'none':''})};syncBtns();
@@ -1469,7 +1485,7 @@ function pPlaylists(){
       const inp=md.querySelector('[name=n]');inp.focus();md.querySelector('[data-x]').onclick=()=>md.remove();
       const ok=()=>{if(!inp.value.trim())return;const p={id:uid(),name:inp.value.trim(),songs:[]};S.playlists.push(p);curPl=p.id;save();md.remove();pPlaylists()};
       md.querySelector('[data-s]').onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok()}};
-    M.querySelectorAll('[data-pl]').forEach(el=>el.onclick=()=>{curPl=el.dataset.pl;pPlaylists()});
+    M.querySelectorAll('[data-pl]').forEach(el=>el.onclick=()=>navPush(()=>{curPl=el.dataset.pl;pPlaylists()}));
   }else{
     const songs=pl.songs.map(id=>S.songs.find(x=>x.id===id)).filter(Boolean).filter(x=>hit(x.title,x.artist,x.album));
     M.innerHTML=head('Playlist',pl.name)+`<div class="row">${songTabs('').replace('data-tab="playlist">','data-tab="playlist">').replace(/(data-tab="playlist">[^]*?<\/button>)/,`$1<button class="opt on nopen" title="${esc(pl.name)}">${esc(pl.name)}</button>`)}`+`${plEdit?`<button class="link" id="pren">Rename</button><button class="btn rnd del" id="pdel" title="Delete playlist">${ic('trash')}</button>`:''}<span style="margin-left:auto;display:flex;gap:8px">${srch.open.songs?'':`<span class="mcount" title="${pl.songs.length} songs">${pl.songs.length.toLocaleString(NLOC())}</span>`}${1?`<button class="btn rnd" id="pedit" title="${plEdit?'Done':'Edit playlist'}">${plEdit?ic('check'):ic('quick')}</button>`:''}<button class="btn rnd" id="padd" title="Add songs">${ic('plus')}</button>${sbox()}</span></div>
@@ -2140,7 +2156,7 @@ function pDzikir(){if(dzCur)return dzCounter();const tl=(S.dzlog||{})[todayStr()
   M.innerHTML=head('','Pray')+prayTabs(`<button class="btn rnd" id="dzadd" style="margin-left:auto" title="Tambah dzikir">${ic('plus')}</button>`)+`<div class="dzlist">${dzAll().map(([id,l,a,m,t])=>`<button class="card dzi ${id.startsWith('c_')?'own':''}" data-dz="${id}">
     ${a?`<div class="dzar" dir="rtl" lang="ar">${a}</div>`:''}<b>${esc(l)}</b><span class="muted">${esc(m)}</span>
     <span class="dzmeta">${t?t+'x':id==='paket'?'33 · 33 · 33 · 1':'Tanpa target'}${tl[id]?` · hari ini ${tl[id]}`:''}</span></button>`).join('')}</div>`;
-  prayWire();$('#dzadd').onclick=()=>dzForm();M.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>{dzCur=b.dataset.dz;pSholat()})}
+  prayWire();$('#dzadd').onclick=()=>dzForm();M.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>navPush(()=>{dzCur=b.dataset.dz;pSholat()}))}
 function dzCounter(){dzDay=todayStr();const d=dzAll().find(x=>x[0]===dzCur),pk=dzCur==='paket',T=dzCnt(),pos=pk?dzPos(T):{step:0,n:T},st=pk?DZPAKET[pos.step]:null;
   const cur=pk?(st[0]==='tahlil_akhir'?['',DZEND[0],DZEND[1],DZEND[2]]:dzAll().find(x=>x[0]===st[0])):d,target=pk?st[1]:d[4],dzN=pos.n,total=pk?DZCUM[DZCUM.length-1]:target,doneAll=pk&&T>=total;
   const hist=[...Array(366)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-i);return{x,k:dkey(x),n:dzGet(dzCur,dkey(x))}}).filter(h=>h.n);
