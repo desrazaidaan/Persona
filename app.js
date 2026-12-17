@@ -8575,14 +8575,14 @@ function moodShape(v, size = 160, glow = true) {
   const id = 'mg' + size + (glow ? 'g' : '') + Math.round(v * 100),
     P = pts.join(' ');
   // efek liquid glass: badan kaca tembus pandang berwarna, kilau putih di atas, pantulan di bawah, tepi kaca terang
-  return `<svg class="mshape" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><defs>
+  return `<svg class="mshape" style="overflow:visible" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true"><defs>
     <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset=".6" stop-color="${c}" stop-opacity=".78"/><stop offset="1" stop-color="${c}" stop-opacity=".95"/></linearGradient>
     <radialGradient id="${id}h" cx="38%" cy="22%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <radialGradient id="${id}c" cx="55%" cy="92%" r="45%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset=".75" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
     <clipPath id="${id}k"><polygon points="${P}"/></clipPath>
     <filter id="${id}i" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>
-  </defs>${glow ? `<circle cx="50" cy="50" r="46" fill="${c}" opacity=".16"/>` : ''}
+  </defs>${glow ? `<polygon class="mhalo" points="${P}" fill="${c}" style="animation-delay:-${((performance.now() % 5000) / 1000).toFixed(3)}s"/>` : ''}
   <polygon points="${P}" fill="url(#${id}b)"/>
   <g clip-path="url(#${id}k)"><polygon points="${P}" fill="none" stroke="${c}" stroke-width="9" stroke-opacity=".55" filter="url(#${id}i)"/>
     <ellipse cx="44" cy="30" rx="30" ry="20" fill="url(#${id}h)"/><ellipse cx="54" cy="84" rx="26" ry="10" fill="url(#${id}c)"/></g>
@@ -8590,8 +8590,36 @@ function moodShape(v, size = 160, glow = true) {
 }
 let moodPick = null,
   moodNote = '';
+// kalimat pembuka yang diacak tiap kali masuk halaman Mood
+const MOOD_ASK = [
+  'How are you feeling today?',
+  'How is your day going?',
+  "What's your mood right now?",
+  'How do you feel today?',
+  'Check in with yourself',
+  'How are you, really?',
+  "How's your heart today?",
+  'Take a breath. How are you?',
+  "What's the vibe today?",
+  'How are things going?'
+];
+const MOOD_DONE = [
+  'Today you felt',
+  'Your mood today',
+  'Today was',
+  'You checked in as',
+  'Feeling today',
+  'Your day so far',
+  'Logged for today',
+  'Today you are',
+  'Your vibe today',
+  'How you felt today'
+];
+let moodQi = 0;
 function pMood() {
   if (!Array.isArray(S.mood)) S.mood = [];
+  // baru masuk halaman (bukan render ulang setelah simpan): acak kalimat baru
+  if (!M.querySelector('.mlog')) moodQi = Math.floor(Math.random() * 10);
   const today = todayStr(),
     cur = S.mood.find(x => x.date === today),
     v = moodPick || cur?.v || 3,
@@ -8606,7 +8634,7 @@ function pMood() {
   M.innerHTML =
     head('', 'Mood') +
     `<div class="card mlog" style="--mc:${MOODS[v - 1][1]}">
-      <div class="mq">${cur ? 'Today you felt' : 'How are you feeling today?'}</div>
+      <div class="mq">${(cur ? MOOD_DONE : MOOD_ASK)[moodQi]}</div>
       <div class="mart">${moodShape(v)}</div>
       <div class="mlbl">${MOODS[v - 1][0]}</div>
       <input type="range" class="mslider" id="mrange" min="1" max="5" step="0.01" value="${v}" aria-label="Mood">
@@ -8627,20 +8655,36 @@ function pMood() {
     card = M.querySelector('.mlog');
   const art = M.querySelector('.mart');
   // gambar bentuk di posisi slider (pecahan), tanpa animasi pop biar morph-nya mulus
+  // lensa blur di atas tombol slider (backdrop-filter gak bisa dipasang langsung ke tombol range)
+  const lens = document.createElement('div');
+  lens.className = 'mlens';
+  card.append(lens);
+  const placeLens = x => {
+    const r = rg.getBoundingClientRect(),
+      c = card.getBoundingClientRect();
+    lens.style.left = r.left - c.left + 23 + ((x - 1) / 4) * (r.width - 46) + 'px';
+    lens.style.top = r.top - c.top + r.height / 2 + 'px';
+  };
+  let mcur = +rg.value;
   const paint = x => {
+    mcur = x;
+    placeLens(x);
     card.style.setProperty('--mc', moodColor(x));
     art.innerHTML = moodShape(x);
     art.firstChild.style.animation = 'none';
     M.querySelector('.mlbl').textContent = MOODS[Math.round(x) - 1][0];
   };
   // lepas jari: bunga lanjut berubah bentuk pelan ke tingkat terdekat
-  let raf = 0;
-  const snap = () => {
-    const from = +rg.value,
-      to = Math.round(from),
-      t0 = performance.now(),
-      D = 380;
+  let raf = 0,
+    tween = false,
+    gTo = 0;
+  // animasi tetap (durasi dan easing sama) dari posisi sekarang ke tingkat tujuan
+  const glide = (from, to, D = 380) => {
+    const t0 = performance.now();
     cancelAnimationFrame(raf);
+    tween = true;
+    gTo = to;
+    moodPick = to;
     const step = now => {
       const k = Math.min(1, (now - t0) / D),
         e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2,
@@ -8648,18 +8692,42 @@ function pMood() {
       rg.value = x;
       paint(x);
       if (k < 1) raf = requestAnimationFrame(step);
+      else tween = false;
     };
     raf = requestAnimationFrame(step);
-    moodPick = to;
+  };
+  const snap = () => {
+    if (tween) return;
+    const from = +rg.value;
+    if (Math.abs(from - Math.round(from)) > 0.001) glide(from, Math.round(from));
   };
   rg.oninput = () => {
-    cancelAnimationFrame(raf);
-    moodPick = Math.round(+rg.value);
+    const v = +rg.value;
     moodNote = $('#mnote').value;
-    paint(+rg.value);
+    // tap langsung (lompat jauh): bunga berubah bentuk dengan animasi tetap ke tingkat yang di-tap
+    if (tween) {
+      // jari masih nempel di titik yang sama setelah tap: browser ngirim input lagi, abaikan biar animasinya gak dipotong
+      if (Math.round(v) === gTo) {
+        rg.value = mcur;
+        return;
+      }
+      // pindah ke tingkat lain di tengah animasi: lanjutkan dari posisi sekarang
+      if (Math.abs(v - mcur) > 0.25) return glide(mcur, Math.round(v), 450);
+    }
+    if (Math.abs(v - mcur) > 0.25) return glide(mcur, Math.round(v), 450);
+    if (tween) {
+      cancelAnimationFrame(raf);
+      tween = false;
+    }
+    moodPick = Math.round(v);
+    paint(v);
   };
   // ditahan/digeser: tombol slider jadi lensa kaca bening kayak pill tab bar
-  const hold = on => rg.classList.toggle('mdrag', on);
+  const hold = on => {
+    rg.classList.toggle('mdrag', on);
+    lens.classList.toggle('on', on);
+    placeLens(mcur);
+  };
   rg.addEventListener('pointerdown', () => hold(true));
   rg.addEventListener('touchstart', () => hold(true), { passive: true });
   ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'blur'].forEach(ev => rg.addEventListener(ev, () => hold(false)));
