@@ -604,6 +604,8 @@ body.sidecol .wsbg{width:0}.wsbg{transition:opacity .8s,width .22s ease}
 .rrow:last-child,.rq:last-child,.pzr:last-child,.dleg .lr:last-child{border-bottom:0!important}
 /* HP: gak ada tombol atur ulang urutan di daftar kategori */
 @media(max-width:760px){#hed{display:none!important}}
+/* tombol trash catatan: ditahan 3 detik buka kunci tersembunyi, jadi di HP jangan munculin seleksi teks / menu salin */
+#ndel{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
 /* samain ukuran visual ikon tab bar (bentuk aslinya beda-beda besarnya) */
 @media(max-width:760px){
   #tabbar [data-tab=Entertainment] svg{transform:scale(1.25) translateX(.4px)}
@@ -855,12 +857,15 @@ function hubFind(ks,name,icon){const q=Q(),has=t=>(t||'').toLowerCase().includes
     else if(has(name(k)))add(k,'',name(k),hubG)}
   return res.length?`<div class="hub">${res.slice(0,60).join('')}</div>`:`<div class="empty pe">Nothing found in ${esc(hubG)}.</div>`}
 // HP: animasi pindah halaman ala iOS. Halaman lama geser ke kanan, halaman tujuan (udah ke-render) masuk dari kiri
-function navBack(fn,dir,dx=0){if(!MOB.matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return fn();
+function navBack(fn,dir,dx=0,inner=false){if(!MOB.matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return fn();
   const sw=window.__swiped;window.__swiped=false;let old=null;
   if(!sw){const r=M.getBoundingClientRect();old=M.cloneNode(true);/* id #main tetep dipakai biar style-nya sama persis; elemen asli tetep yang pertama */old.setAttribute('aria-hidden','true');old.className=M.className+' navold';
     Object.assign(old.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:0,pointerEvents:'none',zIndex:4,background:'var(--bg)',minHeight:(innerHeight-r.top)+'px',boxShadow:'-8px 0 24px rgba(0,0,0,.18)'})}
   const y=scrollY,ref=M.firstElementChild,rt=ref&&ref.getBoundingClientRect().top;if(old){document.body.append(old);const c=old.firstElementChild;if(c&&ref)old.style.top=(parseFloat(old.style.top)+rt-c.getBoundingClientRect().top)+'px'}fn();
   const ease='cubic-bezier(.65,0,.35,1)',d=dx?Math.max(160,320*(1-Math.abs(dx)/innerWidth)):320;
+  if(dir&&inner){if(old){old.style.boxShadow='none';const nh=old.querySelector(':scope>.nhead');if(nh)nh.style.visibility='hidden';old.animate([{transform:`translateX(${dx}px)`},{transform:`translateX(${-dir*100}%)`}],{duration:d,easing:ease}).onfinish=()=>old.remove()}
+    // header halaman (judul + tab) diem, cuma isi yang geser
+    [...M.children].filter(c=>!c.classList.contains('nhead')).forEach(c=>c.animate([{transform:`translateX(calc(${dir*100}vw + ${dx}px))`},{transform:'none'}],{duration:d,easing:ease}));return}
   if(dir){if(old)old.style.boxShadow='none';
     // logo persona diem di tempat (sticky), cuma isi halaman yang geser
     const lg=M.querySelector('.mhead'),olg=old&&old.querySelector('.mhead');let fx=null;
@@ -871,14 +876,21 @@ function navBack(fn,dir,dx=0){if(!MOB.matches||matchMedia('(prefers-reduced-moti
 // HP: geser pakai jari di halaman kategori buat pindah ke kategori sebelah
 (()=>{const ORD=['Workspace','Entertainment','Life','settings'];let g=null;const MM=document.getElementById('main');
   const curTab=()=>S.page==='settings'?'settings':S.page==='hub'?hubG:null;
-  MM.addEventListener('touchstart',e=>{g=null;if(!MOB.matches||e.touches.length>1)return;const t=e.touches[0];if(t.clientX<28||!curTab()||document.body.classList.contains('msrch'))return;
-    if(e.target.closest('input,textarea,select,[contenteditable],.row,.scroll,.chips'))return;g={x:t.clientX,y:t.clientY,on:false,dx:0}},{passive:true});
+  // tab di dalam halaman: grup tombol .opt pertama yang isinya minimal 2 tab
+  const inner=()=>{for(const r of MM.querySelectorAll('.row,.opts,div')){const b=[...r.children].filter(c=>c.matches('button.opt')&&c.offsetParent);if(b.length>=2&&b.some(c=>c.classList.contains('on')))return b}return null};
+  const target=dir=>{const b=inner();if(b){const i=b.findIndex(c=>c.classList.contains('on')),j=i+dir;if(j>=0&&j<b.length){const f=()=>b[j].click();f.inner=!!MM.querySelector(':scope>.nhead');return f}}
+    const c=curTab();if(c){const j=ORD.indexOf(c)+dir;if(j>=0&&j<ORD.length){const t=ORD[j];return()=>t==='settings'?go('settings'):goHub(t)}}return null};
+  const parts=f=>f&&f.inner?[...MM.children].filter(c=>!c.classList.contains('nhead')):[MM];
+  const setX=(f,v,tr)=>{[MM,...MM.children].forEach(c=>{c.style.transition=tr||'none';c.style.transform=''});parts(f).forEach(c=>{c.style.transition=tr||'none';c.style.transform=v?`translateX(${v}px)`:''})};
+  MM.addEventListener('touchstart',e=>{g=null;if(!MOB.matches||e.touches.length>1)return;const t=e.touches[0];if(t.clientX<28||document.body.classList.contains('msrch'))return;
+    if(!curTab()&&!inner())return;
+    if(e.target.closest('input,textarea,select,[contenteditable],.scroll,.chips,.mgrid,.dnav'))return;g={x:t.clientX,y:t.clientY,on:false,dx:0,T:{'1':target(1),'-1':target(-1)}}},{passive:true});
   MM.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
     if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){g=null;return}if(Math.abs(dx)<10)return;g.on=true}
-    const i=ORD.indexOf(curTab());let v=dx;if((dx>0&&i===0)||(dx<0&&i===ORD.length-1))v=dx/4;g.dx=v;MM.style.transition='none';MM.style.transform=`translateX(${v}px)`},{passive:true});
-  const end=()=>{if(!g)return;const k=g;g=null;if(!k.on)return;const i=ORD.indexOf(curTab()),dir=k.dx<0?1:-1,j=i+dir,ok=Math.abs(k.dx)>innerWidth*.22&&j>=0&&j<ORD.length;
-    if(!ok){MM.style.transition='transform .25s cubic-bezier(.65,0,.35,1)';MM.style.transform='';setTimeout(()=>MM.style.transition='',260);return}
-    const t=ORD[j];MM.style.transition='none';MM.style.transform='';navBack(()=>t==='settings'?go('settings'):goHub(t),dir,k.dx)};
+    const f=g.T[dx<0?1:-1];let v=dx;if(!f)v=dx/4;g.dx=v;setX(f||g.T[dx<0?-1:1]&&null,v)},{passive:true});
+  const end=()=>{if(!g)return;const k=g;g=null;if(!k.on)return;const dir=k.dx<0?1:-1,fn=Math.abs(k.dx)>innerWidth*.22?k.T[dir]:null;
+    if(!fn){const f=k.T[dir];parts(f).forEach(c=>{c.style.transition='transform .25s cubic-bezier(.65,0,.35,1)';c.style.transform=''});setTimeout(()=>parts(f).forEach(c=>c.style.transition=''),260);return}
+    setX(null,0);[...MM.children].forEach(c=>c.style.transform='');navBack(fn,dir,k.dx,!!fn.inner)};
   MM.addEventListener('touchend',end);MM.addEventListener('touchcancel',end)})();
 $('#tabbar').addEventListener('click',e=>{if(e.target.closest('#tbsearch'))return tbSearch();const b=e.target.closest('.tb');if(!b)return;const t=b.dataset.tab;const ord=['Workspace','Entertainment','Life','settings'],cur=$('#tabbar .tbp .tb.on')?.dataset.tab,dir=ord.indexOf(t)>ord.indexOf(cur)?1:-1;
   if(t==='settings')return S.page==='settings'?0:navBack(()=>go('settings'),dir);
@@ -1337,7 +1349,7 @@ function pNotes(){
   {const d=$('#ndel'),l=$('#nlock');if(d&&l){let t=0,fired=false;const stop=()=>clearTimeout(t);
     d.addEventListener('pointerdown',()=>{fired=false;stop();t=setTimeout(()=>{fired=true;l.click()},3000)});
     ['pointerup','pointerleave','pointercancel'].forEach(ev=>d.addEventListener(ev,stop));
-    d.addEventListener('contextmenu',e=>e.preventDefault());
+    d.addEventListener('contextmenu',e=>e.preventDefault());d.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});d.addEventListener('touchend',e=>{e.preventDefault();if(!fired)d.click()},{passive:false});
     d.addEventListener('click',e=>{if(fired){fired=false;e.stopImmediatePropagation();e.preventDefault()}},true)}}
   if(open)wireRich($(n?'#nb':'#qb'));
   if(n){const up=()=>{const b=$('#nb');if(!h2t(b.innerHTML).trim()&&!b.querySelector('li'))b.innerHTML='';n.title=$('#nt').value;n.body=b.innerHTML;n.fmt=1;n.at=Date.now();save();reenc(n);pill()};
