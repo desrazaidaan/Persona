@@ -10178,10 +10178,40 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
     mark.style.transform = on && rot % 360 ? `rotate(${rot}deg)` : '';
     brand.style.transform = on ? `translate(${m.bx * q}px, ${m.by * q + band}px)` : '';
   };
+  // tarikan cuma bikin mantul; begitu cukup kuat, animasi refresh jalan sendiri dari awal sampai akhir
   const apply = r => {
     shown = r;
-    paint(16 * (1 - Math.exp(-r / 60)), prog(r));
+    const band = 16 * (1 - Math.exp(-r / 60));
+    if (r >= 200) return go(band);
+    paint(band, 0);
   };
+  // satu alur utuh: clover pindah ke atas SAMBIL muter dan membesar, muter lagi di atas, turun sambil muter, lalu refresh
+  const go = band => {
+    refreshing = true;
+    raw = 0;
+    clearTimeout(idle);
+    cancelAnimationFrame(raf);
+    // putaran satu garis waktu (5 putaran, ease-in-out penuh) biar gak tersendat; naik di awal, turun di akhir
+    const T = 2600,
+      UP = 800,
+      DOWN = 800,
+      t0 = performance.now();
+    const step = now => {
+      const t = Math.min(T, now - t0),
+        up = eio(Math.min(1, t / UP)),
+        down = eio(Math.max(0, (t - (T - DOWN)) / DOWN)),
+        q = up * (1 - down);
+      paint(band * (1 - up), q, eio(t / T) * 1800);
+      if (t < T) raf = requestAnimationFrame(step);
+      else {
+        paint(0, 0);
+        save();
+        location.reload();
+      }
+    };
+    raf = requestAnimationFrame(step);
+  };
+
   const animate = (from, to, done, D = 420) => {
     const t0 = performance.now();
     cancelAnimationFrame(raf);
@@ -10204,26 +10234,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
       q = prog(r);
     raw = 0;
     shown = 0;
-    if (q >= 0.98) {
-      // lewat ambang: clover tetap di atas sambil muter, lalu balik ke samping dan app di-refresh
-      refreshing = true;
-      // muter 2 putaran di atas (ease-in-out), lalu turun ke tempat semula sambil terus muter satu putaran dan mengecil
-      animate(
-        { band, q: 1, rot: 360 },
-        { band: 0, q: 1, rot: 1080 },
-        () =>
-          animate(
-            { band: 0, q: 1, rot: 1080 },
-            { band: 0, q: 0, rot: 1440 },
-            () => {
-              save();
-              location.reload();
-            },
-            700
-          ),
-        1100
-      );
-    } else animate({ band, q }, { band: 0, q: 0 });
+    animate({ band, q: 0 }, { band: 0, q: 0 });
   };
   let refreshing = false;
   const pull = add => {
