@@ -8956,8 +8956,8 @@ function onbRender() {
   const v = k => esc(onbD[k] || '');
   const dots = `<div class="onbdots">${[0, 1, 2].map(i => `<i class="${i === onbStep ? 'on' : ''}"></i>`).join('')}</div>`;
   const pages = [
-    `<div class="onbmid"><span class="onblogo"><svg class="mark" viewBox="8 8 84 84" aria-hidden="true">${document.querySelector('aside .mark')?.innerHTML || ''}</svg></span>
-     <h1>Welcome to persona</h1><p class="muted">One private place for your notes, courses, movies, books, songs, money and vehicles. Everything is saved on this device and works offline.</p></div>
+    `<div class="onbmid onbwel"><span class="onblogo"><svg class="mark" viewBox="8 8 84 84" aria-hidden="true">${document.querySelector('aside .mark')?.innerHTML || ''}</svg></span>
+     <div class="onbttl"><h1 class="ow1">Welcome to</h1><h1 class="ow2">Persona</h1></div><p class="muted ow3">One private place for your notes, courses, movies, books, songs, money and vehicles. Everything is saved on this device and works offline.</p></div>
      <div class="onbbot"><button class="btn onbbig" data-onb="next">Continue</button></div>`,
     `<div class="onbmid onbform"><h1>About you</h1><p class="muted">Name and birthday are encrypted with a PIN only you know.</p>
      <label>Username</label><input id="ob-user" value="${v('user')}" autocomplete="off">
@@ -8981,6 +8981,34 @@ function onbRender() {
   o.innerHTML = `<div class="onbin">${onbStep ? `<button class="onbback" data-onb="back" aria-label="Back">${ic('left')}</button>` : ''}${dots}${pages[onbStep]}</div>`;
   o.scrollTop = 0;
   o.querySelectorAll('[data-onb]').forEach(b => (b.onclick = () => onbAct(b.dataset.onb, b)));
+  if (onbStep === 0) onbIntro(o);
+}
+// intro Welcome (sekali per buka app): logo muter pelan-kenceng-pelan di tengah layar, mengecil ke tempatnya,
+// "Welcome to" fade in lalu fade out, "Persona" fade in, 2 detik kemudian deskripsi dan tombol fade in
+let onbIntroDone = false;
+function onbIntro(o) {
+  const ow1 = o.querySelector('.ow1');
+  if (onbIntroDone || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    ow1.style.opacity = 0;
+    return;
+  }
+  onbIntroDone = true;
+  const logo = o.querySelector('.onblogo'),
+    mark = logo.querySelector('.mark'),
+    rest = [o.querySelector('.ow3'), o.querySelector('.onbbot'), o.querySelector('.onbdots')].filter(Boolean),
+    soft = 'cubic-bezier(.45,0,.55,1)',
+    A = (el, kf, delay, duration, easing = soft) => el.animate(kf, { delay, duration, easing, fill: 'both' });
+  const r = logo.getBoundingClientRect(),
+    dx = innerWidth / 2 - (r.left + r.width / 2),
+    dy = innerHeight / 2 - (r.top + r.height / 2),
+    big = `translate(${dx}px, ${dy}px) scale(2)`;
+  // muter di tengah: 2 putaran, pelan di awal, kenceng di tengah, pelan lagi di akhir
+  A(mark, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(720deg)' }], 0, 2600);
+  // diem di tengah selama muter, lalu mengecil ke posisinya
+  A(logo, [{ transform: big }, { transform: big, offset: 0.79 }, { transform: 'none' }], 0, 3300);
+  A(ow1, [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], 3400, 2000);
+  A(o.querySelector('.ow2'), [{ opacity: 0 }, { opacity: 1 }], 5400, 700);
+  rest.forEach(el => A(el, [{ opacity: 0 }, { opacity: 1 }], 8100, 700));
 }
 async function onbAct(a, b) {
   const val = id => ($('#' + id)?.value || '').trim();
