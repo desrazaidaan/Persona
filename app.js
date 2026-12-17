@@ -10121,3 +10121,83 @@ addEventListener('pagehide', () => privLock());
 addEventListener('online', coverQueue);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
   navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+// sidebar ditarik lewat batas atas (scroll paksa ke atas / tarik ke bawah di layar sentuh):
+// isi sidebar turun kayak efek mantul, clover pindah ke atas tulisan persona, lalu balik saat dilepas
+(() => {
+  const aside = document.querySelector('aside'),
+    star = aside?.querySelector('.logo .star'),
+    brand = aside?.querySelector('.logo .brand');
+  if (!aside || !star || !brand) return;
+  let raw = 0,
+    shown = 0,
+    raf = 0,
+    idle = 0,
+    ty = null;
+  const apply = p => {
+    shown = p;
+    if (p < 0.001) {
+      star.style.transform = '';
+      [...aside.children].forEach(c => (c.style.transform = ''));
+      return;
+    }
+    const lift = star._h + 8;
+    // geser semua isi sidebar turun, clover naik sejauh itu juga (posisi layarnya tetap) dan ke tengah tulisan
+    [...aside.children].forEach(c => (c.style.transform = `translateY(${lift * p}px)`));
+    star.style.transform = `translate(${star._dx * p}px, ${-lift * p}px) scale(${1 + 0.35 * p})`;
+  };
+  const measure = () => {
+    star.style.transform = '';
+    const s = star.getBoundingClientRect(),
+      b = brand.getBoundingClientRect();
+    star._dx = b.left + b.width / 2 - (s.left + s.width / 2);
+    star._h = s.height;
+  };
+  const target = () => 1 - Math.exp(-raw / 70);
+  const release = () => {
+    raw = 0;
+    const from = shown,
+      t0 = performance.now();
+    cancelAnimationFrame(raf);
+    const step = now => {
+      const k = Math.min(1, (now - t0) / 420),
+        e = 1 - (1 - k) ** 3;
+      apply(from * (1 - e));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  const pull = add => {
+    if (!raw) measure();
+    cancelAnimationFrame(raf);
+    raw = Math.max(0, Math.min(400, raw + add));
+    apply(target());
+  };
+  aside.addEventListener(
+    'wheel',
+    e => {
+      if (aside.scrollTop > 0 || e.deltaY >= 0) {
+        if (raw) release();
+        return;
+      }
+      pull(-e.deltaY * 0.5);
+      clearTimeout(idle);
+      idle = setTimeout(release, 160);
+    },
+    { passive: true }
+  );
+  aside.addEventListener('touchstart', e => (ty = aside.scrollTop <= 0 ? e.touches[0].clientY : null), { passive: true });
+  aside.addEventListener(
+    'touchmove',
+    e => {
+      if (ty == null) return;
+      const d = e.touches[0].clientY - ty;
+      if (d <= 0) return;
+      if (!raw) measure();
+      raw = Math.min(400, d * 0.8);
+      apply(target());
+    },
+    { passive: true }
+  );
+  ['touchend', 'touchcancel'].forEach(ev => aside.addEventListener(ev, () => ((ty = null), raw && release())));
+})();
