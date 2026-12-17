@@ -2684,6 +2684,14 @@ body.onbon #tabbar {
 }
 .onbttl > h1 {
   grid-area: 1 / 1;
+  margin: 0;
+}
+/* jarak ikon, judul, dan deskripsi di halaman Welcome */
+.onbwel .onblogo .mark {
+  margin-bottom: 36px;
+}
+.onbwel .onbttl {
+  margin-bottom: 24px;
 }
 .onbwel .ow3 {
   max-width: 360px;
