@@ -9005,7 +9005,31 @@ function onbIntro(o) {
   // muter di tengah: 2 putaran, pelan di awal, kenceng di tengah, pelan lagi di akhir
   A(mark, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(720deg)' }], 0, 2600);
   // diem di tengah selama muter, lalu mengecil ke posisinya
-  A(logo, [{ transform: big }, { transform: big, offset: 0.79 }, { transform: 'none' }], 0, 3300);
+  // mengecil pakai animasi sendiri biar ease-in-out-nya penuh (easing di opsi berlaku ke seluruh durasi, bukan per bagian)
+  // mulai pas putaran lagi melambat, jadi nyambung tanpa jeda
+  A(logo, [{ transform: big }, { transform: 'none' }], 2250, 1100, 'cubic-bezier(.65,0,.35,1)');
+  // jari-jari ikon memanjang dan memendek bergantian selama muter, balik ke bentuk asli pas selesai
+  const arms = [...mark.querySelectorAll('circle')]
+    .filter(c => +c.getAttribute('r') > 4)
+    .map(c => {
+      const x = +c.getAttribute('cx') - 50,
+        y = +c.getAttribute('cy') - 50;
+      return { c, p: c.previousElementSibling, deg: (Math.atan2(y, x) * 180) / Math.PI, x, y };
+    });
+  const T = 3300,
+    t0 = performance.now();
+  const wave = now => {
+    const t = Math.min(1, (now - t0) / T),
+      env = Math.sin(Math.PI * t) ** 2;
+    arms.forEach((a, i) => {
+      const k = 1 + 0.22 * env * Math.sin(t * Math.PI * 6 + (i * Math.PI) / 2);
+      a.p?.setAttribute('transform', `translate(50 50) rotate(${a.deg}) scale(${k} 1) rotate(${-a.deg}) translate(-50 -50)`);
+      a.c.setAttribute('transform', `translate(${(k - 1) * a.x} ${(k - 1) * a.y})`);
+    });
+    if (t < 1 && o.isConnected) requestAnimationFrame(wave);
+    else arms.forEach(a => (a.p?.removeAttribute('transform'), a.c.removeAttribute('transform')));
+  };
+  requestAnimationFrame(wave);
   A(ow1, [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], 3400, 2000);
   A(o.querySelector('.ow2'), [{ opacity: 0 }, { opacity: 1 }], 5400, 700);
   rest.forEach(el => A(el, [{ opacity: 0 }, { opacity: 1 }], 8100, 700));
