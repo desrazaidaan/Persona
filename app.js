@@ -10134,17 +10134,21 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
     raf = 0,
     idle = 0,
     ty = null;
-  const apply = p => {
-    shown = p;
-    if (p < 0.001) {
+  // r = seberapa kuat ditarik. Tarikan biasa cuma bikin sidebar mantul sedikit;
+  // clover baru pindah kalau tarikannya kuat banget (lewat ambang)
+  const apply = r => {
+    shown = r;
+    if (r < 0.5) {
       star.style.transform = '';
       [...aside.children].forEach(c => (c.style.transform = ''));
       return;
     }
-    const lift = star._h + 8;
-    // geser semua isi sidebar turun, clover naik sejauh itu juga (posisi layarnya tetap) dan ke tengah tulisan
-    [...aside.children].forEach(c => (c.style.transform = `translateY(${lift * p}px)`));
-    star.style.transform = `translate(${star._dx * p}px, ${-lift * p}px) scale(${1 + 0.35 * p})`;
+    const band = 16 * (1 - Math.exp(-r / 60)),
+      t = Math.min(1, Math.max(0, (r - 170) / 110)),
+      q = t * t * (3 - 2 * t),
+      lift = star._h + 8;
+    [...aside.children].forEach(c => (c.style.transform = `translateY(${band + lift * q}px)`));
+    star.style.transform = `translate(${star._dx * q}px, ${-lift * q}px) scale(${1 + 0.35 * q})`;
   };
   const measure = () => {
     star.style.transform = '';
@@ -10153,7 +10157,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
     star._dx = b.left + b.width / 2 - (s.left + s.width / 2);
     star._h = s.height;
   };
-  const target = () => 1 - Math.exp(-raw / 70);
+  const target = () => raw;
   const release = () => {
     raw = 0;
     const from = shown,
@@ -10170,7 +10174,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
   const pull = add => {
     if (!raw) measure();
     cancelAnimationFrame(raf);
-    raw = Math.max(0, Math.min(400, raw + add));
+    raw = Math.max(0, Math.min(420, raw + add));
     apply(target());
   };
   aside.addEventListener(
@@ -10194,7 +10198,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
       const d = e.touches[0].clientY - ty;
       if (d <= 0) return;
       if (!raw) measure();
-      raw = Math.min(400, d * 0.8);
+      raw = Math.min(420, d * 1.2);
       apply(target());
     },
     { passive: true }
