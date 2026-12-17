@@ -114,7 +114,7 @@ aside,aside *{scrollbar-width:none!important}aside::-webkit-scrollbar,aside *::-
 .navfoot .sidetg{opacity:0;transition:opacity .2s,background .2s,border-color .2s}aside:hover .navfoot .sidetg,.navfoot .sidetg:focus-visible{opacity:1}
 @media(hover:none){.navfoot .sidetg{opacity:1}}
 aside{transition:width .22s ease,padding .22s ease;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
-.sideopen{position:fixed;top:30px;left:18px;z-index:4;display:none}body.sideinl-on .sideopen{display:none!important}.sideinl{width:34px;height:34px;background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.sideinl:hover{opacity:.85}.sideinl .i,.sideinl svg{width:16px!important;height:16px!important}
+.sideopen{position:fixed;top:30px;left:18px;z-index:4;display:none}body.sideinl-on .sideopen{display:none!important}.sideinl{width:34px;height:34px;background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.sideinl:hover{opacity:.85}.nhead:has(>.sideabs){position:relative}.sideabs{position:absolute;right:0}.sideinl{animation:sidein .32s cubic-bezier(.34,1.4,.64,1)}@keyframes sidein{from{opacity:0;transform:scale(.5)}}.sideinl .i,.sideinl svg{width:16px!important;height:16px!important}
 body.sidecol aside{width:0;padding-left:0;padding-right:0;border-right-width:0}
 body.sidecol aside>*{opacity:0;pointer-events:none}
 body.sidecol .sideopen{display:inline-flex}
@@ -801,9 +801,14 @@ document.querySelector('aside').addEventListener('click',e=>{const n=e.target.cl
 function go(p){if(S.page==='settings'&&p!=='settings')privLock();wbgOff();if(p===S.page&&M.__wclose&&M.querySelector('.wpage'))return M.__wclose();if(S.page==='quick'&&p!=='quick')qDraft=null;if(p!==S.page&&(p==='movies'||p==='series'||p==='books'))delete tab[p];S.page=p;{const g=grpOf(p);if(g)lastIn[g]=p}save();renderNav();render();M.scrollTop=0;scrollTo(0,0)}
 function toggleSide(){S.sideCol=!S.sideCol;save();applySide()}
 // desktop: pas sidebar ketutup, tombol buka sidebar pindah ke kiri tombol search halaman
-{const place=()=>{const old=M.querySelector('.sideinl');const sb=M.querySelector('#sbtn');const want=document.body.classList.contains('sidecol')&&!MOB.matches&&sb;
-  document.body.classList.toggle('sideinl-on',!!want);if(!want){old?.remove();return}if(old&&old.nextElementSibling===sb)return;old?.remove();
-  const b=document.querySelector('.sideopen').cloneNode(true);b.classList.remove('sideopen');b.classList.add('sideinl');b.onclick=()=>toggleSide();sb.before(b)};
+{const place=()=>{const old=M.querySelector('.sideinl');const sb=M.querySelector('#sbtn'),nh=M.querySelector('.nhead');const want=document.body.classList.contains('sidecol')&&!MOB.matches&&(sb||nh);
+  document.body.classList.toggle('sideinl-on',!!want);if(!want){old?.remove();return}if(old&&old.isConnected)return;
+  const b=document.querySelector('.sideopen').cloneNode(true);b.classList.remove('sideopen');b.classList.add('sideinl');b.onclick=()=>toggleSide();
+  // ada search: taruh di kirinya. Gak ada: pojok kanan header, sejajar judul
+  const row=nh&&nh.querySelector(':scope>.row');
+  if(sb)sb.before(b);
+  else if(row){const pushed=[...row.children].some(c=>getComputedStyle(c).marginLeft!=='0px'&&c.getBoundingClientRect().right>=row.getBoundingClientRect().right-40);if(!pushed)b.style.marginLeft='auto';row.append(b)}
+  else{const h=nh.querySelector('h1');b.classList.add('sideabs');nh.append(b);if(h)b.style.top=(h.offsetTop+(h.offsetHeight-34)/2)+'px'}};
   setTimeout(()=>{new MutationObserver(()=>place()).observe(M,{childList:true,subtree:false});new MutationObserver(()=>place()).observe(document.body,{attributes:true,attributeFilter:['class']});MOB.addEventListener('change',place);place()},0)}
 // HP: geser dari tepi kiri ke tengah layar = back (kayak app iPhone)
 {let sx=0,sy=0,on=false,dx=0;const bk=()=>MOB.matches&&!document.body.classList.contains('msrch')&&M.querySelector('.h1row>.back');
