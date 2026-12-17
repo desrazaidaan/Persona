@@ -447,7 +447,7 @@ label{display:block;font:600 11px var(--f);letter-spacing:1.5px;text-transform:u
   #tabbar{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#tabbar svg{pointer-events:none}
   #msearch{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:6;display:flex;gap:8px;align-items:center}#msearch:empty{display:none}
   #tabbar{transition:transform .38s ease-in-out,opacity .38s ease-in-out}
-  body.msrch #tabbar{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
+  body.msrch #tabbar,body.nodock #tabbar{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
   #msearch>*,body #msearch>.sbar{animation:msin .38s ease-in-out!important}#msearch.out>*,body #msearch.out>.sbar{animation:msout .38s ease-in-out forwards!important}
   @keyframes msin{from{transform:translateY(90px)}}@keyframes msout{to{transform:translateY(90px)}}
   #msearch{bottom:max(12px,calc(env(safe-area-inset-bottom) - 12px));gap:10px;padding:0;background:none}
@@ -610,7 +610,7 @@ body.sidecol .wsbg{width:0}.wsbg{transition:opacity .8s,width .22s ease}
 @media(max-width:760px){#main h1,#main .h1row h1,#main .nhead h1{font-size:20px!important;line-height:1.15!important}}
 /* detail lagu/podcast gaya Now Playing iOS */
 .smodal{padding:0!important;align-items:center!important;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",var(--f)}
-.smodal .ssin{position:relative;width:100%;max-width:430px;max-height:calc(100vh - 48px);overflow:auto;border-radius:22px;padding:12px 26px 30px;color:#fff;--ink:#fff;--muted:rgba(255,255,255,.62);--line:rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.35);animation:sopen .32s cubic-bezier(.2,.8,.2,1);transition:background .4s}
+.smodal .ssin{overscroll-behavior:contain;-webkit-overflow-scrolling:auto;position:relative;width:100%;max-width:430px;max-height:calc(100vh - 48px);overflow:auto;border-radius:22px;padding:12px 26px 30px;color:#fff;--ink:#fff;--muted:rgba(255,255,255,.62);--line:rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.35);animation:sopen .32s cubic-bezier(.2,.8,.2,1);transition:background .4s}
 @keyframes sopen{from{opacity:0;transform:scale(.96)}}
 @media(max-width:760px){.smodal .ssin{max-width:none;max-height:none;height:100%;border-radius:0;padding:calc(env(safe-area-inset-top) + 8px) 24px calc(env(safe-area-inset-bottom) + 28px);animation:sup .38s cubic-bezier(.2,.8,.2,1)}@keyframes sup{from{transform:translateY(100%)}}}
 .sgrab{display:block;width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.4);border:0;margin:6px auto 22px;cursor:pointer;padding:0}
@@ -932,6 +932,8 @@ function navBack(fn,dir,dx=0,inner=false){if(window.__instant)return fn();if(!MO
       setTimeout(()=>{fx.remove();lg.style.visibility=''},d)}M.animate([{transform:`translateX(calc(${dir*100}% + ${dx}px))`},{transform:'none'}],{duration:d,easing:ease});if(old)old.animate([{transform:`translateX(${dx}px)`},{transform:`translateX(${-dir*100}%)`}],{duration:d,easing:ease}).onfinish=()=>old.remove();return}
   M.animate([{transform:'translateX(-30%)',filter:'brightness(.85)'},{transform:'none',filter:'none'}],{duration:d,easing:ease});
   if(old)old.animate([{transform:'none'},{transform:'translateX(100%)'}],{duration:d,easing:ease}).onfinish=()=>old.remove()}
+// HP: tab bar turun (ease-in-out) selama detail cover film/series/buku/musik kebuka, naik lagi pas ditutup
+new MutationObserver(()=>{const on=!!(document.querySelector('#main>.wpage')||document.querySelector('body>.smodal,body>.modal .detail'));document.body.classList.toggle('nodock',on)}).observe(document.body,{childList:true,subtree:true});
 // HP: geser pakai jari di halaman kategori buat pindah ke kategori sebelah
 (()=>{const ORD=['Workspace','Entertainment','Life','settings'];let g=null;const MM=document.getElementById('main');
   const curTab=()=>S.page==='settings'?'settings':S.page==='hub'?hubG:null;
@@ -1763,7 +1765,7 @@ function songSheet(it){const k='songs';let src=im(it.cover)||it.info?.art||'';
     <button class="splay" data-song>${ic('play','fill')} Play</button>
     <div class="slinks">${it.pod?`<button data-go="album">${ic('mic')} Show</button>`:`<button data-go="album">${ic('music')} Album</button>`}<button data-go="artist">${ic('user')} ${it.pod?'Publisher':'Artist'}</button></div>
     <div class="sinfo">${inf?rows(inf):'<div class="srow"><span>Loading info...</span></div>'}</div></div>`;wire()};
-  const close=()=>{const s=w.querySelector('.ssin');if(!s){w.remove();return}s.style.transition='transform .3s cubic-bezier(.65,0,.35,1),opacity .3s';s.style.transform=MOB.matches?'translateY(100%)':'scale(.96)';s.style.opacity=MOB.matches?'1':'0';w.style.transition='background .3s';w.style.background='transparent';setTimeout(()=>w.remove(),300)};
+  const close=()=>{const s=w.querySelector('.ssin');if(!s){w.remove();return}s.style.transition='transform .3s cubic-bezier(.65,0,.35,1),opacity .3s';s.style.transform=MOB.matches?'translateY(100%)':'scale(.96)';s.style.opacity=MOB.matches?'1':'0';w.style.transition='background .3s';w.style.background='transparent';w.style.pointerEvents='none';s.style.overflow='hidden';setTimeout(()=>{w.style.visibility='hidden';requestAnimationFrame(()=>w.remove())},320)};
   const wire=()=>{w.querySelector('[data-x]').onclick=close;w.querySelector('[data-song]').onclick=()=>songPlay(it);
     w.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>musicOpen(it,b.dataset.go));
     w.querySelector('[data-fv]').onclick=()=>{it.fav=!it.fav;save();pMedia(k);draw(it.info)};
@@ -1773,9 +1775,11 @@ function songSheet(it){const k='songs';let src=im(it.cover)||it.info?.art||'';
     // tarik ke bawah buat nutup (HP)
     const s=w.querySelector('.ssin');let st=null;
     s.addEventListener('touchstart',e=>{st=null;if(e.touches.length>1||s.scrollTop>2)return;st={y:e.touches[0].clientY,x:e.touches[0].clientX,on:false,dy:0}},{passive:true});
-    s.addEventListener('touchmove',e=>{if(!st)return;const dy=e.touches[0].clientY-st.y,dx=e.touches[0].clientX-st.x;if(!st.on){if(dy<0||Math.abs(dx)>Math.abs(dy)){st=null;return}if(dy<8)return;st.on=true}
+    s.addEventListener('touchmove',e=>{if(!st)return;const dy=e.touches[0].clientY-st.y,dx=e.touches[0].clientX-st.x;if(!st.on){if(dy<0||Math.abs(dx)>Math.abs(dy)){st=null;return}
+      // dari gerakan pertama udah diambil alih, biar iPhone gak sempet mulai scroll/mantul sendiri (itu yang bikin layar nyangkut abis sheet-nya dibuang)
+      if(e.cancelable)e.preventDefault();if(dy<8)return;st.on=true}
       if(e.cancelable)e.preventDefault();st.dy=dy;s.style.transition='none';s.style.transform=`translateY(${dy}px)`},{passive:false});
-    s.addEventListener('touchend',()=>{if(!st)return;const k2=st;st=null;if(!k2.on)return;if(k2.dy>110)return close();s.style.transition='transform .28s cubic-bezier(.65,0,.35,1)';s.style.transform=''})};
+    const se=()=>{if(!st)return;const k2=st;st=null;if(!k2.on)return;if(k2.dy>110)return close();s.style.transition='transform .28s cubic-bezier(.65,0,.35,1)';s.style.transform=''};s.addEventListener('touchend',se);s.addEventListener('touchcancel',se)};
   w.onclick=e=>{if(e.target===w)close()};const esck=e=>{if(e.key==='Escape'){close();removeEventListener('keydown',esck)}};addEventListener('keydown',esck);
   document.body.append(w);draw(it.info&&it.info.v===1?it.info:null);
   coverTint(src).then(c=>{w.__bg=tintBg(c);const s=w.querySelector('.ssin');if(s)s.style.background=w.__bg});
