@@ -1,0 +1,9710 @@
+/* ---------- data ---------- */
+const KEY = 'diary.v1';
+const IC = {
+  ext: '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  'info': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/>',
+  'code': '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+  'eye': '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  'upload': '<path d="M12 15V3M7 8l5-5 5 5"/><path d="M20 15v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4"/>',
+  'car':
+    '<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/>',
+  'pie': '<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+  'minus': '<path d="M5 12h14"/>',
+  'bookmark': '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/>',
+  'quick': '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  'notes': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+  'grad': '<path d="M22 10L12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5M22 10v6"/>',
+  'film':
+    '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M3 12h18"/>',
+  'tv': '<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M8 2.5l4 3.5 4-3.5"/>',
+  'book': '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+  'music': '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  'diary':
+    '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6M9 11h4"/>',
+  'wallet':
+    '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M6 6l9-3 1.5 3"/>',
+  'scooter':
+    '<circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M8.5 16.5h6l2.5-6h-4"/><path d="M14 5h2.5l2 11.5"/><path d="M5.5 16.5L8 11h5"/>',
+  'gear':
+    '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  'grip':
+    '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
+  'star': '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3l-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/>',
+  'check': '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  'x': '<path d="M6 6l12 12M18 6L6 18"/>',
+  'left': '<path d="M15 5l-7 7 7 7"/>',
+  'right': '<path d="M9 5l7 7-7 7"/>',
+  'up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  'down': '<path d="M12 5v14M6 13l6 6 6-6"/>',
+  'sun':
+    '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  'moon': '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  'monitor': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  'siren': '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14v-3H5zM12 3v2M4.2 6.2l1.4 1.4M19.8 6.2l-1.4 1.4"/>',
+  'copy':
+    '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  'list': '<path d="M8 6h13M8 12h13M8 18h9M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  'play': '<path d="M7 4.5v15l12-7.5z"/>',
+  'ok': '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+  'briefcase':
+    '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/>',
+  'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  'laptop': '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/>',
+  'coins': '<circle cx="9" cy="9" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18M8 7h1.5v4"/>',
+  'award': '<circle cx="12" cy="8" r="6"/><path d="M8.2 12.8L7 22l5-3 5 3-1.2-9.2"/>',
+  'store':
+    '<path d="M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/>',
+  'trend': '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+  'bank': '<path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10l10-7 10 7z"/>',
+  'percent': '<path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+  'refund': '<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>',
+  'users': '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 9M22 21a7 7 0 0 0-4-6.3"/>',
+  'gift':
+    '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5"/>',
+  'sparkle':
+    '<path d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9zM19 16l.8 2.2 2.2.8-2.2.8L19 22l-.8-2.2-2.2-.8 2.2-.8z"/>',
+  'package': '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  'utensils': '<path d="M4 2v7a3 3 0 0 0 6 0V2M7 2v20M18 2c-2 0-3.5 3-3.5 7H18M18 2v20"/>',
+  'coffee': '<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M7 2v3M11 2v3M15 2v3"/>',
+  'cart': '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.5h11.5L21.5 7H6"/>',
+  'fuel':
+    '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 12h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
+  'parking': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>',
+  'wrench':
+    '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  'home': '<path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+  'bulb': '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',
+  'phone': '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  'printer':
+    '<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  'shirt': '<path d="M20.4 6.6L16 3a4 4 0 0 1-8 0L3.6 6.6l2 4L8 9.5V21h8V9.5l2.4 1.1z"/>',
+  'droplet': '<path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.3 0z"/>',
+  'pulse':
+    '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/><path d="M3.5 12h5l1.5-3 3 6 1.5-3h6"/>',
+  'heart':
+    '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  'game': '<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>',
+  'plane':
+    '<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  'swap': '<path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/>',
+  'receipt': '<path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  'card': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  'paw':
+    '<circle cx="6" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="15" cy="5.5" r="2"/><circle cx="19" cy="10" r="2"/><path d="M8 17.5c0-3 2-6 4.5-6s4.5 3 4.5 6a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 8 17.5z"/>',
+  'oil':
+    '<path d="M3 10h10l3 3h4l1.5-2-1.5 7H5a2 2 0 0 1-2-2z"/><path d="M7 10V7h4M7 7h4"/><path d="M20 5.5c0 .8-.7 1.5-1 2.5"/>',
+  'wind': '<path d="M3 8h10a3 3 0 1 0-3-3M3 16h13a3 3 0 1 1-3 3M3 12h17a2.5 2.5 0 1 0-2.5-2.5"/>',
+  'zap': '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  'belt':
+    '<rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="12" r="2"/>',
+  'roller': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',
+  'disc': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+  'brake': '<path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path d="M12 7.5v6M12 16.5h.01"/>',
+  'drops':
+    '<path d="M7 16.3c2.2 0 4-1.8 4-4 0-1.2-.6-2.3-1.8-3.3S7.3 6.5 7 5.3c-.3 1.2-1 2.4-2.2 3.4S3 11 3 12.3c0 2.2 1.8 4 4 4zM12.6 6.6A11 11 0 0 0 14 3c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a7 7 0 0 1-11.9 5"/>',
+  'thermo': '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',
+  'fan':
+    '<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7s3 4-2 7M14 12c4 0 7 1 7 4s-4 3-7-2M12 14c0 4-1 7-4 7s-3-4 2-7M10 12c-4 0-7-1-7-4s4-3 7 2"/>',
+  'syringe':
+    '<path d="M18 2l4 4M17 7l3-3M19 9L8.7 19.3a1 1 0 0 1-1.4 0l-2.6-2.6a1 1 0 0 1 0-1.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/>',
+  'tire': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>',
+  'gauge': '<path d="M12 14l4-4M3.3 19a10 10 0 1 1 17.4 0z"/>',
+  'battery': '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 12h4M8 10v4M13 12h3"/>',
+  'plate': '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h12M6 14h7"/>',
+  'chain':
+    '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  'mirror': '<ellipse cx="12" cy="9" rx="6" ry="6"/><path d="M12 15v7M9 22h6"/>',
+  'nut': '<path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><circle cx="12" cy="12" r="3"/>'
+};
+Object.assign(IC, {
+  clockf: '<circle cx="12" cy="12" r="9"/><path class="hole" d="M12 7v5l3 2"/>',
+  bookmark: '<path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>',
+  unsave: '<path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/><path d="M3 3l18 18"/>',
+  mute: '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>',
+  vol: '<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/>',
+  up: '<path d="M6 15l6-6 6 6"/>',
+  down: '<path d="M6 9l6 6 6-6"/>',
+  undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  redo: '<path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+  olist:
+    '<path d="M10 6h11M10 12h11M10 18h11M4 4.5h1.5V9M4 9h3M4 14.5c0-.8.7-1.5 1.5-1.5S7 13.7 7 14.5c0 1.2-3 2.3-3 4.5h3"/>',
+  selall:
+    '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9h8M8 12h8M8 15h5"/>',
+  eraser:
+    '<path d="M7 21h13M5.5 15.5l9-9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L13 18H8.5l-3-3a1.4 1.4 0 0 1 0-2zM10 11l6 6"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>',
+  trash:
+    '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13a1.5 1.5 0 0 0 1.5 1.4h7a1.5 1.5 0 0 0 1.5-1.4L18 7M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:
+    '<path d="M10.6 5.1A10.5 10.5 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.4 3.3M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M3 3l18 18M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  imp: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+  tasbih:
+    '<circle cx="12" cy="4.5" r="2"/><circle cx="6.5" cy="8" r="2"/><circle cx="17.5" cy="8" r="2"/><circle cx="5.5" cy="14" r="2"/><circle cx="18.5" cy="14" r="2"/><path d="M12 6.5v8M12 14.5l-2.5 6h5z"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
+  dawn: '<path d="M12 2v6M9 5l3-3 3 3M4.9 10.9l1.4 1.4M19.1 10.9l-1.4 1.4M2 18h20M6 18a6 6 0 0 1 12 0M5 22h14"/>',
+  noon: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  asr: '<circle cx="9" cy="10" r="4"/><path d="M9 2v1.5M2.5 10H4M4.4 5.4l1 1M13.6 5.4l-1 1M10 20h10M14 16h8"/>',
+  dusk: '<path d="M12 8V2M9 5l3 3 3-3M4.9 10.9l1.4 1.4M19.1 10.9l-1.4 1.4M2 18h20M6 18a6 6 0 0 1 12 0M5 22h14"/>',
+  night: '<path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/><path d="M18 2.5v4M16 4.5h4"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  mosque:
+    '<path d="M12 3c2.5 2 4.5 3.2 4.5 6.5h-9C7.5 6.2 9.5 5 12 3z"/><path d="M4 21V11.5h16V21M2 21h20M10 21v-3.5a2 2 0 0 1 4 0V21M4 11.5V7M20 11.5V7M12 3V1.5"/>'
+});
+const ic = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24">${IC[n] || IC.nut}</svg>`;
+const ENT = ['movies', 'series', 'books', 'songs'];
+const groups = () => [
+  ['Workspace', S.order.filter(k => !ENT.includes(k))],
+  ['Entertainment', S.order.filter(k => ENT.includes(k))]
+];
+const PAGES = {
+  quick: ['quick', 'Quick Notes'],
+  notes: ['notes', 'Notes'],
+  courses: ['grad', 'Courses'],
+  movies: ['film', 'Movies'],
+  series: ['tv', 'Series'],
+  books: ['book', 'Books'],
+  songs: ['music', 'Music']
+};
+const MEDIA = {
+  movies: { one: 'movie', sq: false },
+  series: { one: 'series', sq: false },
+  books: { one: 'book', sq: false },
+  songs: { one: 'song', sq: true }
+};
+const blank = {
+  order: Object.keys(PAGES),
+  quick: [],
+  notes: [],
+  courses: [],
+  movies: [],
+  series: [],
+  books: [],
+  songs: [],
+  income: [],
+  expense: [],
+  motor: null,
+  playlists: [],
+  reminders: [],
+  sholat: null,
+  me: { name: '', kelas: '' },
+  theme: 'system',
+  page: 'quick'
+};
+let S;
+try {
+  S = Object.assign({}, blank, JSON.parse(localStorage.getItem(KEY) || '{}'));
+} catch (e) {
+  try {
+    localStorage.setItem(KEY + '.bad', localStorage.getItem(KEY));
+  } catch (_) {}
+  S = { ...blank };
+}
+function normS() {
+  // nama kategori Finance dan komponen motor lama (bahasa Indonesia) diganti ke bahasa Inggris sekali jalan
+  {
+    const EN = {
+      'Gaji': 'Salary',
+      'Uang saku': 'Allowance',
+      'Beasiswa': 'Scholarship',
+      'Jualan': 'Sales',
+      'Investasi': 'Investment',
+      'Bunga bank': 'Bank interest',
+      'Pinjaman diterima': 'Loan received',
+      'Hadiah': 'Gift',
+      'THR': 'Holiday bonus',
+      'Lainnya': 'Other',
+      'Makan': 'Food',
+      'Jajan & kopi': 'Snacks & coffee',
+      'Belanja harian': 'Groceries',
+      'Bensin': 'Fuel',
+      'Ojol & transport': 'Ride hailing & transport',
+      'Parkir & tol': 'Parking & tolls',
+      'Servis motor': 'Motor service',
+      'Kos & sewa': 'Rent',
+      'Listrik & air': 'Electricity & water',
+      'Pulsa & kuota': 'Phone & data',
+      'Langganan': 'Subscription',
+      'Kuliah & UKT': 'Tuition',
+      'Buku & alat tulis': 'Books & stationery',
+      'Print & fotokopi': 'Printing & copies',
+      'Pakaian': 'Clothing',
+      'Skincare & perawatan': 'Skincare & care',
+      'Kesehatan': 'Health',
+      'Hiburan': 'Entertainment',
+      'Liburan': 'Travel',
+      'Hadiah orang': 'Gifts for others',
+      'Donasi': 'Donations',
+      'Bayar utang': 'Debt payment',
+      'Pajak & admin': 'Taxes & fees',
+      'Cicilan': 'Installments',
+      'Hewan peliharaan': 'Pets',
+      'Oli mesin': 'Engine oil',
+      'Oli gardan': 'Gear oil',
+      'Filter udara': 'Air filter',
+      'Busi': 'Spark plug',
+      'Servis CVT (bersihin)': 'CVT service (clean)',
+      'Kampas ganda': 'Clutch shoes',
+      'Kampas rem depan': 'Front brake pads',
+      'Kampas rem belakang': 'Rear brake pads',
+      'Minyak rem': 'Brake fluid',
+      'Air radiator (coolant)': 'Radiator coolant',
+      'Bersihin throttle body': 'Clean throttle body',
+      'Bersihin injektor': 'Clean injector',
+      'Ban depan': 'Front tire',
+      'Ban belakang': 'Rear tire',
+      'Aki': 'Battery',
+      'Lampu & klakson (cek)': 'Lights & horn (check)',
+      'Tekanan ban (cek)': 'Tire pressure (check)',
+      'Pajak STNK tahunan': 'Annual STNK tax',
+      'Ganti plat (5 tahunan)': 'Plate renewal (5 years)'
+    };
+    const fx = x => {
+      if (x && EN[x.name]) x.name = EN[x.name];
+    };
+    (S.income || []).forEach(fx);
+    (S.expense || []).forEach(fx);
+    (S.motor?.items || []).forEach(fx);
+  }
+  S.order = S.order.filter(k => k in PAGES);
+  Object.keys(PAGES).forEach(k => {
+    if (!S.order.includes(k)) S.order.push(k);
+  });
+}
+// kendaraan jadi list (bisa lebih dari 1). S.motor / S.car lama dipindah ke S.vehicles sekali aja
+function vehMig() {
+  if (S.vehicles) return;
+  S.vehicles = [];
+  for (const k of ['motor', 'car']) {
+    const v = S[k];
+    if (v && (v.name || v.odo || v.log?.length || v.spec || Object.values(v.doc || {}).some(Boolean)))
+      S.vehicles.push({ ...v, id: 'v' + Date.now().toString(36) + k, kind: k });
+    delete S[k];
+  }
+}
+const _normS = normS;
+normS = function () {
+  _normS();
+  vehMig();
+  if (S.previews) S.previews = S.previews.filter(d => Date.now() - (d.last || d.at) < 2592e6);
+};
+normS();
+// ---------- salinan lengkap data di IndexedDB: localStorage cuma muat ~5 MB, jadi library lagu ribuan bisa gagal kesimpen di sana ----------
+let stDbP = null;
+const stDb = () =>
+  (stDbP ||= new Promise((res, rej) => {
+    const r = indexedDB.open('diary-state', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('s');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  }));
+async function stTx(mode, fn) {
+  const db = await stDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('s', mode),
+      rq = fn(tx.objectStore('s'));
+    tx.oncomplete = () => res(rq?.result);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+let stT = 0,
+  stLast = null,
+  lsFullWarned = false;
+function stFlush() {
+  clearTimeout(stT);
+  if (stLast == null) return;
+  const v = stLast;
+  stLast = null;
+  stTx('readwrite', st => st.put({ t: Date.now(), v }, 'main')).catch(() => {});
+}
+addEventListener('pagehide', stFlush);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stFlush();
+});
+// pas dibuka: kalau salinan IndexedDB lebih baru (misal localStorage penuh), pakai itu
+async function stateBoot() {
+  try {
+    const r = await stTx('readonly', st => st.get('main'));
+    const lsT = +localStorage.getItem(KEY + '.t') || 0;
+    if (r && r.v && r.t > lsT + 1000) {
+      S = Object.assign({}, blank, JSON.parse(r.v));
+      normS();
+    } else if (!r) save();
+  } catch (_) {}
+}
+// ---------- gambar (cover, logo) disimpen di IndexedDB; di S cuma referensi "idb:<key>" biar localStorage (5 MB) gak penuh ----------
+const IMGF = ['cover', 'logo'],
+  IMGC = ['books', 'movies', 'series', 'songs'],
+  imgMap = new Map(),
+  imgPend = new Set();
+let imgDbP = null;
+const imgDb = () =>
+  (imgDbP ||= new Promise((res, rej) => {
+    const r = indexedDB.open('diary-img', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('i');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  }));
+async function imgTx(mode, fn) {
+  const db = await imgDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('i', mode),
+      rq = fn(tx.objectStore('i'));
+    tx.oncomplete = () => res(rq?.result);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+const im = x =>
+  typeof x === 'string' && x.startsWith('idb:')
+    ? imgMap.get(x.slice(4)) || ''
+    : S.offline && /^https?:/.test(x || '')
+      ? ''
+      : x || '';
+// Offline Mode: semua koneksi ke luar (API, cover online, trailer) dimatiin; yang kesimpen di perangkat tetep jalan
+const net = () => navigator.onLine && !S.offline,
+  offMsg = () => (S.offline ? 'Offline Mode is on, turn it off in Settings' : 'You are offline');
+{
+  const f0 = window.fetch.bind(window);
+  window.fetch = (u, o) => {
+    const url = typeof u === 'string' ? u : u?.url || '';
+    if (S.offline && /^https?:/.test(url) && new URL(url, location.href).origin !== location.origin)
+      return Promise.reject(new TypeError('Offline Mode'));
+    return f0(u, o);
+  };
+}
+// JPEG/PNG tanpa transparansi dikompres ulang jadi WebP (lebih kecil sekitar 30%), dipake kalau emang lebih kecil
+async function toWebp(bl) {
+  if (!/jpe?g/.test(bl.type)) return bl;
+  try {
+    const b = await createImageBitmap(bl),
+      c = document.createElement('canvas');
+    c.width = b.width;
+    c.height = b.height;
+    c.getContext('2d').drawImage(b, 0, 0);
+    const w = await new Promise(r => c.toBlob(r, 'image/webp', 0.82));
+    return w && w.type === 'image/webp' && w.size < bl.size ? w : bl;
+  } catch (_) {
+    return bl;
+  }
+}
+async function imgPut(key, dataUrl) {
+  try {
+    const bl = await toWebp(await (await fetch(dataUrl)).blob());
+    await imgTx('readwrite', st => st.put(bl, key));
+    imgPend.delete(key);
+    save();
+  } catch (_) {}
+}
+function stashImgs() {
+  let n = 0;
+  for (const c of IMGC)
+    for (const it of S[c] || [])
+      for (const f of IMGF) {
+        const v = it[f];
+        if (typeof v === 'string' && v.startsWith('data:')) {
+          const key = uid() + n;
+          imgMap.set(key, v);
+          imgPend.add(key);
+          it[f] = 'idb:' + key;
+          imgPut(key, v);
+          n++;
+        }
+      }
+  return n;
+}
+// selama gambar belum beres masuk IndexedDB, localStorage tetep nyimpen versi aslinya biar gak ada yang ilang
+const ser = () => {
+  stashImgs();
+  return JSON.stringify(S, (k, v) =>
+    typeof v === 'string'
+      ? v.startsWith('idb:') && imgPend.has(v.slice(4))
+        ? imgMap.get(v.slice(4))
+        : v
+      : v && typeof v === 'object' && v.enc && v.lock === true
+        ? Object.fromEntries(Object.entries(v).filter(([kk]) => !['title', 'body', 'text'].includes(kk)))
+        : v
+  );
+};
+const save = () => {
+  const v = ser();
+  stLast = v;
+  clearTimeout(stT);
+  stT = setTimeout(stFlush, 400);
+  syncSoon();
+  try {
+    localStorage.setItem(KEY, v);
+    localStorage.setItem(KEY + '.t', Date.now());
+    lsFullWarned = false;
+  } catch (e) {
+    if (!lsFullWarned) {
+      lsFullWarned = true;
+      toast('Saved to the big storage (IndexedDB). Back up regularly.');
+    }
+  }
+};
+async function imgBoot() {
+  try {
+    navigator.storage?.persist?.();
+    const keys = await imgTx('readonly', st => st.getAllKeys()),
+      vals = await imgTx('readonly', st => st.getAll());
+    keys.forEach((k, i) => imgMap.set(k, URL.createObjectURL(vals[i])));
+    if (stashImgs()) save(); // migrasi cover lama (dataURL) sekali jalan
+    const used = new Set();
+    for (const c of IMGC)
+      for (const it of S[c] || [])
+        for (const f of IMGF) if (typeof it[f] === 'string' && it[f].startsWith('idb:')) used.add(it[f].slice(4));
+    const orphan = keys.filter(k => !used.has(k));
+    if (orphan.length)
+      imgTx('readwrite', st => {
+        orphan.forEach(k => st.delete(k));
+      }).catch(() => {});
+  } catch (_) {}
+}
+// backup: referensi idb diganti gambar aslinya biar file backup lengkap
+async function serFull() {
+  const o = JSON.parse(ser());
+  for (const c of IMGC)
+    for (const it of o[c] || [])
+      for (const f of IMGF) {
+        const v = it[f];
+        if (typeof v === 'string' && v.startsWith('idb:')) {
+          try {
+            const bl = await imgTx('readonly', st => st.get(v.slice(4)));
+            it[f] = bl
+              ? await new Promise(r => {
+                  const fr = new FileReader();
+                  fr.onload = () => r(fr.result);
+                  fr.readAsDataURL(bl);
+                })
+              : '';
+          } catch (_) {
+            it[f] = '';
+          }
+        }
+      }
+  return JSON.stringify(o);
+}
+async function storStat() {
+  const ls = (localStorage.getItem(KEY) || '').length * 2;
+  let n = 0,
+    sz = 0;
+  try {
+    const v = await imgTx('readonly', st => st.getAll());
+    n = v.length;
+    sz = v.reduce((t, b) => t + b.size, 0);
+  } catch (_) {}
+  const mb = x => (x / 1048576).toLocaleString(NLOC(), { maximumFractionDigits: x < 1048576 ? 2 : 1 });
+  return `Text data ${mb(ls)} MB of about 5 MB · Images ${mb(sz)} MB (${n} covers)`;
+}
+// ---------- bahasa: UI ditulis dalam bahasa Inggris, kalau pilih Indonesia teksnya diterjemahin pas tampil ----------
+const ID_TX = {
+  'Motorcycle': 'Motor',
+  'Display size': 'Ukuran tampilan',
+  'Clips': 'Klip',
+  'Paste a message here': 'Tempel pesan di sini',
+  'Saved to Clips': 'Tersimpan di Klip',
+  'Copied': 'Disalin',
+  'Could not copy': 'Gagal menyalin',
+  'Delete this clip?': 'Hapus klip ini?',
+  'No clips found.': 'Klip tidak ditemukan.',
+  'No clips yet. Paste a whole message above and it stays in one piece.':
+    'Belum ada klip. Tempel pesan utuh di atas, isinya tetep utuh gak kepisah.',
+  'Workspace': 'Ruang kerja',
+  'Life': 'Keseharian',
+  'About': 'Tentang',
+  'Your data': 'Data kamu',
+  'Links': 'Tautan',
+  'Source code': 'Kode sumber',
+  'An offline, all-in-one personal app: notes, reminders, courses, movies, series, songs, books, prayer times, finance and vehicle care in one place. No account and no server.':
+    'Aplikasi pribadi all-in-one yang jalan offline: catatan, pengingat, mata kuliah, film, series, lagu, buku, jadwal sholat, keuangan dan perawatan kendaraan dalam satu tempat. Tanpa akun dan tanpa server.',
+  'Everything stays on this device. Nothing leaves it unless you turn on Cloud sync, which uploads your data encrypted with a password only you know. Your private profile is encrypted with your PIN.':
+    'Semua data tetap di perangkat ini. Gak ada yang keluar kecuali kamu nyalain Cloud sync, yang ngirim data terenkripsi pakai password yang cuma kamu tau. Profil privat dienkripsi pakai PIN kamu.',
+  'Made by desrazaidaan. Movie and series data from TMDB, books from Open Library, songs from iTunes, prayer times from Kemenag via myQuran.':
+    'Dibuat oleh desrazaidaan. Data film dan series dari TMDB, buku dari Open Library, lagu dari iTunes, jadwal sholat dari Kemenag lewat myQuran.',
+  'History': 'Riwayat',
+  'Move back to Reminders': 'Balikin ke Reminders',
+  'Moved back to Reminders': 'Dibalikin ke Reminders',
+  'No history yet. Checked reminders move here after 24 hours.':
+    'Belum ada riwayat. Reminder yang dicentang pindah ke sini setelah 24 jam.',
+  'Not filled in yet': 'Belum diisi',
+  'Country': 'Negara',
+  'State or province': 'Negara bagian atau provinsi',
+  'City': 'Kota',
+  'Choose city': 'Pilih kota',
+  'Region': 'Provinsi',
+  'Education': 'Pendidikan',
+  'Private': 'Privat',
+  'Address': 'Alamat',
+  'Gender': 'Jenis kelamin',
+  'Male': 'Laki-laki',
+  'Female': 'Perempuan',
+  'Relationship': 'Status hubungan',
+  'Single': 'Lajang',
+  'In a relationship': 'Pacaran',
+  'Engaged': 'Tunangan',
+  'Married': 'Menikah',
+  'Hobbies': 'Hobi',
+  'Lock': 'Kunci',
+  'Unlock': 'Buka',
+  'Forgot PIN': 'Lupa PIN',
+  'Create PIN': 'Bikin PIN',
+  'Repeat PIN': 'Ulangi PIN',
+  'New PIN (at least 4 characters)': 'PIN baru (minimal 4 karakter)',
+  'School': 'Sekolah',
+  'From': 'Dari',
+  'To': 'Sampai',
+  'Notes': 'Catatan',
+  'Major, achievements': 'Jurusan, prestasi',
+  'Kindergarten (TK)': 'TK',
+  'Elementary (SD)': 'SD',
+  'Junior high (SMP)': 'SMP',
+  'Senior high (SMA/SMK)': 'SMA/SMK',
+  'College': 'Kuliah',
+  'Wrong PIN': 'PIN salah',
+  'The PINs don’t match': 'PIN-nya gak sama',
+  'PIN needs at least 4 characters': 'PIN minimal 4 karakter',
+  'Private profile is on': 'Profil privat aktif',
+  'Locked. Enter your PIN to see and edit your private profile and education.':
+    'Terkunci. Masukin PIN buat liat dan edit profil privat dan pendidikan.',
+  'Name, NIM, address, country, region, gender, relationship, hobbies and education are encrypted with a PIN only you know. Nobody can read them without it, and it can’t be recovered if you forget it.':
+    'Nama, NIM, alamat, negara, provinsi, jenis kelamin, status hubungan, hobi dan pendidikan dienkripsi pakai PIN yang cuma lo tau. Gak ada yang bisa baca tanpa PIN itu, dan PIN-nya gak bisa dipulihin kalau lupa.',
+  'Edit playlist': 'Edit playlist',
+  'Remove from playlist': 'Hapus dari playlist',
+  'Move up': 'Naikin',
+  'Move down': 'Turunin',
+  'Mark as read': 'Tandai udah dibaca',
+  'Close preview?': 'Tutup pratinjau?',
+  'Keep 15 minutes': 'Simpen 15 menit',
+  'Discard': 'Buang',
+  'or click to choose one. Text files like .txt and .json work too. Files are kept for 30 days after you last open them.':
+    'atau klik buat milih. File teks kayak .txt dan .json juga bisa. File disimpen 30 hari sejak terakhir dibuka.',
+  'Delete this file from Preview?': 'Hapus file ini dari Pratinjau?',
+  'Delete file': 'Hapus file',
+  'No quick notes yet.': 'Belum ada quick note.',
+  'Preview': 'Pratinjau',
+  'Open file': 'Buka file',
+  'Close file': 'Tutup file',
+  'Drop a .md file here': 'Taruh file .md di sini',
+  'or click to choose one. Text files like .txt and .json work too.':
+    'atau klik buat milih. File teks kayak .txt dan .json juga bisa.',
+  'Only text files like .md or .txt can be previewed': 'Cuma file teks kayak .md atau .txt yang bisa dibuka',
+  'That file is too big to preview (max 5 MB)': 'File-nya kegedean (maks 5 MB)',
+  'Cloud sync': 'Sinkron cloud',
+  'Sync now': 'Sinkron sekarang',
+  'Disconnect': 'Putuskan',
+  'Turn on sync': 'Nyalain sinkron',
+  'Sync password': 'Password sinkron',
+  'GitHub token (gist permission)': 'Token GitHub (izin gist)',
+  'At least 6 characters': 'Minimal 6 karakter',
+  'Create a token here': 'Bikin token di sini',
+  'Saves all your Persona data to a private, encrypted GitHub Gist, so clearing cookies or switching devices never loses it.':
+    'Nyimpen semua data Persona ke GitHub Gist pribadi yang dienkripsi, jadi clear cookies atau ganti device gak bikin data ilang.',
+  'Your data is encrypted with this password before upload. Remember it: you need it with the token to restore your data.':
+    'Data lo dienkripsi pakai password ini sebelum di-upload. Inget baik-baik: password ini dan token dibutuhin buat balikin data lo.',
+  'Synced from cloud': 'Disinkron dari cloud',
+  'Cloud sync is on': 'Sinkron cloud nyala',
+  'Synced': 'Tersinkron',
+  'Syncing…': 'Lagi sinkron…',
+  'Connecting…': 'Lagi nyambung…',
+  'Wrong sync password': 'Password sinkron salah',
+  'Not synced yet': 'Belum pernah sinkron',
+  'Last sync failed, will retry.': 'Sinkron terakhir gagal, nanti dicoba lagi.',
+  'Trailer sound': 'Suara trailer',
+  'Play trailers with sound': 'Putar trailer dengan suara',
+  'When you open a movie or series, its trailer plays muted by default. Turn this on to hear it right away.':
+    'Pas buka movie atau series, trailernya diputar tanpa suara. Nyalain ini biar langsung kedengeran.',
+  'Trailers will play with sound': 'Trailer diputar dengan suara',
+  'Trailers will play muted': 'Trailer diputar tanpa suara',
+  'Edit vehicle': 'Edit kendaraan',
+  'Add car': 'Tambah mobil',
+  'Add motorcycle': 'Tambah motor',
+  'Edit specs': 'Edit spek',
+  'Add': 'Tambah',
+  'Delete vehicle': 'Hapus kendaraan',
+  'Vehicle added': 'Kendaraan ditambah',
+  'My car': 'Mobil gue',
+  'My motorcycle': 'Motor gue',
+  'No odometer yet': 'Odometer belum diisi',
+  'Parts locked': 'Parts terkunci',
+  'Parts are locked': 'Parts masih terkunci',
+  'Fill in this vehicle’s specs first so the parts list matches it.':
+    'Isi spek kendaraan ini dulu biar daftar parts-nya cocok.',
+  'Fill in specs': 'Isi spek',
+  'No cars yet. Tap + to add your car and its specs.': 'Belum ada mobil. Pencet + buat nambah mobil dan speknya.',
+  'No motorcycles yet. Tap + to add your motorcycle and its specs.':
+    'Belum ada motor. Pencet + buat nambah motor dan speknya.',
+  'Car': 'Mobil',
+  'Car service': 'Servis mobil',
+  'Car name': 'Nama mobil',
+  'Powertrain': 'Penggerak',
+  'Gasoline': 'Bensin',
+  'Hybrid': 'Hybrid',
+  'Transmission': 'Transmisi',
+  'Automatic': 'Otomatis',
+  'Timing chain': 'Rantai keteng',
+  'SIM A valid until': 'SIM A berlaku sampai',
+  'Set up your car': 'Atur mobil lo',
+  'Tap + to fill in its specs so the parts list matches your car.':
+    'Pencet + buat isi speknya biar daftar parts cocok sama mobil lo.',
+  'Vehicle specs': 'Spek kendaraan',
+  'Motorcycle name': 'Nama motor',
+  'Type': 'Tipe',
+  'Automatic (scooter)': 'Matic',
+  'Semi-automatic (moped)': 'Bebek',
+  'Manual clutch (sport)': 'Kopling (sport)',
+  'Electric': 'Listrik',
+  'Fuel system': 'Sistem bahan bakar',
+  'Injection': 'Injeksi',
+  'Carburetor': 'Karburator',
+  'Cooling': 'Pendingin',
+  'Air cooled': 'Udara',
+  'Liquid cooled (radiator)': 'Cairan (radiator)',
+  'Front brake': 'Rem depan',
+  'Rear brake': 'Rem belakang',
+  'Disc': 'Cakram',
+  'Drum': 'Tromol',
+  'Parts will be matched to these specs. Your logged service data and your own custom parts are kept.':
+    'Parts bakal disesuaiin sama spek ini. Data servis dan part buatan lo sendiri tetep aman.',
+  'Specs saved': 'Spek disimpan',
+  'Set up your motorcycle': 'Atur motor lo',
+  'Tap + to fill in its specs so the parts list matches your bike.':
+    'Pencet + buat isi speknya biar daftar parts cocok sama motor lo.',
+  'Decrease': 'Kurangi',
+  'Increase': 'Tambah',
+  'New template': 'Template baru',
+  'Octane number (RON)': 'Angka oktan (RON)',
+  'Not sold now': 'Lagi gak dijual',
+  'About ': 'Kira-kira ',
+  'Save template': 'Simpan template',
+  'Tap the template on the Fuel Check page to log it in one go.':
+    'Pencet templatenya di halaman Cek Bensin buat langsung nyatet.',
+  'Save as template': 'Simpan jadi template',
+  'Templates': 'Template',
+  'Template saved': 'Template disimpan',
+  'That template already exists': 'Template itu udah ada',
+  'Delete template': 'Hapus template',
+  'Delete this template?': 'Hapus template ini?',
+  'Log this fill-up?': 'Catat isi bensin ini?',
+  'Odometer now (km)': 'Odometer sekarang (km)',
+  'Yes, log it': 'Iya, catat',
+  'No': 'Gak',
+  'Vehicle': 'Kendaraan',
+  'Fuel Check': 'Cek Bensin',
+  'Fill-ups': 'Isi bensin',
+  'Average': 'Rata-rata',
+  'Across all full tanks': 'Dari semua isi penuh',
+  'Last tank': 'Tangki terakhir',
+  'Most recent full tank': 'Isi penuh terakhir',
+  'Cost per km': 'Biaya per km',
+  'Fuel spend over distance': 'Biaya bensin dibagi jarak',
+  'This month': 'Bulan ini',
+  'History': 'Riwayat',
+  'Log fill-up': 'Catat isi bensin',
+  'Edit fill-up': 'Edit isi bensin',
+  'Date': 'Tanggal',
+  'Odometer (km)': 'Odometer (km)',
+  'Fuel': 'Bensin',
+  'Price per liter (Rp)': 'Harga per liter (Rp)',
+  'Total paid (Rp)': 'Total bayar (Rp)',
+  'Liters': 'Liter',
+  'Filled in from total and price': 'Diisi otomatis dari total dan harga',
+  'Full tank': 'Isi penuh',
+  'km/L is calculated between two full tanks, so turn this off if you only topped up a little.':
+    'km/L dihitung dari dua kali isi penuh, jadi matiin ini kalau cuma ngisi dikit.',
+  'Add to Finance (Fuel)': 'Masukin ke Finance (Bensin)',
+  'Enter the total paid or liters': 'Isi total bayar atau liternya',
+  'Fill-up updated': 'Isi bensin diubah',
+  'Fill-up logged': 'Isi bensin dicatat',
+  'Delete this fill-up? Its Finance expense will be deleted too.':
+    'Hapus catatan isi bensin ini? Pengeluarannya di Finance juga ikut kehapus.',
+  'Delete this fill-up?': 'Hapus catatan isi bensin ini?',
+  'No fill-ups yet. Log one each time you refuel with a full tank to see your km/L.':
+    'Belum ada catatan. Catat tiap isi bensin sampai penuh biar km/L-nya kelihatan.',
+  'Other': 'Lainnya',
+  'Reorder': 'Atur urutan',
+  'Done': 'Selesai',
+  'Offline Mode is on, turn it off in Settings': 'Offline Mode lagi nyala, matiin di Settings',
+  'You are offline': 'Lagi offline',
+  'Storage is full, try deleting some data': 'Penyimpanan penuh, coba hapus beberapa data',
+  'Text data ': 'Data teks ',
+  ' MB of about 5 MB · Images ': ' MB dari sekitar 5 MB · Gambar ',
+  ' covers)': ' cover)',
+  'Protestant': 'Kristen Protestan',
+  'Catholic': 'Katolik',
+  'Buddhist': 'Buddha',
+  'Confucian’]': "Konghucu']",
+  'Previous (Shift+Enter)': 'Sebelumnya (Shift+Enter)',
+  'Next (Enter)': 'Berikutnya (Enter)',
+  'Search in this note': 'Cari di note ini',
+  'Search...': 'Cari...',
+  'Search ': 'Cari di ',
+  'No recent searches yet.': 'Belum ada pencarian terakhir.',
+  'Recent searches': 'Pencarian terakhir',
+  'Clear search history': 'Hapus riwayat pencarian',
+  'Hi, ': 'Hai, ',
+  'All notes': 'Semua catatan',
+  'Quick capture': 'Catat cepat',
+  'Write anything...': 'Tulis apa aja...',
+  'Untitled': 'Tanpa judul',
+  'Yellow': 'Kuning',
+  'Green': 'Hijau',
+  'Blue': 'Biru',
+  'Remove highlight': 'Hapus highlight',
+  'Select all (Cmd/Ctrl+A)': 'Blok semua isi (Cmd/Ctrl+A)',
+  'Clear formatting': 'Hapus semua format',
+  'New reminder': 'Reminder baru',
+  'Mark as done': 'Tandai selesai',
+  'Edited ': 'Diubah ',
+  'Title': 'Judul',
+  'Turn into note': 'Jadiin note',
+  'Enter this note’s password. The note will show in the list again without a password.':
+    'Masukin password note ini. Abis itu note tampil lagi di daftar tanpa password.',
+  'Unlock': 'Buka kunci',
+  'Wrong password.': 'Password salah.',
+  'Unlocked': 'Kunci dibuka',
+  'Lock note': 'Kunci note',
+  'The note will be hidden. To show it again, type this password in the Notes search.':
+    'Note bakal disembunyiin. Buat munculin lagi, ketik password ini di search tab Notes.',
+  'Lock': 'Kunci',
+  'Password is empty.': 'Password belum diisi.',
+  'Passwords don’t match.': 'Password sama confirm-nya beda.',
+  'This browser doesn’t support encryption. Open it via localhost or https.':
+    'Browser ini gak dukung enkripsi. Buka lewat localhost atau https.',
+  'Note locked': 'Note dikunci',
+  'Delete this note?': 'Hapus note ini?',
+  'Delete this quick note?': 'Hapus quick note ini?',
+  'Moved to Notes': 'Dipindahin ke Notes',
+  'This semester': 'Semester ini',
+  'Add course': 'Tambah mata kuliah',
+  'Upcoming deadlines': 'Deadline terdekat',
+  ' active tasks': ' tugas aktif',
+  'New task': 'Tugas baru',
+  'Add task': 'Tambah tugas',
+  'No courses in semester ': 'Belum ada mata kuliah di semester ',
+  'New course': 'Mata kuliah baru',
+  'Course name': 'Nama mata kuliah',
+  'and its tasks?': 'beserta tugasnya?',
+  'Delete this task?': 'Hapus tugas ini?',
+  'Save': 'Simpan',
+  'Cancel': 'Batal',
+  'Delete': 'Hapus',
+  'Delete ': 'Hapus ',
+  'Read': 'Dibaca',
+  'Your songs': 'Koleksi lagu',
+  'Watched': 'Ditonton',
+  'Nothing in your library matches.': 'Gak ada yang cocok di koleksi kamu.',
+  'Your Watchlist is empty. Add something you want to watch.':
+    'Watchlist masih kosong. Tambahin film yang pengen lo tonton.',
+  'To Be Read is empty. Add books you want to read.': 'To Be Read masih kosong. Tambahin buku yang pengen lo baca.',
+  'No podcasts yet. Add the podcasts you listen to.': 'Belum ada podcast. Tambahin podcast yang lo dengerin.',
+  'No favorites yet. Hover a cover and click the star.': 'Belum ada favorite. Hover cover terus klik bintangnya.',
+  'Nothing here yet.': 'Masih kosong.',
+  'book': 'buku',
+  'song': 'lagu',
+  'New playlist': 'Playlist baru',
+  'No playlists yet.': 'Belum ada playlist.',
+  'Name': 'Nama',
+  'Late night study': 'Nugas malem',
+  'Create': 'Bikin',
+  'All playlists': 'Semua playlist',
+  'Add songs': 'Tambah lagu',
+  'Delete playlist': 'Hapus playlist',
+  'Remove': 'Keluarin',
+  'This playlist is empty.': 'Playlist masih kosong.',
+  '? The songs stay in your library.': '? Lagunya tetep ada di koleksi.',
+  'Playlist name': 'Nama playlist',
+  'Add some songs first': 'Tambahin lagu dulu di History',
+  'Remove this song from the playlist? It stays in your library.':
+    'Keluarin lagu ini dari playlist? Lagunya tetep ada di koleksi.',
+  'Author': 'Penulis',
+  'Year': 'Tahun',
+  'Book file path': 'File path buku',
+  'Tip: in Finder, right-click the file while holding Option and choose "Copy as Pathname".':
+    'Tip: di Finder, klik kanan file sambil tahan Option, pilih "Copy as Pathname".',
+  'Artist': 'Artis',
+  'Watched on': 'Ditonton tanggal',
+  'YouTube trailer link (optional)': 'Link trailer YouTube (opsional)',
+  'Search TMDB': 'Cari di TMDB',
+  'Type a title, e.g. Interstellar': 'Ketik judul, misal Interstellar',
+  'Add your TMDB API key in Settings first': 'Isi API key TMDB dulu di Settings',
+  'Search podcasts': 'Cari podcast',
+  'Search songs': 'Cari lagu',
+  'Type a podcast name, e.g. Rapot': 'Ketik nama podcast, misal Rapot',
+  'Type a title or artist, e.g. Evaluasi': 'Ketik judul atau artis, misal Evaluasi',
+  'Drop PDF files here': 'Drop file PDF di sini',
+  'or click to choose, several at once. Title, author and cover are filled in automatically':
+    'atau klik buat pilih, bisa banyak sekaligus. Judul, penulis, dan cover diisi otomatis',
+  'Search Open Library': 'Cari di Open Library',
+  'Type a title or author, e.g. Laskar Pelangi': 'Ketik judul atau penulis, misal Laskar Pelangi',
+  ' stars': ' bintang',
+  'Not rated': 'Belum dinilai',
+  'Notes': 'Catatan',
+  'Fetching cover...': 'Ngambil cover...',
+  'Loading...': 'Ngambil data...',
+  'Added to To Be Read': 'Masuk ke To Be Read',
+  'Added to Watchlist': 'Masuk ke Watchlist',
+  'No results.': 'Gak ketemu.',
+  'Loading details...': 'Ngambil detail...',
+  'Filled from TMDB. TMDB rating ': 'Diisi dari TMDB. Rating TMDB ',
+  'Couldn’t reach TMDB, check your API key in Settings.': 'Gagal nyambung ke TMDB, cek API key di Settings.',
+  'You are offline.': 'Lagi offline.',
+  'Couldn’t reach iTunes, try again.': 'Gagal nyambung ke iTunes, coba lagi.',
+  'Filled from iTunes.': 'Diisi dari iTunes.',
+  'Only PDF files': 'Cuma bisa file PDF',
+  'Fetching description and cover...': 'Ngambil deskripsi dan cover...',
+  'Filled from Open Library': 'Diisi dari Open Library',
+  'Couldn’t reach Open Library, try again in a bit.': 'Gagal nyambung ke Open Library, coba lagi bentar.',
+  'Read on': 'Baca di',
+  'You can set a default app in Settings.': 'App default bisa diatur di Settings.',
+  'Free, opens on Open Library': 'Gratis, dibuka di Open Library',
+  'Free to borrow on Open Library, needs an archive.org account':
+    'Dipinjam gratis di Open Library, butuh akun archive.org',
+  ' Read': ' Baca',
+  'Borrow': 'Pinjam',
+  'Not found on iTunes.': 'Gak ketemu di iTunes.',
+  'Searching...': 'Nyari...',
+  'From Open Library': 'Dari Open Library',
+  'Not found on Open Library.': 'Gak ketemu di Open Library.',
+  'From TMDB': 'Dari TMDB',
+  'Not found on TMDB.': 'Gak ketemu di TMDB.',
+  'Add your TMDB API key in Settings to search movies online.':
+    'Isi API key TMDB di Settings biar bisa cari film dari internet.',
+  ' (set Book folder in Settings to open it)': ' (isi Folder buku di Settings biar bisa dibuka)',
+  ' Mark as read': ' Udah dibaca',
+  'Open book': 'Buka buku',
+  'Remove from To Be Read': 'Hapus dari To Be Read',
+  'You are offline, trailers need internet': 'Lagi offline, trailer butuh internet',
+  'Moved to Read': 'Pindah ke Read',
+  'Removed from To Be Read': 'Dihapus dari To Be Read',
+  ' songs added': ' lagu masuk',
+  'duplicates in the file skipped': 'dobel di file-nya dilewati',
+  'Check duplicates': 'Cek duplikat',
+  'Something similar is already in your library.': 'Udah ada yang mirip di koleksi kamu.',
+  'new songs from ': 'lagu baru dari ',
+  ' were added. ': ' udah masuk. ',
+  ' look similar to ones you already have.': ' lagi mirip sama yang udah ada.',
+  ' Choose which to keep, you can keep more than one.': ' Pilih mana yang mau disimpen, boleh lebih dari satu.',
+  'Keep all existing': 'Pilih yang lama semua',
+  'Keep everything': 'Simpen semuanya',
+  'New': 'Baru',
+  'From ': 'Dari ',
+  'Already saved': 'Udah ada',
+  'Save selection': 'Simpan pilihan',
+  'Skip all similar': 'Lewati semua yang mirip',
+  'Not added': 'Gak jadi ditambah',
+  ', similar ones skipped': ', yang mirip dilewati',
+  'Pick at least one in each group': 'Pilih minimal satu di tiap grup',
+  'Saved': 'Disimpen',
+  'Kept the existing one': 'Pake yang lama',
+  ' existing replaced': ' yang lama diganti',
+  'Covers: ': 'Cover: ',
+  ' of ': ' dari ',
+  ' songs, the rest are fetched slowly while Persona is open.':
+    ' lagu, sisanya diambil pelan-pelan selama persona kebuka.',
+  'Covers: all ': 'Cover: semua ',
+  ' imported songs checked.': ' lagu hasil import udah dicek.',
+  'Import songs': 'Import lagu',
+  'Bring in all your saved songs at once.': 'Masukin semua lagu yang udah lo save, sekaligus.',
+  'Drop export files here': 'Drop file export di sini',
+  '.xml from Apple Music or .csv from Spotify (Exportify). The type is detected automatically.':
+    'File .xml dari Apple Music atau .csv dari Spotify (Exportify). Jenisnya dikenali otomatis.',
+  'From Apple Music': 'Dari Apple Music',
+  'From Spotify': 'Dari Spotify',
+  ' files not recognized, skipped': ' file gak dikenali, dilewati',
+  'join(’ and ’)': "join(' dan ')",
+  'Import from ': 'Import dari ',
+  'On a Mac, open the ': 'Di Mac, buka app ',
+  ' app, choose ': ', pilih menu ',
+  ', save the file, then pick that ': ', simpan filenya, terus pilih file ',
+  ' file here. Your playlists come along into the Playlist tab.':
+    ' itu di sini. Playlist kamu ikut masuk ke tab Playlist.',
+  'Open ': 'Buka ',
+  ', log in with Spotify, and export ': ', login pake akun Spotify, export ',
+  ' or any playlist. You get a ': ' atau playlist yang lo mau. Hasilnya file ',
+  ' file, pick it here (several files at once is fine).': ', pilih di sini (bisa beberapa file sekaligus).',
+  'Songs you already have won’t be duplicated. Covers are fetched automatically afterwards.':
+    'Lagu yang udah ada gak bakal dobel. Cover diambil otomatis setelahnya.',
+  'Choose file': 'Pilih file',
+  'This isn’t a Library export from the Music app': 'File-nya bukan export Library dari app Music',
+  'Unknown CSV format': 'Format CSV-nya gak dikenal',
+  'Play on': 'Putar di',
+  'Couldn’t reach TMDB': 'Gagal nyambung ke TMDB',
+  'Subscription': 'Langganan',
+  'Free': 'Gratis',
+  'Rent': 'Kos & sewa',
+  'Buy': 'Beli',
+  'Not available on legal streaming services in Indonesia yet':
+    'Belum tersedia di layanan streaming legal di Indonesia',
+  'Watch on': 'Nonton di',
+  'Data from TMDB and JustWatch.': 'Data dari TMDB dan JustWatch.',
+  'Unmute': 'Nyalain suara',
+  'Mute': 'Matiin suara',
+  'Your rating ': 'Rating lo ',
+  ' Mark as watched': ' Udah ditonton',
+  'Remove from Watchlist': 'Hapus dari Watchlist',
+  'Remove from favorites': 'Hapus dari favorite',
+  'Moved to Watch History': 'Pindah ke Watch History',
+  'Removed from Watchlist': 'Dihapus dari Watchlist',
+  'Cast': 'Pemeran',
+  'Director': 'Sutradara',
+  'Creator': 'Kreator',
+  'Processing ': 'Memproses ',
+  ' books added to To Be Read': ' buku masuk ke To Be Read',
+  'The PDF file isn’t on this device': 'File PDF-nya gak ketemu di perangkat ini',
+  'Path copied. If it doesn’t open, press Cmd+Shift+G in Finder and paste':
+    'Path disalin. Kalau gak kebuka, di Finder tekan Cmd+Shift+G terus tempel',
+  'Choose city': 'Pilih kota',
+  'Type a city or regency, e.g. Bogor': 'Ketik nama kota/kabupaten, misal Bogor',
+  'Use my location (offline)': 'Pakai lokasi saya (offline)',
+  'Location isn’t supported on this device': 'Lokasi gak didukung di perangkat ini',
+  'My location': 'Lokasi saya',
+  'Using times calculated from your location': 'Pakai hitungan dari lokasi kamu',
+  'Couldn’t get location': 'Gagal ambil lokasi',
+  'Not yet': 'Belum waktunya',
+  'Incomplete': 'Tidak sempurna',
+  'Completed': 'Lancar',
+  'Not logged': 'Belum dicatat',
+  ' days left': ' hari lagi',
+  ' days completed': ' hari lancar',
+  'Not started': 'Belum mulai',
+  'Incomplete (needs qadha)': 'Tidak sempurna (perlu qadha)',
+  'Arafah fast': 'Puasa Arafah',
+  'Tasyrik days': 'Hari Tasyrik',
+  'Tasu\\’a fast': "Puasa Tasu\\'a",
+  'Ashura fast': 'Puasa Asyura',
+  'Click: completed, again: incomplete, again: clear': 'Klik: lancar, klik lagi: tidak sempurna, klik lagi: hapus',
+  'Calculated from the Umm al-Qura Hijri calendar, so it works for any year. If Kemenag’s isbat decision differs, shift it here:':
+    'Dihitung otomatis dari kalender Hijriah Umm al-Qura, jadi jalan buat tahun berapa pun. Kalau hasil sidang isbat Kemenag beda, geser di sini:',
+  '1 day earlier': 'Mundur 1 hari',
+  'Calendar': 'Sesuai kalender',
+  '1 day later': 'Maju 1 hari',
+  ' Imsak and Maghrib follow your location in the Sholat tab.': ' Imsak dan Maghrib ikut lokasi di tab Sholat.',
+  'Day ': 'Hari ke-',
+  'Sunnah fasts ': 'Puasa sunnah ',
+  'Click a past date: once for completed, twice for incomplete, three times to clear. Sunnah fasts completed this year: ':
+    'Klik tanggal yang udah lewat: sekali lancar, dua kali tidak sempurna, tiga kali dihapus. Puasa sunnah lancar tahun ini: ',
+  ' days. Monday and Thursday fasts are sunnah every week too.': ' hari. Senin Kamis juga sunnah setiap minggu.',
+  'Fasting not allowed': 'Haram berpuasa',
+  'Next': 'Berikutnya',
+  ' min left': ' menit lagi',
+  'Mark': 'Tandai',
+  ' Mark': ' Tandai',
+  ' · Sunrise ': ' · Terbit ',
+  'Source: official Kemenag RI schedule (MyQuran)': 'Sumber: jadwal resmi Kemenag RI (MyQuran)',
+  'Temporary offline calculation, the official schedule loads when online':
+    'Hitungan offline sementara, jadwal resmi diambil pas online',
+  'Offline calculation using the Kemenag method from coordinates of ':
+    'Hitungan offline metode Kemenag dari koordinat ',
+  'Last 7 days': '7 hari terakhir',
+  'Engine oil': 'Oli mesin',
+  'Gear oil': 'Oli gardan',
+  'Air filter': 'Filter udara',
+  'Spark plug': 'Busi',
+  'CVT service (clean)': 'Servis CVT (bersihin)',
+  'Clutch shoes': 'Kampas ganda',
+  'Front brake pads': 'Kampas rem depan',
+  'Rear brake pads': 'Kampas rem belakang',
+  'Brake fluid': 'Minyak rem',
+  'Radiator coolant': 'Air radiator (coolant)',
+  'Clean throttle body': 'Bersihin throttle body',
+  'Clean injector': 'Bersihin injektor',
+  'Front tire': 'Ban depan',
+  'Rear tire': 'Ban belakang',
+  'Battery': 'Aki',
+  'Lights & horn (check)': 'Lampu & klakson (cek)',
+  'Tire pressure (check)': 'Tekanan ban (cek)',
+  'Annual STNK tax': 'Pajak STNK tahunan',
+  'Plate renewal (5 years)': 'Ganti plat (5 tahunan)',
+  '[’inject': "['injektor",
+  'License plate': 'Plat nomor',
+  'STNK owner name': 'STNK atas nama',
+  'Owner name': 'Nama pemilik',
+  'Color': 'Warna',
+  'Black blue': 'Hitam biru',
+  'Annual tax valid until': 'Pajak tahunan berlaku s/d',
+  'STNK (5 years) valid until': 'STNK (5 tahun) berlaku s/d',
+  'Frame number': 'Nomor rangka',
+  'Engine number': 'Nomor mesin',
+  'BPKB number': 'Nomor BPKB',
+  'SIM C valid until': 'SIM C berlaku s/d',
+  'Service reminders': 'Pengingat servis',
+  'Motorcycle name': 'Nama motor',
+  'Current odometer (km)': 'Odometer sekarang (km)',
+  ' overdue': ' lewat jadwal',
+  ' due soon': ' segera',
+  ' All good': ' Semua aman',
+  'Copy plate, frame, engine': 'Salin plat, rangka, mesin',
+  'Check ETLE': 'Cek ETLE',
+  'Check tax': 'Cek pajak',
+  'Parts': 'Komponen',
+  'Add part': 'Tambah komponen',
+  'Every ': 'Tiap ',
+  ' months': ' bulan',
+  ' Replaced': ' Udah ganti',
+  'Last ': 'Terakhir ',
+  'No data yet': 'Belum ada data',
+  'Service history': 'Riwayat servis',
+  'No history yet.': 'Belum ada riwayat.',
+  'Plate': 'Plat',
+  'Frame': 'Rangka',
+  'Engine': 'Mesin',
+  'Fill in plate, frame and engine numbers first': 'Isi plat, nomor rangka, dan mesin dulu',
+  'Copied, just paste it on the ETLE site': 'Data disalin, tinggal paste di web ETLE',
+  'Couldn’t copy': 'Gagal menyalin',
+  'Date': 'Tanggal',
+  'Cost (optional)': 'Biaya (opsional)',
+  'Workshop, brand, etc.': 'Bengkel, merk, dll',
+  'Add the cost to Finance (Motor service)': 'Masukin biayanya ke Finance (Servis motor)',
+  'Motor service': 'Servis motor',
+  'Interval km (0 = none)': 'Interval km (0 = gak pake)',
+  'Interval months (0 = none)': 'Interval bulan (0 = gak pake)',
+  'Last replaced': 'Terakhir ganti',
+  'At km': 'Di km',
+  'Salary': 'Gaji',
+  'Allowance': 'Uang saku',
+  'Scholarship': 'Beasiswa',
+  'Sales': 'Jualan',
+  'Investment': 'Investasi',
+  'Bank interest': 'Bunga bank',
+  'Loan received': 'Pinjaman diterima',
+  'Gift': 'Hadiah',
+  'Holiday bonus': 'THR',
+  'Other': 'Lainnya',
+  'Food': 'Makan',
+  'Snacks & coffee': 'Jajan & kopi',
+  'Groceries': 'Belanja harian',
+  'Fuel': 'Bensin',
+  'Ride hailing & transport': 'Ojol & transport',
+  'Parking & tolls': 'Parkir & tol',
+  'Electricity & water': 'Listrik & air',
+  'Phone & data': 'Pulsa & kuota',
+  'Tuition': 'Kuliah & UKT',
+  'Books & stationery': 'Buku & alat tulis',
+  'Printing & copies': 'Print & fotokopi',
+  'Clothing': 'Pakaian',
+  'Skincare & care': 'Skincare & perawatan',
+  'Health': 'Kesehatan',
+  'Entertainment': 'Hiburan',
+  'Travel': 'Liburan',
+  'Gifts for others': 'Hadiah orang',
+  'Donations': 'Donasi',
+  'Debt payment': 'Bayar utang',
+  'Taxes & fees': 'Pajak & admin',
+  'Installments': 'Cicilan',
+  'Pets': 'Hewan peliharaan',
+  'Choose category': 'Pilih kategori',
+  'Amount': 'Jumlah',
+  'No data in this period.': 'Belum ada data di periode ini.',
+  'No data yet.': 'Belum ada data.',
+  'In · ': 'Masuk · ',
+  'Out · ': 'Keluar · ',
+  'Previous': 'Sebelumnya',
+  'Expense by category': 'Expense per kategori',
+  'Choose a category and enter an amount': 'Pilih kategori dan isi jumlah',
+  'Delete this entry?': 'Hapus catatan ini?',
+  'Show': 'Tampilin',
+  'Hide’': "Sembunyiin'",
+  ' amounts': ' nominal',
+  'head(’': "head('Punya kamu",
+  'Profile': 'Profil',
+  'Appearance': 'Tampilan',
+  'Apps': 'Aplikasi',
+  'Class': 'Kelas',
+  'Religion': 'Agama',
+  'Not set': 'Gak diisi',
+  'Choose Islam to show the Pray menu.': 'Kalau pilih Islam, menu Pray bakal muncul.',
+  'Reset order': 'Reset urutan',
+  'Drag sidebar items to reorder them.': 'Urutan menu sidebar bisa diatur dengan drag.',
+  'API key or read access token': 'API key atau read access token',
+  'Free from themoviedb.org (Settings, API). Used for titles, ratings, posters and trailers. The key is only stored on this device.':
+    'Gratis dari themoviedb.org (Settings, API). Dipake buat cari judul, rating, poster, dan trailer. Key cuma disimpen di perangkat ini.',
+  'Book folder': 'Folder buku',
+  'The folder that holds your book PDFs. Books dropped into the form are saved as this folder plus the file name.':
+    'Folder tempat file PDF buku kamu. Buku yang di-drop ke form disimpen sebagai folder ini ditambah nama file-nya.',
+  'Music': 'Musik',
+  'Books': 'Buku',
+  'Ask every time': 'Tanya tiap kali',
+  'Play and Read open this app directly. If a movie or series isn’t on your chosen app, you can still pick another.':
+    'Tombol Play dan Baca bakal langsung buka app ini. Kalau film atau series-nya gak ada di app pilihan, kamu tetep bisa pilih app lain.',
+  'Turn off all internet connections in Persona': 'Matiin semua koneksi internet di Persona',
+  'No searches on TMDB, Open Library, iTunes or online prayer times, and no trailers. Everything you saved, covers included, still shows. Imported song covers that are only links are hidden.':
+    'Gak nyari ke TMDB, Open Library, iTunes, atau jadwal sholat online, dan gak muter trailer. Semua data dan cover yang udah kesimpen tetep muncul. Cover lagu hasil import (yang cuma link) gak ditampilin.',
+  'All data is stored offline on this device. Back up regularly to stay safe.':
+    'Semua data tersimpan offline di perangkat ini. Backup rutin biar aman.',
+  'Calculating data size...': 'Ngitung ukuran data...',
+  'Clear cache': 'Hapus cache',
+  'Cache: online search results, posters and fonts that were downloaded. Your data and covers are not deleted.':
+    'Cache: hasil pencarian online, poster dan font yang sempet di-download. Data dan cover kamu gak ikut kehapus.',
+  'MB: online search results, posters and fonts that were downloaded. Your data and covers are not deleted.':
+    'MB: hasil pencarian online, poster dan font yang sempet di-download. Data dan cover kamu gak ikut kehapus.',
+  'Cache cleared': 'Cache dihapus',
+  'Order reset': 'Urutan direset',
+  'Offline Mode on': 'Offline Mode nyala',
+  'Offline Mode off': 'Offline Mode mati',
+  'Importing will replace your current data. Continue?': 'Import akan menimpa data sekarang. Lanjut?',
+  'Backup restored': 'Backup dipulihkan',
+  'Invalid backup file': 'File backup tidak valid',
+  'Type a title or artist, e.g. Evaluasi Hindia': 'Ketik judul atau artis, misal Evaluasi Hindia',
+  'Watched ': 'Ditonton ',
+  'Read ': 'Dibaca ',
+  'Done': 'Udah',
+  ' tasks': ' tugas',
+  ' songs': ' lagu',
+  ' days': ' hari',
+  ' km left': ' km lagi',
+  ' km over': ' km',
+  'Courses': 'Mata Kuliah',
+  'No notes yet.': 'Belum ada note.',
+  ' to ': ' sampai ',
+  'New note': 'Note baru',
+  'New quick note': 'Quick note baru',
+  'From iTunes': 'Dari iTunes',
+  'From Library': 'Dari koleksi'
+};
+const ID_RX = [
+  [/^(.+) · Deletes (.+)$/, '$1 · Dihapus $2'],
+  [/^Version (.+) · Updated (.+)$/, 'Versi $1 · Diperbarui $2'],
+  [/^Deletes (.+)$/, 'Kehapus $1'],
+  [/^Courses will open on semester (\d+)\.$/, 'Courses bakal kebuka di semester $1.'],
+  [
+    /^You have (\d+) files? open in Preview\. They aren’t saved\. Keep them for 15 minutes in case you come back\?$/,
+    'Ada $1 file kebuka di Pratinjau. File-nya gak disimpen. Simpen 15 menit, siapa tau lo balik lagi?'
+  ],
+  [/ · Auto-deletes (.+) if not opened$/, ' · Kehapus otomatis $1 kalau gak dibuka'],
+  [/^Delete (.+) and all its service data\?$/, 'Hapus $1 dan semua data servisnya?'],
+  [/^Parts updated: (\d+) added, (\d+) removed$/, 'Parts diperbarui: $1 ditambah, $2 dihapus'],
+  [/^(?:Prices as of (.+?)\. )?About (Rp.*)$/, (m, d, r) => (d ? `Harga per ${d}. ` : '') + 'Kira-kira ' + r],
+  [/^Today · (.+)$/, 'Hari ini · $1'],
+  [/^Yesterday · (.+)$/, 'Kemarin · $1'],
+  [/ · Full tank$/, ' · Isi penuh'],
+  [/^Today, (.+?)( · Added to Finance)?$/, (m, a, b) => `Hari ini, ${a}${b ? ' · Masuk ke Finance' : ''}`],
+  [/^(\d+) fill-ups logged$/, '$1 kali isi bensin'],
+  [/ · Partial/, ' · Sebagian'],
+  [/^(\d+) days late$/, 'Telat $1 hari'],
+  [/^(\d+) days left$/, '$1 hari lagi'],
+  [/^Today$/, 'Hari ini'],
+  [/^Tomorrow$/, 'Besok'],
+  [/^(.+) km over$/, 'lewat $1 km'],
+  [/^(.+) km left$/, '$1 km lagi'],
+  [
+    /^All Hijri dates shifted 1 day (later|earlier)$/,
+    (m, a) => `Semua tanggal Hijriah digeser ${a === 'later' ? 'maju' : 'mundur'} 1 hari`
+  ],
+  [/^(\d+) h (\d+) min left$/, '$1 jam $2 menit lagi'],
+  [/^(\d+) min left$/, '$1 menit lagi'],
+  [/^Day (\d+)$/, 'Hari ke-$1']
+];
+const ID_SEG = Object.keys(ID_TX)
+  .filter(k => (/^\s|\s$/.test(k) && k.trim().length > 2) || k.length > 24)
+  .sort((a, b) => b.length - a.length);
+const ADZAN_ID = [
+  'Sudah masuk waktu {s}',
+  'Waktunya adzan {s}',
+  'Adzan {s} berkumandang, yuk siap-siap sholat',
+  '{s} telah tiba, saatnya rehat sejenak',
+  'Panggilan sholat {s} sudah terdengar',
+  'Yuk tinggalin layar sebentar, waktunya {s}',
+  'Saatnya {s}, ambil wudhu dulu yuk',
+  'Waktu {s} sudah tiba',
+  'Rehat dulu, {s} sudah memanggil',
+  '{s} sudah masuk, jangan ditunda ya',
+  'Waktunya menghadap, sudah masuk {s}',
+  'Adzan {s} sudah berkumandang',
+  'Sebentar ya, waktunya sholat {s}',
+  'Pause dulu, sekarang waktu {s}',
+  '{s} dulu, lanjut nanti',
+  'Hayya alash sholah, waktunya {s}',
+  'Sudah waktunya {s}, yuk ke sajadah',
+  'Jeda sejenak untuk {s}',
+  'Waktu {s} tiba, tenangkan hati sebentar',
+  'Yuk sholat {s} tepat waktu',
+  'Adzan {s}, saatnya istirahat dari layar',
+  'Panggilan {s} sudah datang',
+  'Waktunya {s}, semoga lancar urusannya',
+  'Siapkan sajadah, waktunya {s}',
+  'Masuk waktu {s}, yuk sholat dulu',
+  '{s} memanggil, sebentar aja kok',
+  'Saatnya sholat {s}, tarik napas dulu',
+  'Sudah adzan {s}, yuk bergegas',
+  'Waktu {s} sudah masuk, jangan lupa ya',
+  'Hentikan sejenak, adzan {s} sedang berkumandang'
+];
+const isID = () => S.lang === 'id',
+  LOC = () => (isID() ? 'id-ID' : 'en-GB'),
+  NLOC = () => (isID() ? 'id-ID' : 'en-US');
+function tr(t) {
+  if (!isID() || !t || typeof t !== 'string') return t;
+  const k = t.trim();
+  if (!k) return t;
+  if (ID_TX[k] != null) return t.replace(k, ID_TX[k]);
+  for (const [r, v] of ID_RX) if (r.test(k)) return t.replace(k, k.replace(r, v));
+  let o = t;
+  for (const sg of ID_SEG) if (o.includes(sg)) o = o.split(sg).join(ID_TX[sg]);
+  return o.replace(/(\d+ [A-Za-z]{3}) to ([A-Za-z]{3},)/g, '$1 sampai $2');
+}
+const trSkip = el => !!el?.closest('[contenteditable],textarea,script,style,.nbody,.rin,.dzwrap');
+function trText(n) {
+  const pe = n.parentElement;
+  if (!pe || trSkip(pe)) return;
+  const k = n.nodeValue.trim();
+  if (pe.closest('aside,#tabbar,h1,.wtitle') && !['Courses', 'Vehicle'].includes(k)) return;
+  const v = tr(n.nodeValue);
+  if (v !== n.nodeValue) n.nodeValue = v;
+}
+function trAttr(e) {
+  for (const a of ['title', 'placeholder']) {
+    const o = e.getAttribute?.(a);
+    if (o) {
+      const v = tr(o);
+      if (v !== o) e.setAttribute(a, v);
+    }
+  }
+}
+// tiap node cuma dicek sekali (dulu rekursif bertingkat, bikin halaman gede nge-hang)
+function trNode(n) {
+  if (n.nodeType === 3) return trText(n);
+  if (n.nodeType !== 1 || trSkip(n)) return;
+  trAttr(n);
+  const w = document.createTreeWalker(n, 5, { acceptNode: x => (x.nodeType === 1 && trSkip(x) ? 2 : 1) });
+  let x;
+  while ((x = w.nextNode())) x.nodeType === 3 ? trText(x) : trAttr(x);
+}
+const trObs = new MutationObserver(ms => {
+  if (!isID()) return;
+  for (const m of ms) {
+    if (m.type === 'characterData') trNode(m.target);
+    else if (m.type === 'attributes') trNode(m.target);
+    else m.addedNodes.forEach(trNode);
+  }
+});
+trObs.observe(document.body, {
+  subtree: true,
+  childList: true,
+  characterData: true,
+  attributes: true,
+  attributeFilter: ['title', 'placeholder']
+});
+{
+  const c0 = window.confirm.bind(window);
+  window.confirm = m => c0(tr(m));
+}
+const todayStr = () => {
+  const d = new Date();
+  return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const esc = s =>
+  String(s ?? '').replace(
+    /[&<>"']/g,
+    c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+  );
+const $ = s => document.querySelector(s);
+const fmt = t => new Date(t).toLocaleDateString(LOC(), { day: 'numeric', month: 'short', year: 'numeric' });
+function toast(m) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = m;
+  document.body.append(t);
+  setTimeout(() => t.remove(), 2200);
+}
+
+/* ---------- theme ---------- */
+const mq = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+  const dk = document.body.classList.contains('wforce') || S.theme === 'dark' || (S.theme === 'system' && mq.matches);
+  document.documentElement.classList.toggle('dark', dk);
+  // favicon ikut tema persona yang lagi kepakai (bukan cuma tema browser)
+  const fl = document.querySelector('link[rel=icon][type="image/svg+xml"]'),
+    u = (dk ? 'icon-dark.svg' : 'icon-light.svg') + '?v=5';
+  if (fl && fl.getAttribute('href') !== u) fl.setAttribute('href', u);
+}
+mq.addEventListener('change', applyTheme);
+applyTheme();
+
+/* ---------- sidebar ---------- */
+const AGAMA = ['Islam', 'Protestant', 'Catholic', 'Hindu', 'Buddhist', 'Confucian'];
+const isMuslim = () => S.me.agama === 'Islam';
+function renderNav() {
+  applySorder();
+  document.body.classList.toggle('nosholat', !isMuslim());
+  if (S.page === 'sholat' && !isMuslim()) S.page = S.order[0];
+  $('#who').textContent = [S.me.user, S.me.kelas].filter(Boolean).join(' · ');
+  $('#nav').innerHTML = groups()
+    .map(
+      ([g, ks]) =>
+        (g ? `<li class="navlbl">${g}</li>` : '') +
+        ks
+          .map(
+            k =>
+              `<li class="nav ${S.page === k ? 'on' : ''}" draggable="true" data-id="${k}"><span>${ic(PAGES[k][0])}</span><span class="lbl">${PAGES[k][1]}</span></li>`
+          )
+          .join('')
+    )
+    .join('');
+  document.querySelector('.navfoot .nav').classList.toggle('on', S.page === 'settings');
+  ['sholat', 'finance', 'motor'].forEach(id =>
+    document
+      .querySelector(`.nav[data-id=${id}]`)
+      .classList.toggle('on', S.page === id || (id === 'motor' && ['fuel', 'car', 'veh'].includes(S.page)))
+  );
+  const sec = S.page === 'settings' ? 'settings' : S.page === 'hub' ? hubG : grpOf(S.page);
+  document.querySelectorAll('.tb').forEach(b => b.classList.toggle('on', b.dataset.tab === sec));
+}
+let dragId = null;
+$('#nav').addEventListener('dragstart', e => {
+  const li = e.target.closest('.nav');
+  dragId = li.dataset.id;
+  li.classList.add('drag');
+  e.dataTransfer.effectAllowed = 'move';
+});
+$('#nav').addEventListener('dragover', e => {
+  e.preventDefault();
+  document.querySelectorAll('#nav .over').forEach(x => x.classList.remove('over'));
+  e.target.closest('.nav')?.classList.add('over');
+});
+$('#nav').addEventListener('dragend', () => renderNav());
+// Pray, Finance, Vehicle juga bisa diatur urutannya (S.sorder)
+const SORD = ['sholat', 'finance', 'motor'];
+function applySorder() {
+  const o = (S.sorder || []).filter(x => SORD.includes(x));
+  SORD.forEach(x => o.includes(x) || o.push(x));
+  S.sorder = o;
+  const w = $('#nav2');
+  o.forEach(id => w.append(w.querySelector(`.nav[data-id=${id}]`)));
+}
+let drag2 = null;
+$('#nav2').addEventListener('dragstart', e => {
+  const li = e.target.closest('.nav');
+  drag2 = li.dataset.id;
+  li.classList.add('drag');
+  e.dataTransfer.effectAllowed = 'move';
+});
+$('#nav2').addEventListener('dragover', e => {
+  if (!drag2) return;
+  e.preventDefault();
+  document.querySelectorAll('#nav2 .over').forEach(x => x.classList.remove('over'));
+  e.target.closest('.nav')?.classList.add('over');
+});
+$('#nav2').addEventListener('dragend', () => {
+  drag2 = null;
+  document.querySelectorAll('#nav2 .drag,#nav2 .over').forEach(x => x.classList.remove('drag', 'over'));
+});
+$('#nav2').addEventListener('drop', e => {
+  if (!drag2) return;
+  e.preventDefault();
+  const to = e.target.closest('.nav')?.dataset.id;
+  const o = [...S.sorder];
+  if (to && to !== drag2) {
+    const a = o.indexOf(drag2),
+      b = o.indexOf(to);
+    o.splice(a, 1);
+    o.splice(b, 0, drag2);
+    S.sorder = o;
+    save();
+  }
+  drag2 = null;
+  applySorder();
+  renderNav();
+});
+$('#nav').addEventListener('drop', e => {
+  e.preventDefault();
+  const to = e.target.closest('.nav')?.dataset.id;
+  if (to && dragId && to !== dragId) {
+    const o = S.order.filter(x => x !== dragId);
+    o.splice(o.indexOf(to) + (S.order.indexOf(dragId) < S.order.indexOf(to) ? 1 : 0), 0, dragId);
+    S.order = o;
+    save();
+  }
+  renderNav();
+});
+// menu Vehicle selalu kebuka di Fuel Check
+document.querySelector('aside').addEventListener('click', e => {
+  const n = e.target.closest('.nav');
+  if (n) go(n.dataset.id === 'motor' ? 'fuel' : n.dataset.id);
+});
+function go(p) {
+  if (p !== S.page || p === 'hub') document.querySelectorAll('body>.modal').forEach(m => m.remove());
+  /* popup halaman lama jangan nyangkut nutupin layar */ if (S.page === 'settings' && p !== 'settings') privLock();
+  wbgOff();
+  if (p === S.page && M.__wclose && M.querySelector('.wpage')) return M.__wclose();
+  if (S.page === 'quick' && p !== 'quick') qDraft = null;
+  if (p !== S.page && (p === 'movies' || p === 'series' || p === 'books')) delete tab[p];
+  S.page = p;
+  {
+    const g = grpOf(p);
+    if (g) lastIn[g] = p;
+  }
+  save();
+  renderNav();
+  render();
+  M.scrollTop = 0;
+  scrollTo(0, 0);
+}
+function toggleSide() {
+  S.sideCol = !S.sideCol;
+  save();
+  applySide();
+}
+// desktop: pas sidebar ketutup, tombol buka sidebar pindah ke kiri tombol search halaman
+{
+  const place = () => {
+    const old = M.querySelector('.sideinl');
+    const sb = M.querySelector('#sbtn'),
+      nh = M.querySelector('.nhead');
+    const want = document.body.classList.contains('sidecol') && !MOB.matches && (sb || nh);
+    document.body.classList.toggle('sideinl-on', !!want);
+    if (!want) {
+      old?.remove();
+      M.querySelectorAll('.sidepush').forEach(x => x.classList.remove('sidepush'));
+      return;
+    }
+    if (old && old.isConnected) return;
+    const b = document.querySelector('.sideopen').cloneNode(true);
+    b.classList.remove('sideopen');
+    b.classList.add('sideinl');
+    b.onclick = () => toggleSide();
+    // ada search: taruh di kirinya. Gak ada: pojok kanan header, sejajar judul
+    const row = nh && nh.querySelector(':scope>.row');
+    if (sb) sb.before(b);
+    else if (row) {
+      const kids = [...row.children],
+        lo = kids.map(c => c.matches('.opt') || !!c.querySelector('.opt')).lastIndexOf(true),
+        acts = kids.slice(lo + 1).filter(c => c.offsetParent);
+      // tombol aksi yang ada ikut didorong ke kanan bareng tombol sidebar, biar ngumpul jadi satu grup
+      if (acts.length) acts[0].classList.add('sidepush');
+      else b.style.marginLeft = 'auto';
+      row.append(b);
+    } else {
+      const h = nh.querySelector('h1');
+      b.classList.add('sideabs');
+      nh.append(b);
+      if (h) b.style.top = h.offsetTop + (h.offsetHeight - 34) / 2 + 'px';
+    }
+  };
+  setTimeout(() => {
+    new MutationObserver(() => place()).observe(M, { childList: true, subtree: false });
+    new MutationObserver(() => place()).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    MOB.addEventListener('change', place);
+    place();
+  }, 0);
+}
+// HP: geser dari tepi kiri ke tengah layar = back (kayak app iPhone).
+// Halaman tujuan langsung dirender di belakang begitu jari mulai geser, jadi gak ada layar kosong. Kalau batal, state dikembaliin.
+{
+  let sx = 0,
+    sy = 0,
+    on = false,
+    live = false,
+    dx = 0,
+    top = null,
+    snap = null;
+  const W = () => innerWidth,
+    ease = 'cubic-bezier(.65,0,.35,1)';
+  const bk = () =>
+    MOB.matches &&
+    !document.body.classList.contains('msrch') &&
+    !document.querySelector('body>.modal') &&
+    M.querySelector('.h1row>.back');
+  const paint = x => {
+    top.style.transform = `translateX(${x}px)`;
+    const p = x / W();
+    M.style.transform = `translateX(${-0.3 * (1 - p) * 100}%)`;
+    M.style.filter = `brightness(${0.85 + 0.15 * p})`;
+  };
+  const start = () => {
+    const b = bk();
+    if (!b) return false;
+    snap = {
+      page: S.page,
+      hubG,
+      curNote,
+      curPl,
+      prevCur,
+      dzCur,
+      noteTab,
+      plEdit,
+      tab: JSON.parse(JSON.stringify(tab)),
+      y: scrollY,
+      my: M.scrollTop
+    };
+    const r = M.getBoundingClientRect(),
+      ref0 = M.firstElementChild,
+      rt0 = ref0 && ref0.getBoundingClientRect().top;
+    // elemen ASLI dipindah ke lapisan atas (bukan disalin). Di iPhone, kalau elemen yang lagi disentuh dibuang dari halaman, sisa gerakan jari gak nyampe lagi dan layar nyangkut
+    top = M.cloneNode(false);
+    top.removeAttribute('id');
+    top.id = 'main';
+    top.setAttribute('aria-hidden', 'true');
+    top.className = M.className + ' navold';
+    top.append(...M.childNodes);
+    top.scrollTop = 0;
+    Object.assign(top.style, {
+      position: 'fixed',
+      left: r.left + 'px',
+      top: r.top + 'px',
+      width: r.width + 'px',
+      margin: 0,
+      pointerEvents: 'none',
+      zIndex: 4,
+      background: 'var(--bg)',
+      minHeight: (W() && innerHeight - r.top) + 'px',
+      boxShadow: '-8px 0 24px rgba(0,0,0,.18)'
+    });
+    document.body.append(top);
+    const c = top.firstElementChild;
+    if (c && ref0) top.style.top = parseFloat(top.style.top) + rt0 - c.getBoundingClientRect().top + 'px';
+    window.__instant = true;
+    b.click();
+    window.__instant = false;
+    M.style.transition = 'none';
+    M.style.willChange = 'transform';
+    return true;
+  };
+  const clean = () => {
+    M.style.transform = '';
+    M.style.filter = '';
+    M.style.transition = '';
+    M.style.willChange = '';
+    top?.remove();
+    top = null;
+  };
+  document.addEventListener(
+    'touchstart',
+    e => {
+      const t = e.touches[0];
+      on = e.touches.length === 1 && t.clientX < 28 && !!bk();
+      live = false;
+      if (on) {
+        sx = t.clientX;
+        sy = t.clientY;
+        dx = 0;
+      }
+    },
+    { passive: true }
+  );
+  document.addEventListener(
+    'touchmove',
+    e => {
+      if (!on) return;
+      const t = e.touches[0];
+      dx = Math.max(0, t.clientX - sx);
+      if (!live) {
+        if (Math.abs(t.clientY - sy) > Math.max(12, dx)) {
+          on = false;
+          return;
+        }
+        if (dx < 8) return;
+        if (!start()) {
+          on = false;
+          return;
+        }
+        live = true;
+      }
+      e.preventDefault();
+      paint(dx);
+    },
+    { passive: false }
+  );
+  const end = () => {
+    if (!on) return;
+    on = false;
+    if (!live) return;
+    live = false;
+    const ok = dx > W() * 0.35;
+    const d = ok ? Math.max(140, 280 * (1 - dx / W())) : 220;
+    top.animate([{ transform: `translateX(${dx}px)` }, { transform: `translateX(${ok ? W() : 0}px)` }], {
+      duration: d,
+      easing: ease,
+      fill: 'forwards'
+    });
+    M.animate(
+      [
+        { transform: M.style.transform, filter: M.style.filter },
+        { transform: ok ? 'none' : 'translateX(-30%)', filter: ok ? 'none' : 'brightness(.85)' }
+      ],
+      { duration: d, easing: ease, fill: 'forwards' }
+    ).onfinish = () => {
+      M.getAnimations().forEach(a => a.cancel());
+      clean();
+      if (!ok && snap) {
+        const z = snap;
+        S.page = z.page;
+        hubG = z.hubG;
+        curNote = z.curNote;
+        curPl = z.curPl;
+        prevCur = z.prevCur;
+        dzCur = z.dzCur;
+        noteTab = z.noteTab;
+        plEdit = z.plEdit;
+        Object.keys(tab).forEach(k => delete tab[k]);
+        Object.assign(tab, z.tab);
+        renderNav();
+        render();
+        scrollTo(0, z.y);
+        M.scrollTop = z.my;
+      }
+      snap = null;
+    };
+  };
+  document.addEventListener('touchend', end);
+  document.addEventListener('touchcancel', end);
+}
+// tab bar: pill aktif geser ke tab yang dipilih, dan bisa digeser pakai jari
+{
+  const ind = () => {
+    const tb = $('#tabbar');
+    if (!tb) return null;
+    let d = $('#tbind');
+    if (!d) {
+      d = document.createElement('div');
+      d.id = 'tbind';
+      tb.prepend(d);
+    }
+    return d;
+  };
+  const place = (x, w) => {
+    const d = ind();
+    if (!d) return;
+    const on = $('#tabbar .tb.on');
+    if (x == null) {
+      if (!on) {
+        d.style.opacity = 0;
+        return;
+      }
+      x = on.offsetLeft;
+      w = on.offsetWidth;
+    }
+    {
+      const T = $('#tabbar'),
+        cs = getComputedStyle(T),
+        pl = parseFloat(cs.paddingLeft) || 0,
+        pr = parseFloat(cs.paddingRight) || 0;
+      w = Math.min(w, T.clientWidth - pl - pr);
+      const g = d.classList.contains('hold') ? w * 0.05 + 1 : 0;
+      x = Math.max(pl + g, Math.min(x, T.clientWidth - pr - w - g));
+    }
+    const r = on || $('#tabbar .tb');
+    d.style.opacity = 1;
+    d.style.top = r.offsetTop + 'px';
+    d.style.height = r.offsetHeight + 'px';
+    d.style.width = w + 'px';
+    d.style.transform = '';
+    d.style.translate = `${x}px 0`;
+    // lapisan ikon aktif: cuma kelihatan di area yang ketutup pill, jadi ikon bisa setengah fill pas pill digeser
+    const tb = $('#tabbar');
+    let ov = $('#tbov');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'tbov';
+      ov.setAttribute('aria-hidden', 'true');
+      tb.append(ov);
+    }
+    const real = [...tb.querySelectorAll('.tbp .tb,#tbsearch')];
+    if (ov.children.length !== real.length || ov.dataset.w != tb.offsetWidth) {
+      ov.dataset.w = tb.offsetWidth;
+      ov.innerHTML = real
+        .map(
+          b =>
+            `<div class="tb on" data-tab="${b.dataset.tab || 'search'}" style="left:${b.offsetLeft}px;top:${b.offsetTop}px;width:${b.offsetWidth}px">${b.querySelector('svg').outerHTML}</div>`
+        )
+        .join('');
+    }
+    const W = tb.offsetWidth,
+      H = tb.offsetHeight,
+      t = r.offsetTop,
+      h = r.offsetHeight;
+    ov.style.transition = d.classList.contains('drag') ? 'none' : '';
+    const ho = d.classList.contains('hold'),
+      ex = ho ? w * 0.05 : 0,
+      ey = ho ? h * 0.08 : 0;
+    ov.style.clipPath = `inset(${t - ey}px ${W - x - w - ex}px ${H - t - h - ey}px ${x - ex}px round 999px)`;
+  };
+  const sync = () => place();
+  window.tbIndSync = sync;
+  const wait = () => {
+    const tb = $('#tabbar');
+    if (!tb) return setTimeout(wait, 300);
+    sync();
+    let st = null,
+      moved = false,
+      skip = false;
+    new MutationObserver(m => {
+      if (st && moved) return;
+      if (m.every(r => r.target.id === 'tbind')) return;
+      sync();
+    }).observe(tb, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    addEventListener('resize', sync);
+    const tabs = () => [...tb.querySelectorAll('.tbp .tb,#tbsearch')];
+    tb.addEventListener(
+      'pointerdown',
+      e => {
+        const b = e.target.closest('.tbp .tb,#tbsearch');
+        if (!b) return;
+        st = { x: e.clientX, b };
+        moved = false;
+        if (b.classList.contains('on')) {
+          ind()?.classList.add('hold');
+          tb.classList.add('lift');
+          sync();
+        }
+      },
+      { passive: true }
+    );
+    tb.addEventListener(
+      'pointermove',
+      e => {
+        if (!st) return;
+        const dx = e.clientX - st.x;
+        if (!moved && Math.abs(dx) < 4) return;
+        if (!moved) {
+          try {
+            tb.setPointerCapture(e.pointerId);
+          } catch (_) {}
+          ind()?.classList.add('hold');
+          tb.classList.add('lift');
+        }
+        moved = true;
+        const l = tabs(),
+          a = l[0],
+          z = l[l.length - 1],
+          w = st.b.offsetWidth,
+          r = tb.getBoundingClientRect();
+        let x = e.clientX - r.left - w / 2;
+        x = Math.max(a.offsetLeft, Math.min(z.offsetLeft, x));
+        const d = ind();
+        d.classList.add('drag');
+        place(x, w);
+      },
+      { passive: true }
+    );
+    const up = e => {
+      if (!st) return;
+      const d = ind();
+      d.classList.remove('drag', 'hold');
+      tb.classList.remove('lift');
+      if (moved) {
+        const r = tb.getBoundingClientRect(),
+          cx = e.clientX - r.left;
+        const l = tabs();
+        let best = l[0];
+        l.forEach(b => {
+          if (Math.abs(b.offsetLeft + b.offsetWidth / 2 - cx) < Math.abs(best.offsetLeft + best.offsetWidth / 2 - cx))
+            best = b;
+        });
+        if (best.id === 'tbsearch' || !best.classList.contains('on')) best.click();
+        sync();
+        skip = true;
+        setTimeout(() => (skip = false), 80);
+      }
+      st = null;
+    };
+    tb.addEventListener('pointerup', up);
+    tb.addEventListener('pointercancel', () => {
+      st = null;
+      ind()?.classList.remove('drag', 'hold');
+      tb.classList.remove('lift');
+      sync();
+    });
+    tb.addEventListener('contextmenu', e => e.preventDefault());
+    tb.addEventListener(
+      'click',
+      e => {
+        if (skip && e.target.closest('.tb,#tbsearch')) {
+          e.stopPropagation();
+          e.preventDefault();
+        }
+      },
+      true
+    );
+  };
+  wait();
+}
+// ukuran tampilan dari Settings (pengganti zoom pakai jari)
+function applyZoom() {
+  const z = (S.zoom || 100) / 100;
+  document.documentElement.style.zoom = z === 1 ? '' : z;
+}
+// HP: zoom pakai jari dan ketuk dua kali dimatiin total (Safari ngabaikan user-scalable=no)
+['gesturestart', 'gesturechange', 'gestureend'].forEach(t =>
+  document.addEventListener(t, e => e.preventDefault(), { passive: false })
+);
+document.addEventListener(
+  'touchmove',
+  e => {
+    if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault();
+  },
+  { passive: false }
+);
+function applySide() {
+  document.body.classList.toggle('sidecol', !!S.sideCol);
+}
+addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === '\\') {
+    e.preventDefault();
+    toggleSide();
+  }
+});
+applySide();
+applyZoom();
+const isMobile = () => matchMedia('(max-width:760px)').matches;
+// tab bar mobile: Workspace, Entertainment, Life, Settings, plus tombol search di kanan
+const LIFEP = ['sholat', 'finance', 'motor', 'fuel', 'car', 'veh'];
+const grpOf = p => (ENT.includes(p) ? 'Entertainment' : LIFEP.includes(p) ? 'Life' : p in PAGES ? 'Workspace' : null);
+let hubG = 'Workspace';
+const lastIn = {};
+function goHub(g) {
+  if (g !== hubG) {
+    srch.open.hub = false;
+    srch.q.hub = '';
+  }
+  hubG = g;
+  go('hub');
+}
+// search di halaman grup: cuma nyari isi halaman yang ada di grup itu
+function hubFind(ks, name, icon) {
+  const q = Q(),
+    has = t => (t || '').toLowerCase().includes(q),
+    res = [];
+  const add = (pg, id, t, sub) =>
+    res.push(
+      `<div class="hi" data-hf="${pg}|${id}"><span class="ic">${icon(pg)}</span><span style="min-width:0;overflow:hidden"><b style="display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t)}</b><span class="muted" style="font-size:13px">${esc(sub)}</span></span></div>`
+    );
+  for (const k of ks) {
+    if (k === 'quick')
+      (S.quick || []).forEach(x => {
+        const t = PT(x, 'text');
+        if (has(t)) add(k, x.id, t.split('\n')[0].slice(0, 80) || 'Quick note', name(k));
+      });
+    else if (k === 'notes')
+      (S.notes || []).forEach(x => {
+        if (!x.lock && (has(x.title) || has(PT(x, 'body')))) add(k, x.id, x.title || 'Untitled', name(k));
+      });
+    else if (k === 'courses')
+      (S.courses || []).forEach(c => {
+        if (has(c.name) || c.tasks.some(t => has(t.text || t.name))) add(k, c.id, c.name, name(k));
+      });
+    else if (ENT.includes(k))
+      (S[k] || []).forEach(x => {
+        if (has(x.title) || has(x.artist) || has(x.author))
+          add(k, x.id, x.title, [name(k), x.artist || x.author || x.year].filter(Boolean).join(' · '));
+      });
+    else if (k === 'finance')
+      [...(S.income || []), ...(S.expense || [])].forEach(x => {
+        if (has(x.name) || has(x.note)) add(k, x.id, x.name, [name(k), x.date].filter(Boolean).join(' · '));
+      });
+    else if (has(name(k))) add(k, '', name(k), hubG);
+  }
+  return res.length
+    ? `<div class="hub">${res.slice(0, 60).join('')}</div>`
+    : `<div class="empty pe">Nothing found in ${esc(hubG)}.</div>`;
+}
+// HP: animasi pindah halaman ala iOS. Halaman lama geser ke kanan, halaman tujuan (udah ke-render) masuk dari kiri
+// HP: masuk ke halaman = kebalikan animasi back. Halaman baru masuk dari kanan di atas, halaman lama geser dikit ke kiri dan agak gelap
+function navPush(fn) {
+  if (!MOB.matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return fn();
+  const r = M.getBoundingClientRect(),
+    old = M.cloneNode(true),
+    ref = M.firstElementChild,
+    rt = ref && ref.getBoundingClientRect().top;
+  old.setAttribute('aria-hidden', 'true');
+  old.className = M.className + ' navold';
+  Object.assign(old.style, {
+    position: 'fixed',
+    left: r.left + 'px',
+    top: r.top + 'px',
+    width: r.width + 'px',
+    margin: 0,
+    pointerEvents: 'none',
+    zIndex: 1,
+    background: 'var(--bg)',
+    minHeight: innerHeight - r.top + 'px'
+  });
+  document.body.append(old);
+  const c = old.firstElementChild;
+  if (c && ref) old.style.top = parseFloat(old.style.top) + rt - c.getBoundingClientRect().top + 'px';
+  fn();
+  const ease = 'cubic-bezier(.65,0,.35,1)',
+    d = 320,
+    pz = M.style.position,
+    zi = M.style.zIndex,
+    bg = M.style.background,
+    mh = M.style.minHeight;
+  M.style.position = 'relative';
+  M.style.zIndex = 2;
+  M.style.background = 'var(--bg)';
+  M.style.minHeight = '100vh';
+  M.animate(
+    [
+      { transform: 'translateX(100%)', boxShadow: '-8px 0 24px rgba(0,0,0,0)' },
+      { transform: 'none', boxShadow: '-8px 0 24px rgba(0,0,0,.18)' }
+    ],
+    { duration: d, easing: ease }
+  );
+  old.animate(
+    [
+      { transform: 'none', filter: 'none' },
+      { transform: 'translateX(-30%)', filter: 'brightness(.85)' }
+    ],
+    { duration: d, easing: ease }
+  ).onfinish = () => {
+    old.remove();
+    M.style.position = pz;
+    M.style.zIndex = zi;
+    M.style.background = bg;
+    M.style.minHeight = mh;
+  };
+}
+function navBack(fn, dir, dx = 0, inner = false) {
+  if (window.__instant) return fn();
+  if (!MOB.matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return fn();
+  const sw = window.__swiped;
+  window.__swiped = false;
+  let old = null;
+  if (!sw) {
+    const r = M.getBoundingClientRect();
+    old = M.cloneNode(true);
+    /* id #main tetep dipakai biar style-nya sama persis; elemen asli tetep yang pertama */ old.setAttribute(
+      'aria-hidden',
+      'true'
+    );
+    old.className = M.className + ' navold';
+    Object.assign(old.style, {
+      position: 'fixed',
+      left: r.left + 'px',
+      top: r.top + 'px',
+      width: r.width + 'px',
+      margin: 0,
+      pointerEvents: 'none',
+      zIndex: 4,
+      background: 'var(--bg)',
+      minHeight: innerHeight - r.top + 'px',
+      boxShadow: '-8px 0 24px rgba(0,0,0,.18)'
+    });
+  }
+  const y = scrollY,
+    ref = M.firstElementChild,
+    rt = ref && ref.getBoundingClientRect().top;
+  if (old) {
+    document.body.append(old);
+    const c = old.firstElementChild;
+    if (c && ref) old.style.top = parseFloat(old.style.top) + rt - c.getBoundingClientRect().top + 'px';
+  }
+  fn();
+  const ease = 'cubic-bezier(.65,0,.35,1)',
+    d = dx ? Math.max(160, 320 * (1 - Math.abs(dx) / innerWidth)) : 320;
+  if (dir && inner) {
+    if (old) {
+      old.style.boxShadow = 'none';
+      const nh = old.querySelector(':scope>.nhead');
+      if (nh) nh.style.visibility = 'hidden';
+      old.animate([{ transform: `translateX(${dx}px)` }, { transform: `translateX(${-dir * 100}%)` }], {
+        duration: d,
+        easing: ease
+      }).onfinish = () => old.remove();
+    }
+    // header halaman (judul + tab) diem, cuma isi yang geser
+    [...M.children]
+      .filter(c => !c.classList.contains('nhead'))
+      .forEach(c =>
+        c.animate([{ transform: `translateX(calc(${dir * 100}vw + ${dx}px))` }, { transform: 'none' }], {
+          duration: d,
+          easing: ease
+        })
+      );
+    return;
+  }
+  if (dir) {
+    if (old) old.style.boxShadow = 'none';
+    // logo persona diem di tempat (sticky), cuma isi halaman yang geser
+    const lg = M.querySelector('.mhead'),
+      olg = old && old.querySelector('.mhead');
+    let fx = null;
+    if (lg && olg) {
+      const r = lg.getBoundingClientRect();
+      fx = lg.cloneNode(true);
+      Object.assign(fx.style, {
+        position: 'fixed',
+        left: r.left + 'px',
+        top: r.top + 'px',
+        width: r.width + 'px',
+        margin: 0,
+        zIndex: 5,
+        pointerEvents: 'none'
+      });
+      document.body.append(fx);
+      lg.style.visibility = olg.style.visibility = 'hidden';
+      setTimeout(() => {
+        fx.remove();
+        lg.style.visibility = '';
+      }, d);
+    }
+    M.animate([{ transform: `translateX(calc(${dir * 100}% + ${dx}px))` }, { transform: 'none' }], {
+      duration: d,
+      easing: ease
+    });
+    if (old)
+      old.animate([{ transform: `translateX(${dx}px)` }, { transform: `translateX(${-dir * 100}%)` }], {
+        duration: d,
+        easing: ease
+      }).onfinish = () => old.remove();
+    return;
+  }
+  M.animate(
+    [
+      { transform: 'translateX(-30%)', filter: 'brightness(.85)' },
+      { transform: 'none', filter: 'none' }
+    ],
+    { duration: d, easing: ease }
+  );
+  if (old)
+    old.animate([{ transform: 'none' }, { transform: 'translateX(100%)' }], {
+      duration: d,
+      easing: ease
+    }).onfinish = () => old.remove();
+}
+// HP: tab bar turun (ease-in-out) selama detail cover film/series/buku/musik kebuka, naik lagi pas ditutup
+new MutationObserver(() => {
+  const on = !!(document.querySelector('#main>.wpage') || document.querySelector('body>.smodal,body>.modal .detail'));
+  document.body.classList.toggle('nodock', on);
+}).observe(document.body, { childList: true, subtree: true });
+// HP: geser pakai jari di halaman kategori buat pindah ke kategori sebelah
+(() => {
+  const ORD = ['Workspace', 'Entertainment', 'Life', 'settings'];
+  let g = null;
+  const MM = document.getElementById('main');
+  const curTab = () => (S.page === 'settings' ? 'settings' : S.page === 'hub' ? hubG : null);
+  // tab di dalam halaman: grup tombol .opt pertama yang isinya minimal 2 tab
+  const inner = () => {
+    for (const r of MM.querySelectorAll('.row,.opts,div')) {
+      const b = [...r.children].filter(c => c.matches('button.opt') && c.offsetParent);
+      if (b.length >= 2 && b.some(c => c.classList.contains('on'))) return b;
+    }
+    return null;
+  };
+  const target = dir => {
+    const b = inner();
+    if (b) {
+      const i = b.findIndex(c => c.classList.contains('on')),
+        j = i + dir;
+      if (j >= 0 && j < b.length) {
+        const f = () => b[j].click();
+        f.inner = !!MM.querySelector(':scope>.nhead');
+        return f;
+      }
+    }
+    const c = curTab();
+    if (c) {
+      const j = ORD.indexOf(c) + dir;
+      if (j >= 0 && j < ORD.length) {
+        const t = ORD[j];
+        return () => (t === 'settings' ? go('settings') : goHub(t));
+      }
+    }
+    return null;
+  };
+  const parts = f => (f && f.inner ? [...MM.children].filter(c => !c.classList.contains('nhead')) : [MM]);
+  const setX = (f, v, tr) => {
+    [MM, ...MM.children].forEach(c => {
+      c.style.transition = tr || 'none';
+      c.style.transform = '';
+    });
+    parts(f).forEach(c => {
+      c.style.transition = tr || 'none';
+      c.style.transform = v ? `translateX(${v}px)` : '';
+    });
+  };
+  MM.addEventListener(
+    'touchstart',
+    e => {
+      g = null;
+      if (!MOB.matches || e.touches.length > 1) return;
+      const t = e.touches[0];
+      if (t.clientX < 28 || document.body.classList.contains('msrch')) return;
+      if (!curTab() && !inner()) return;
+      if (e.target.closest('input,textarea,select,[contenteditable],.scroll,.chips,.dnav,.nhead .row')) return;
+      g = { x: t.clientX, y: t.clientY, on: false, dx: 0, T: { '1': target(1), '-1': target(-1) } };
+    },
+    { passive: true }
+  );
+  MM.addEventListener(
+    'touchmove',
+    e => {
+      if (!g) return;
+      const t = e.touches[0],
+        dx = t.clientX - g.x,
+        dy = t.clientY - g.y;
+      if (!g.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+          g = null;
+          return;
+        }
+        if (Math.abs(dx) < 10) return;
+        g.on = true;
+      }
+      const f = g.T[dx < 0 ? 1 : -1];
+      let v = dx;
+      if (!f) v = dx / 4;
+      g.dx = v;
+      setX(f || (g.T[dx < 0 ? -1 : 1] && null), v);
+    },
+    { passive: true }
+  );
+  const end = () => {
+    if (!g) return;
+    const k = g;
+    g = null;
+    if (!k.on) return;
+    const dir = k.dx < 0 ? 1 : -1,
+      fn = Math.abs(k.dx) > innerWidth * 0.22 ? k.T[dir] : null;
+    if (!fn) {
+      const f = k.T[dir];
+      parts(f).forEach(c => {
+        c.style.transition = 'transform .25s cubic-bezier(.65,0,.35,1)';
+        c.style.transform = '';
+      });
+      setTimeout(() => parts(f).forEach(c => (c.style.transition = '')), 260);
+      return;
+    }
+    setX(null, 0);
+    [...MM.children].forEach(c => (c.style.transform = ''));
+    navBack(fn, dir, k.dx, !!fn.inner);
+  };
+  MM.addEventListener('touchend', end);
+  MM.addEventListener('touchcancel', end);
+})();
+$('#tabbar').addEventListener('click', e => {
+  if (e.target.closest('#tbsearch')) return tbSearch();
+  const b = e.target.closest('.tb');
+  if (!b) return;
+  const t = b.dataset.tab;
+  const ord = ['Workspace', 'Entertainment', 'Life', 'settings'],
+    cur = $('#tabbar .tbp .tb.on')?.dataset.tab,
+    dir = ord.indexOf(t) > ord.indexOf(cur) ? 1 : -1;
+  if (t === 'settings') return S.page === 'settings' ? 0 : navBack(() => go('settings'), dir);
+  // tab grup selalu buka daftar halaman di grup itu
+  if (S.page === 'hub' && hubG === t) return;
+  navBack(() => goHub(t), dir);
+});
+// search di tab bar: di Settings nyari isi Settings, di tempat lain nyari halaman-halaman di grup yang lagi aktif
+function tbSearch() {
+  if (S.page === 'settings' || (S.page !== 'hub' && M.querySelector('#sbtn,.sbar')))
+    return srch.open[SK()] ? closeSearch() : openSearch();
+  const g = S.page === 'hub' ? hubG : grpOf(S.page) || hubG;
+  if (S.page !== 'hub' || hubG !== g) {
+    hubG = g;
+    srch.q.hub = '';
+    srch.open.hub = true;
+    go('hub');
+    return;
+  }
+  srch.open.hub ? closeSearch() : openSearch();
+}
+
+/* ---------- pages ---------- */
+const M = $('#main');
+function head(step, title) {
+  const sub = S.page in PAGES;
+  const g = S.page !== 'hub' && grpOf(S.page);
+  return (
+    (g
+      ? `<button class="back" onclick="goHub('${g}')">${ic('left')} ${g}</button>`
+      : `<div class="mhead"><span class="star"><svg class="mark" viewBox="8 8 84 84" aria-hidden="true"><g fill="currentColor"><path d="M50.00 51.40 L50.58 51.40 L51.16 51.40 L51.73 51.41 L52.31 51.42 L52.88 51.43 L53.46 51.44 L54.03 51.46 L54.60 51.48 L55.17 51.51 L55.74 51.55 L56.31 51.59 L56.88 51.63 L57.44 51.68 L58.01 51.73 L58.57 51.80 L59.13 51.86 L59.69 51.94 L60.25 52.02 L60.81 52.11 L61.36 52.20 L61.91 52.30 L62.47 52.41 L63.01 52.52 L63.56 52.65 L64.10 52.78 L64.64 52.91 L65.18 53.06 L65.71 53.21 L66.24 53.37 L66.77 53.54 L67.29 53.71 L67.81 53.89 L68.33 54.08 L68.84 54.28 L69.34 54.49 L69.84 54.70 L70.34 54.92 L70.83 55.15 L71.32 55.38 L71.80 55.63 L72.27 55.88 L72.74 56.13 L73.20 56.40 L73.66 56.67 L74.11 56.95 L74.55 57.24 L74.99 57.53 L75.42 57.83 L75.84 58.14 L76.25 58.45 L76.66 58.77 L77.06 59.10 L77.45 59.43 L77.83 59.76 L78.21 60.11 L78.57 60.45 L78.93 60.81 L79.28 61.17 L79.62 61.53 L79.95 61.90 L85.72 53.20 L85.11 53.00 L84.50 52.80 L83.89 52.61 L83.28 52.43 L82.67 52.25 L82.06 52.07 L81.46 51.90 L80.85 51.74 L80.25 51.58 L79.64 51.43 L79.04 51.28 L78.43 51.14 L77.83 51.00 L77.23 50.87 L76.63 50.74 L76.03 50.62 L75.43 50.50 L74.83 50.39 L74.23 50.28 L73.63 50.17 L73.03 50.07 L72.43 49.97 L71.84 49.88 L71.24 49.79 L70.64 49.71 L70.05 49.62 L69.45 49.55 L68.86 49.47 L68.26 49.40 L67.67 49.34 L67.08 49.28 L66.48 49.22 L65.89 49.16 L65.30 49.11 L64.71 49.06 L64.11 49.01 L63.52 48.97 L62.93 48.93 L62.34 48.89 L61.75 48.85 L61.16 48.82 L60.57 48.79 L59.98 48.77 L59.39 48.74 L58.80 48.72 L58.21 48.70 L57.62 48.68 L57.04 48.67 L56.45 48.65 L55.86 48.64 L55.27 48.63 L54.68 48.62 L54.10 48.62 L53.51 48.61 L52.93 48.61 L52.34 48.60 L51.75 48.60 L51.17 48.60 L50.58 48.60 L50.00 48.60Z"/><circle cx="84.00" cy="58.32" r="5.4"/><path d="M49.01 50.99 L49.42 51.40 L49.83 51.81 L50.23 52.22 L50.63 52.63 L51.03 53.05 L51.43 53.46 L51.82 53.88 L52.20 54.30 L52.59 54.73 L52.97 55.15 L53.34 55.58 L53.71 56.01 L54.08 56.45 L54.44 56.89 L54.79 57.33 L55.14 57.77 L55.48 58.22 L55.82 58.68 L56.15 59.13 L56.48 59.59 L56.80 60.05 L57.11 60.52 L57.42 60.99 L57.72 61.46 L58.01 61.93 L58.29 62.41 L58.57 62.89 L58.84 63.38 L59.10 63.87 L59.36 64.36 L59.60 64.85 L59.84 65.35 L60.07 65.84 L60.29 66.35 L60.51 66.85 L60.71 67.35 L60.90 67.86 L61.09 68.37 L61.27 68.88 L61.43 69.39 L61.59 69.90 L61.74 70.42 L61.88 70.93 L62.01 71.45 L62.13 71.96 L62.24 72.48 L62.34 72.99 L62.43 73.51 L62.52 74.02 L62.59 74.54 L62.65 75.05 L62.70 75.56 L62.74 76.07 L62.78 76.58 L62.80 77.09 L62.81 77.60 L62.81 78.10 L62.81 78.60 L62.79 79.10 L62.77 79.59 L72.99 77.52 L72.70 76.95 L72.41 76.37 L72.12 75.81 L71.82 75.25 L71.51 74.69 L71.21 74.14 L70.90 73.59 L70.58 73.05 L70.27 72.51 L69.95 71.97 L69.63 71.44 L69.30 70.91 L68.97 70.39 L68.64 69.87 L68.30 69.35 L67.97 68.84 L67.63 68.33 L67.28 67.83 L66.94 67.33 L66.59 66.83 L66.24 66.33 L65.88 65.84 L65.53 65.36 L65.17 64.87 L64.81 64.39 L64.44 63.91 L64.08 63.44 L63.71 62.96 L63.34 62.49 L62.96 62.03 L62.59 61.56 L62.21 61.10 L61.83 60.64 L61.45 60.19 L61.06 59.73 L60.68 59.28 L60.29 58.83 L59.90 58.39 L59.51 57.94 L59.12 57.50 L58.72 57.06 L58.33 56.62 L57.93 56.18 L57.53 55.75 L57.13 55.32 L56.73 54.89 L56.32 54.46 L55.92 54.03 L55.51 53.61 L55.10 53.18 L54.70 52.76 L54.29 52.34 L53.88 51.92 L53.47 51.50 L53.05 51.08 L52.64 50.67 L52.23 50.25 L51.82 49.84 L51.40 49.42 L50.99 49.01Z"/><circle cx="68.16" cy="79.92" r="5.4"/><path d="M48.60 50.00 L48.60 50.58 L48.60 51.16 L48.59 51.73 L48.58 52.31 L48.57 52.88 L48.56 53.46 L48.54 54.03 L48.52 54.60 L48.49 55.17 L48.45 55.74 L48.41 56.31 L48.37 56.88 L48.32 57.44 L48.27 58.01 L48.20 58.57 L48.14 59.13 L48.06 59.69 L47.98 60.25 L47.89 60.81 L47.80 61.36 L47.70 61.91 L47.59 62.47 L47.48 63.01 L47.35 63.56 L47.22 64.10 L47.09 64.64 L46.94 65.18 L46.79 65.71 L46.63 66.24 L46.46 66.77 L46.29 67.29 L46.11 67.81 L45.92 68.33 L45.72 68.84 L45.51 69.34 L45.30 69.84 L45.08 70.34 L44.85 70.83 L44.62 71.32 L44.37 71.80 L44.12 72.27 L43.87 72.74 L43.60 73.20 L43.33 73.66 L43.05 74.11 L42.76 74.55 L42.47 74.99 L42.17 75.42 L41.86 75.84 L41.55 76.25 L41.23 76.66 L40.90 77.06 L40.57 77.45 L40.24 77.83 L39.89 78.21 L39.55 78.57 L39.19 78.93 L38.83 79.28 L38.47 79.62 L38.10 79.95 L46.80 85.72 L47.00 85.11 L47.20 84.50 L47.39 83.89 L47.57 83.28 L47.75 82.67 L47.93 82.06 L48.10 81.46 L48.26 80.85 L48.42 80.25 L48.57 79.64 L48.72 79.04 L48.86 78.43 L49.00 77.83 L49.13 77.23 L49.26 76.63 L49.38 76.03 L49.50 75.43 L49.61 74.83 L49.72 74.23 L49.83 73.63 L49.93 73.03 L50.03 72.43 L50.12 71.84 L50.21 71.24 L50.29 70.64 L50.38 70.05 L50.45 69.45 L50.53 68.86 L50.60 68.26 L50.66 67.67 L50.72 67.08 L50.78 66.48 L50.84 65.89 L50.89 65.30 L50.94 64.71 L50.99 64.11 L51.03 63.52 L51.07 62.93 L51.11 62.34 L51.15 61.75 L51.18 61.16 L51.21 60.57 L51.23 59.98 L51.26 59.39 L51.28 58.80 L51.30 58.21 L51.32 57.62 L51.33 57.04 L51.35 56.45 L51.36 55.86 L51.37 55.27 L51.38 54.68 L51.38 54.10 L51.39 53.51 L51.39 52.93 L51.40 52.34 L51.40 51.75 L51.40 51.17 L51.40 50.58 L51.40 50.00Z"/><circle cx="41.68" cy="84.00" r="5.4"/><path d="M49.01 49.01 L48.60 49.42 L48.19 49.83 L47.78 50.23 L47.37 50.63 L46.95 51.03 L46.54 51.43 L46.12 51.82 L45.70 52.20 L45.27 52.59 L44.85 52.97 L44.42 53.34 L43.99 53.71 L43.55 54.08 L43.11 54.44 L42.67 54.79 L42.23 55.14 L41.78 55.48 L41.32 55.82 L40.87 56.15 L40.41 56.48 L39.95 56.80 L39.48 57.11 L39.01 57.42 L38.54 57.72 L38.07 58.01 L37.59 58.29 L37.11 58.57 L36.62 58.84 L36.13 59.10 L35.64 59.36 L35.15 59.60 L34.65 59.84 L34.16 60.07 L33.65 60.29 L33.15 60.51 L32.65 60.71 L32.14 60.90 L31.63 61.09 L31.12 61.27 L30.61 61.43 L30.10 61.59 L29.58 61.74 L29.07 61.88 L28.55 62.01 L28.04 62.13 L27.52 62.24 L27.01 62.34 L26.49 62.43 L25.98 62.52 L25.46 62.59 L24.95 62.65 L24.44 62.70 L23.93 62.74 L23.42 62.78 L22.91 62.80 L22.40 62.81 L21.90 62.81 L21.40 62.81 L20.90 62.79 L20.41 62.77 L22.48 72.99 L23.05 72.70 L23.63 72.41 L24.19 72.12 L24.75 71.82 L25.31 71.51 L25.86 71.21 L26.41 70.90 L26.95 70.58 L27.49 70.27 L28.03 69.95 L28.56 69.63 L29.09 69.30 L29.61 68.97 L30.13 68.64 L30.65 68.30 L31.16 67.97 L31.67 67.63 L32.17 67.28 L32.67 66.94 L33.17 66.59 L33.67 66.24 L34.16 65.88 L34.64 65.53 L35.13 65.17 L35.61 64.81 L36.09 64.44 L36.56 64.08 L37.04 63.71 L37.51 63.34 L37.97 62.96 L38.44 62.59 L38.90 62.21 L39.36 61.83 L39.81 61.45 L40.27 61.06 L40.72 60.68 L41.17 60.29 L41.61 59.90 L42.06 59.51 L42.50 59.12 L42.94 58.72 L43.38 58.33 L43.82 57.93 L44.25 57.53 L44.68 57.13 L45.11 56.73 L45.54 56.32 L45.97 55.92 L46.39 55.51 L46.82 55.10 L47.24 54.70 L47.66 54.29 L48.08 53.88 L48.50 53.47 L48.92 53.05 L49.33 52.64 L49.75 52.23 L50.16 51.82 L50.58 51.40 L50.99 50.99Z"/><circle cx="20.08" cy="68.16" r="5.4"/><path d="M50.00 48.60 L49.42 48.60 L48.84 48.60 L48.27 48.59 L47.69 48.58 L47.12 48.57 L46.54 48.56 L45.97 48.54 L45.40 48.52 L44.83 48.49 L44.26 48.45 L43.69 48.41 L43.12 48.37 L42.56 48.32 L41.99 48.27 L41.43 48.20 L40.87 48.14 L40.31 48.06 L39.75 47.98 L39.19 47.89 L38.64 47.80 L38.09 47.70 L37.53 47.59 L36.99 47.48 L36.44 47.35 L35.90 47.22 L35.36 47.09 L34.82 46.94 L34.29 46.79 L33.76 46.63 L33.23 46.46 L32.71 46.29 L32.19 46.11 L31.67 45.92 L31.16 45.72 L30.66 45.51 L30.16 45.30 L29.66 45.08 L29.17 44.85 L28.68 44.62 L28.20 44.37 L27.73 44.12 L27.26 43.87 L26.80 43.60 L26.34 43.33 L25.89 43.05 L25.45 42.76 L25.01 42.47 L24.58 42.17 L24.16 41.86 L23.75 41.55 L23.34 41.23 L22.94 40.90 L22.55 40.57 L22.17 40.24 L21.79 39.89 L21.43 39.55 L21.07 39.19 L20.72 38.83 L20.38 38.47 L20.05 38.10 L14.28 46.80 L14.89 47.00 L15.50 47.20 L16.11 47.39 L16.72 47.57 L17.33 47.75 L17.94 47.93 L18.54 48.10 L19.15 48.26 L19.75 48.42 L20.36 48.57 L20.96 48.72 L21.57 48.86 L22.17 49.00 L22.77 49.13 L23.37 49.26 L23.97 49.38 L24.57 49.50 L25.17 49.61 L25.77 49.72 L26.37 49.83 L26.97 49.93 L27.57 50.03 L28.16 50.12 L28.76 50.21 L29.36 50.29 L29.95 50.38 L30.55 50.45 L31.14 50.53 L31.74 50.60 L32.33 50.66 L32.92 50.72 L33.52 50.78 L34.11 50.84 L34.70 50.89 L35.29 50.94 L35.89 50.99 L36.48 51.03 L37.07 51.07 L37.66 51.11 L38.25 51.15 L38.84 51.18 L39.43 51.21 L40.02 51.23 L40.61 51.26 L41.20 51.28 L41.79 51.30 L42.38 51.32 L42.96 51.33 L43.55 51.35 L44.14 51.36 L44.73 51.37 L45.32 51.38 L45.90 51.38 L46.49 51.39 L47.07 51.39 L47.66 51.40 L48.25 51.40 L48.83 51.40 L49.42 51.40 L50.00 51.40Z"/><circle cx="16.00" cy="41.68" r="5.4"/><path d="M50.99 49.01 L50.58 48.60 L50.17 48.19 L49.77 47.78 L49.37 47.37 L48.97 46.95 L48.57 46.54 L48.18 46.12 L47.80 45.70 L47.41 45.27 L47.03 44.85 L46.66 44.42 L46.29 43.99 L45.92 43.55 L45.56 43.11 L45.21 42.67 L44.86 42.23 L44.52 41.78 L44.18 41.32 L43.85 40.87 L43.52 40.41 L43.20 39.95 L42.89 39.48 L42.58 39.01 L42.28 38.54 L41.99 38.07 L41.71 37.59 L41.43 37.11 L41.16 36.62 L40.90 36.13 L40.64 35.64 L40.40 35.15 L40.16 34.65 L39.93 34.16 L39.71 33.65 L39.49 33.15 L39.29 32.65 L39.10 32.14 L38.91 31.63 L38.73 31.12 L38.57 30.61 L38.41 30.10 L38.26 29.58 L38.12 29.07 L37.99 28.55 L37.87 28.04 L37.76 27.52 L37.66 27.01 L37.57 26.49 L37.48 25.98 L37.41 25.46 L37.35 24.95 L37.30 24.44 L37.26 23.93 L37.22 23.42 L37.20 22.91 L37.19 22.40 L37.19 21.90 L37.19 21.40 L37.21 20.90 L37.23 20.41 L27.01 22.48 L27.30 23.05 L27.59 23.63 L27.88 24.19 L28.18 24.75 L28.49 25.31 L28.79 25.86 L29.10 26.41 L29.42 26.95 L29.73 27.49 L30.05 28.03 L30.37 28.56 L30.70 29.09 L31.03 29.61 L31.36 30.13 L31.70 30.65 L32.03 31.16 L32.37 31.67 L32.72 32.17 L33.06 32.67 L33.41 33.17 L33.76 33.67 L34.12 34.16 L34.47 34.64 L34.83 35.13 L35.19 35.61 L35.56 36.09 L35.92 36.56 L36.29 37.04 L36.66 37.51 L37.04 37.97 L37.41 38.44 L37.79 38.90 L38.17 39.36 L38.55 39.81 L38.94 40.27 L39.32 40.72 L39.71 41.17 L40.10 41.61 L40.49 42.06 L40.88 42.50 L41.28 42.94 L41.67 43.38 L42.07 43.82 L42.47 44.25 L42.87 44.68 L43.27 45.11 L43.68 45.54 L44.08 45.97 L44.49 46.39 L44.90 46.82 L45.30 47.24 L45.71 47.66 L46.12 48.08 L46.53 48.50 L46.95 48.92 L47.36 49.33 L47.77 49.75 L48.18 50.16 L48.60 50.58 L49.01 50.99Z"/><circle cx="31.84" cy="20.08" r="5.4"/><path d="M51.40 50.00 L51.40 49.42 L51.40 48.84 L51.41 48.27 L51.42 47.69 L51.43 47.12 L51.44 46.54 L51.46 45.97 L51.48 45.40 L51.51 44.83 L51.55 44.26 L51.59 43.69 L51.63 43.12 L51.68 42.56 L51.73 41.99 L51.80 41.43 L51.86 40.87 L51.94 40.31 L52.02 39.75 L52.11 39.19 L52.20 38.64 L52.30 38.09 L52.41 37.53 L52.52 36.99 L52.65 36.44 L52.78 35.90 L52.91 35.36 L53.06 34.82 L53.21 34.29 L53.37 33.76 L53.54 33.23 L53.71 32.71 L53.89 32.19 L54.08 31.67 L54.28 31.16 L54.49 30.66 L54.70 30.16 L54.92 29.66 L55.15 29.17 L55.38 28.68 L55.63 28.20 L55.88 27.73 L56.13 27.26 L56.40 26.80 L56.67 26.34 L56.95 25.89 L57.24 25.45 L57.53 25.01 L57.83 24.58 L58.14 24.16 L58.45 23.75 L58.77 23.34 L59.10 22.94 L59.43 22.55 L59.76 22.17 L60.11 21.79 L60.45 21.43 L60.81 21.07 L61.17 20.72 L61.53 20.38 L61.90 20.05 L53.20 14.28 L53.00 14.89 L52.80 15.50 L52.61 16.11 L52.43 16.72 L52.25 17.33 L52.07 17.94 L51.90 18.54 L51.74 19.15 L51.58 19.75 L51.43 20.36 L51.28 20.96 L51.14 21.57 L51.00 22.17 L50.87 22.77 L50.74 23.37 L50.62 23.97 L50.50 24.57 L50.39 25.17 L50.28 25.77 L50.17 26.37 L50.07 26.97 L49.97 27.57 L49.88 28.16 L49.79 28.76 L49.71 29.36 L49.62 29.95 L49.55 30.55 L49.47 31.14 L49.40 31.74 L49.34 32.33 L49.28 32.92 L49.22 33.52 L49.16 34.11 L49.11 34.70 L49.06 35.29 L49.01 35.89 L48.97 36.48 L48.93 37.07 L48.89 37.66 L48.85 38.25 L48.82 38.84 L48.79 39.43 L48.77 40.02 L48.74 40.61 L48.72 41.20 L48.70 41.79 L48.68 42.38 L48.67 42.96 L48.65 43.55 L48.64 44.14 L48.63 44.73 L48.62 45.32 L48.62 45.90 L48.61 46.49 L48.61 47.07 L48.60 47.66 L48.60 48.25 L48.60 48.83 L48.60 49.42 L48.60 50.00Z"/><circle cx="58.32" cy="16.00" r="5.4"/><path d="M50.99 50.99 L51.40 50.58 L51.81 50.17 L52.22 49.77 L52.63 49.37 L53.05 48.97 L53.46 48.57 L53.88 48.18 L54.30 47.80 L54.73 47.41 L55.15 47.03 L55.58 46.66 L56.01 46.29 L56.45 45.92 L56.89 45.56 L57.33 45.21 L57.77 44.86 L58.22 44.52 L58.68 44.18 L59.13 43.85 L59.59 43.52 L60.05 43.20 L60.52 42.89 L60.99 42.58 L61.46 42.28 L61.93 41.99 L62.41 41.71 L62.89 41.43 L63.38 41.16 L63.87 40.90 L64.36 40.64 L64.85 40.40 L65.35 40.16 L65.84 39.93 L66.35 39.71 L66.85 39.49 L67.35 39.29 L67.86 39.10 L68.37 38.91 L68.88 38.73 L69.39 38.57 L69.90 38.41 L70.42 38.26 L70.93 38.12 L71.45 37.99 L71.96 37.87 L72.48 37.76 L72.99 37.66 L73.51 37.57 L74.02 37.48 L74.54 37.41 L75.05 37.35 L75.56 37.30 L76.07 37.26 L76.58 37.22 L77.09 37.20 L77.60 37.19 L78.10 37.19 L78.60 37.19 L79.10 37.21 L79.59 37.23 L77.52 27.01 L76.95 27.30 L76.37 27.59 L75.81 27.88 L75.25 28.18 L74.69 28.49 L74.14 28.79 L73.59 29.10 L73.05 29.42 L72.51 29.73 L71.97 30.05 L71.44 30.37 L70.91 30.70 L70.39 31.03 L69.87 31.36 L69.35 31.70 L68.84 32.03 L68.33 32.37 L67.83 32.72 L67.33 33.06 L66.83 33.41 L66.33 33.76 L65.84 34.12 L65.36 34.47 L64.87 34.83 L64.39 35.19 L63.91 35.56 L63.44 35.92 L62.96 36.29 L62.49 36.66 L62.03 37.04 L61.56 37.41 L61.10 37.79 L60.64 38.17 L60.19 38.55 L59.73 38.94 L59.28 39.32 L58.83 39.71 L58.39 40.10 L57.94 40.49 L57.50 40.88 L57.06 41.28 L56.62 41.67 L56.18 42.07 L55.75 42.47 L55.32 42.87 L54.89 43.27 L54.46 43.68 L54.03 44.08 L53.61 44.49 L53.18 44.90 L52.76 45.30 L52.34 45.71 L51.92 46.12 L51.50 46.53 L51.08 46.95 L50.67 47.36 L50.25 47.77 L49.84 48.18 L49.42 48.60 L49.01 49.01Z"/><circle cx="79.92" cy="31.84" r="5.4"/><circle cx="50" cy="50" r="3.0"/></g></svg></span><span class="brand">persona</span></div>`) +
+    `<h1>${esc(title)}</h1>`
+  );
+}
+// tombol search sebaris sama pill; pas dibuka jadi search bar selebar 200px
+function sbox() {
+  const t = PAGES[S.page]?.[1] || '',
+    k = SK(),
+    f = k === 'nfind';
+  return srch.open[k]
+    ? `${f ? `<button class="icbtn fnav" id="fprev" title="Previous (Shift+Enter)" onmousedown="event.preventDefault()" onclick="findStep(-1)">${ic('up')}</button><button class="icbtn fnav" id="fnext" title="Next (Enter)" onmousedown="event.preventDefault()" onclick="findStep(1)">${ic('down')}</button>` : ''}<div class="sbar ${srch.anim ? 'grow' : ''}">${ic('search')}<input id="sq" type="search" enterkeyhint="search" autocomplete="off" value="${esc(srch.q[k] || '')}" placeholder="${f ? 'Search in this note' : 'Search...'}" oninput="typeSearch(this)" onkeydown="if(event.key==='Escape')closeSearch();else if(event.key==='Enter'&&window.findStep){event.preventDefault();findStep(event.shiftKey?-1:1)}">${f ? '<span class="fcount" id="fcount"></span>' : ''}<button class="icbtn sm" onclick="closeSearch()" title="Close">${ic('x')}</button></div>`
+    : `<button class="icbtn" id="sbtn" title="${f ? 'Search in this note' : 'Search ' + esc(t || 'Vehicle')}" onclick="openSearch()">${ic('search')}</button>`;
+}
+const SEARCHABLE = ['notes', 'courses', 'movies', 'series', 'books', 'songs', 'veh'];
+const srch = { open: {}, q: {} };
+const SK = () => (S.page === 'notes' && curNote ? 'nfind' : S.page);
+const Q = () => (srch.open[SK()] ? (srch.q[SK()] || '').trim().toLowerCase() : '');
+const hit = (...f) => !Q() || f.filter(Boolean).join(' ').toLowerCase().includes(Q());
+function focusSearch() {
+  const i = $('#sq');
+  if (i) {
+    i.focus({ preventScroll: true });
+    i.setSelectionRange(i.value.length, i.value.length);
+  }
+}
+function openSearch() {
+  srch.open[SK()] = true;
+  srch.anim = true;
+  render();
+  srch.anim = false;
+  focusSearch();
+}
+// HP: kotak search turun dulu ke bawah layar, baru ditutup beneran
+let msClosing = false;
+function closeSearch() {
+  const mb = $('#msearch');
+  if (MOB.matches && mb && mb.children.length && !msClosing) {
+    msClosing = true;
+    mb.classList.add('out');
+    document.body.classList.remove('msrch');
+    setTimeout(() => {
+      mb.classList.remove('out');
+      closeSearch();
+      msClosing = false;
+    }, 370);
+    return;
+  }
+  const k = SK(),
+    b = document.querySelector('.sbar');
+  const done = () => {
+    if (!srch.open[k]) return;
+    srch.open[k] = false;
+    srch.q[k] = '';
+    if (k === 'notes') KEYS.clear();
+    render();
+    const t = $('#sbtn');
+    if (t) t.classList.add('pop');
+  };
+  if (b && !MOB.matches && !b.classList.contains('shrink') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    b.classList.add('shrink');
+    setTimeout(done, 330);
+  } else done();
+}
+// riwayat pencarian per page entertainment
+function addRecent(k, q) {
+  q = (q || '').trim();
+  if (q.length < 2) return;
+  S.recent = S.recent || {};
+  const l = (S.recent[k] || []).filter(x => x.toLowerCase() !== q.toLowerCase());
+  l.unshift(q);
+  S.recent[k] = l.slice(0, 10);
+  save();
+}
+function recentBox(k) {
+  const l = (S.recent || {})[k] || [];
+  if (!l.length) return '<div class="empty pe">No recent searches yet.</div>';
+  return `<div class="recent"><h2>Recent searches</h2>${l.map(q => `<button class="rq" data-rq="${esc(q)}">${ic('clock')}<span>${esc(q)}</span></button>`).join('')}<button class="link rclr" id="rclr">Clear search history</button></div>`;
+}
+let recT = 0;
+function typeSearch(i) {
+  srch.q[SK()] = i.value;
+  if (ENT.includes(SK())) {
+    const k = SK(),
+      v = i.value;
+    clearTimeout(recT);
+    recT = setTimeout(() => addRecent(k, v), 1200);
+  }
+  findIdx = 0;
+  render();
+  focusSearch();
+  if (SK() === 'notes') {
+    clearTimeout(decT);
+    decT = setTimeout(unlockBySearch, 250);
+  }
+}
+let hubEdit = false;
+function pHub() {
+  const cnt = k =>
+    k === 'courses'
+      ? S.courses.reduce((t, c) => t + c.tasks.filter(x => !x.done).length, 0) + ' tasks'
+      : Array.isArray(S[k])
+        ? S[k].length || ''
+        : '';
+  const LN = { sholat: 'Pray', finance: 'Finance', motor: 'Vehicle' },
+    icon = k => (PAGES[k] ? ic(PAGES[k][0]) : $(`#nav2 .nav[data-id=${k}] span`)?.innerHTML || ''),
+    name = k => (PAGES[k] ? PAGES[k][1] : LN[k]);
+  if (MOB.matches) hubEdit = false;
+  const ks =
+    hubG === 'Life'
+      ? S.sorder.filter(k => k !== 'sholat' || isMuslim())
+      : (groups().find(x => x[0] === hubG) || [, []])[1];
+  const q = Q();
+  M.innerHTML =
+    head('', hubG) +
+    `<div class="row hubrow" style="justify-content:flex-end;margin:-8px 0 10px"><button class="btn rnd" id="hed" style="margin-left:auto" title="${hubEdit ? 'Done' : 'Reorder'}">${ic(hubEdit ? 'check' : 'quick')}</button>${sbox()}</div>
+  ${q ? hubFind(ks, name, icon) : ''}<div class="hub" ${q ? 'style="display:none"' : ''}>${ks.map((k, i) => `<div class="hi" data-k="${k}"><span class="ic">${icon(k)}</span>${name(k)}${hubEdit ? `<span style="margin-left:auto;display:flex;gap:6px"><button class="mv" data-mv="-1" ${i ? '' : 'disabled'}>${ic('up')}</button><button class="mv" data-mv="1" ${i < ks.length - 1 ? '' : 'disabled'}>${ic('down')}</button></span>` : `<span class="cnt">${cnt(k)}</span><span class="chev">${ic('right')}</span>`}</div>`).join('')}</div>`;
+  $('#hed').onclick = () => {
+    hubEdit = !hubEdit;
+    pHub();
+  };
+  M.querySelectorAll('[data-hf]').forEach(
+    el =>
+      (el.onclick = () => {
+        const [pg, id] = el.dataset.hf.split('|'),
+          qq = srch.q.hub || '';
+        srch.open.hub = false;
+        srch.q.hub = '';
+        if (pg === 'notes' || pg === 'quick') {
+          S.page = 'notes';
+          noteTab = pg === 'quick' ? 'quick' : 'notes';
+          curNote = pg === 'quick' ? 'q:' + id : id;
+          go('notes');
+          return;
+        }
+        if (ENT.includes(pg) || pg === 'courses') {
+          srch.open[pg] = true;
+          srch.q[pg] = qq;
+        }
+        go(pg === 'finance' ? 'finance' : pg);
+      })
+  );
+  M.querySelectorAll('.hi[data-k]').forEach(
+    el =>
+      (el.onclick = e => {
+        const k = el.dataset.k,
+          mv = e.target.closest('[data-mv]');
+        if (mv) {
+          const n = ks[ks.indexOf(k) + +mv.dataset.mv],
+            A = hubG === 'Life' ? S.sorder : S.order,
+            i = A.indexOf(k),
+            j = A.indexOf(n);
+          [A[i], A[j]] = [A[j], A[i]];
+          save();
+          renderNav();
+          pHub();
+          return;
+        }
+        if (!hubEdit) navPush(() => go(k === 'motor' ? 'fuel' : k));
+      })
+  );
+}
+// hemat memori: cover yang jauh dari layar (lebih dari ~1,5 layar) dilepas src-nya biar gambarnya keluar dari RAM, dipasang lagi pas mendekat
+const IMG_SEL = '.mgrid img,.plcard img,.dupi img';
+const imgIO = new IntersectionObserver(
+  es =>
+    es.forEach(e => {
+      const im = e.target;
+      if (e.isIntersecting) {
+        if (im.dataset.off !== undefined) {
+          im.src = im.dataset.off;
+          delete im.dataset.off;
+        }
+      } else if (im.getAttribute('src') && im.dataset.off === undefined) {
+        im.dataset.off = im.getAttribute('src');
+        im.removeAttribute('src');
+      }
+    }),
+  { rootMargin: '1500px 0px' }
+);
+new MutationObserver(ms => {
+  for (const m of ms) {
+    m.removedNodes.forEach(n => {
+      if (n.nodeType !== 1) return;
+      if (n.matches?.('img')) imgIO.unobserve(n);
+      n.querySelectorAll?.('img').forEach(i => imgIO.unobserve(i));
+    });
+    m.addedNodes.forEach(n => {
+      if (n.nodeType !== 1) return;
+      if (n.matches?.(IMG_SEL)) imgIO.observe(n);
+      n.querySelectorAll?.(IMG_SEL).forEach(i => imgIO.observe(i));
+    });
+  }
+}).observe(document.getElementById('main') || document.querySelector('main'), { childList: true, subtree: true });
+// mobile: tombol aksi (dari yang margin-left:auto sampai ujung) naik sejajar judul, baris tab bisa digeser ke samping
+const MOB = matchMedia('(max-width:760px)');
+function mobHead() {
+  if (!MOB.matches) return;
+  const h = M.querySelector('.nhead>h1, :scope>h1');
+  if (!h || h.parentElement.classList.contains('h1row')) return;
+  const row = h.nextElementSibling;
+  const w = document.createElement('div');
+  w.className = 'h1row';
+  h.before(w);
+  w.append(h);
+  // tombol back jadi panah besar di kiri judul, tulisan nama grup di atasnya ilang
+  const bk = w.parentElement.querySelector(':scope>.back');
+  if (bk) {
+    bk.innerHTML = ic('left');
+    bk.setAttribute('aria-label', 'Back');
+    w.prepend(bk);
+  }
+  // back naik satu tingkat: tutup detail film dulu, lalu item yang kebuka (playlist, catatan, dll) balik ke tab induknya, baru ke daftar grup
+  if (bk && !bk.__up) {
+    bk.__up = 1;
+    const g = bk.getAttribute('onclick');
+    bk.removeAttribute('onclick');
+    bk.onclick = () => {
+      const wc = document.querySelector('.wclose');
+      if (wc && wc.offsetParent) return wc.click();
+      const op = M.querySelector('.nopen');
+      let par = op && op.previousElementSibling;
+      while (par && par.classList.contains('nopen')) par = par.previousElementSibling;
+      if (par) return navBack(() => par.click());
+      navBack(() => new Function(g)());
+    };
+  }
+  if (row && row.classList.contains('row')) {
+    const kids = [...row.children],
+      i = kids.findIndex(c => c.style.marginLeft === 'auto');
+    if (i >= 0) {
+      const a = document.createElement('div');
+      a.className = 'hact';
+      kids.slice(i).forEach(c => {
+        c.style.marginLeft = '';
+        a.append(c);
+      });
+      w.append(a);
+    }
+    if (row.children.length) row.classList.add('mtabs');
+    else row.remove();
+  }
+}
+// mobile: search pindah ke tombol di tab bar; search bar-nya muncul ngambang di atas tab bar
+function mobSearch() {
+  const tb = $('#tbsearch');
+  if (!tb) return;
+  let box = $('#msearch');
+  if (!MOB.matches) {
+    box?.replaceChildren();
+    return;
+  }
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'msearch';
+    document.body.append(box);
+  }
+  const has = !!M.querySelector('#sbtn,.sbar'),
+    bar = M.querySelector('.sbar'),
+    fn = [...M.querySelectorAll('.fnav')];
+  tb.classList.remove('off');
+  tb.classList.toggle('on', !!bar);
+  box.replaceChildren();
+  document.body.classList.toggle('msrch', !!bar);
+  if (bar) {
+    const c = document.createElement('button');
+    c.className = 'mcancel';
+    c.title = 'Close search';
+    c.setAttribute('aria-label', 'Close search');
+    c.innerHTML = ic('x');
+    c.onmousedown = e => e.preventDefault();
+    c.onclick = closeSearch;
+    box.append(...fn, bar, c);
+    focusSearch();
+    vvFit();
+  }
+}
+// search bar nempel di atas keyboard HP
+function vvFit() {
+  const b = $('#msearch'),
+    v = window.visualViewport;
+  if (!b || !v) return;
+  const kb = Math.max(0, innerHeight - v.height - v.offsetTop);
+  b.style.bottom = kb > 40 ? kb + 8 + 'px' : '';
+}
+window.visualViewport?.addEventListener('resize', vvFit);
+window.visualViewport?.addEventListener('scroll', vvFit);
+new MutationObserver(() => {
+  mobHead();
+  mobSearch();
+}).observe(M, { childList: true });
+function render() {
+  if (S.page === 'sholat' && !isMuslim()) S.page = S.order[0];
+  if (S.page === 'hub' && !isMobile()) S.page = S.order[0];
+  (
+    ({
+      sholat: pSholat,
+      motor: () => pVehKind('motor'),
+      car: () => pVehKind('car'),
+      veh: pMotor,
+      fuel: pFuel,
+      hub: pHub,
+      quick: pQuick,
+      notes: pNotes,
+      courses: pCourses,
+      settings: pSettings,
+      finance: pFinance
+    })[S.page] || pMedia
+  )(S.page);
+}
+
+// Quick Notes: kanvas kosong kayak Notes iOS/macOS. Tap di mana aja, langsung ngetik, auto kesimpen.
+let qDraft = null;
+function pQuick() {
+  const q = S.quick.find(x => x.id === qDraft);
+  if (!q) qDraft = null;
+  const when = new Date(q ? q.at : Date.now()).toLocaleDateString(LOC(), {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+  M.innerHTML =
+    head('Quick capture', 'Quick Notes') +
+    `<div class="qwrap"><div class="qtop"><span class="step" id="qwhen">${when}</span><span class="muted" id="qstat" style="font-size:13px">${q ? '· Tersimpan' : ''}</span></div>
+    <textarea id="qin" class="qcanvas" placeholder="Write anything...">${esc(q ? q.text : '')}</textarea></div>`;
+  const qin = $('#qin');
+  qin.focus();
+  qin.setSelectionRange(qin.value.length, qin.value.length);
+  $('.qwrap').onclick = e => {
+    if (e.target === e.currentTarget) qin.focus();
+  };
+  qin.oninput = () => {
+    const t = qin.value;
+    let n = S.quick.find(x => x.id === qDraft);
+    if (!t.trim()) {
+      if (n) {
+        S.quick = S.quick.filter(x => x !== n);
+        qDraft = null;
+        save();
+      }
+      $('#qstat').textContent = '';
+      return;
+    }
+    if (!n) {
+      n = { id: uid(), text: '', at: Date.now() };
+      S.quick.unshift(n);
+      qDraft = n.id;
+    }
+    n.text = t;
+    save();
+    $('#qstat').textContent = '· Tersimpan';
+  };
+}
+
+let curNote = null;
+// judul kosong: pakai kata pertama dari isi
+// isi note bisa rich text (HTML, ditandai fmt:1) atau teks biasa (note lama / dari page Quick Notes)
+const RICH_TAGS = new Set([
+  'B',
+  'STRONG',
+  'I',
+  'EM',
+  'U',
+  'S',
+  'STRIKE',
+  'SPAN',
+  'MARK',
+  'UL',
+  'OL',
+  'LI',
+  'H3',
+  'DIV',
+  'P',
+  'BR'
+]);
+const RICH_CSS = /^(background-color|font-weight|font-style|text-decoration|text-decoration-line)$/;
+function sanitize(h) {
+  const doc = new DOMParser().parseFromString('<body>' + (h || '') + '</body>', 'text/html');
+  const walk = el => {
+    [...el.childNodes].forEach(c => {
+      if (c.nodeType === 3) return;
+      if (c.nodeType !== 1) {
+        c.remove();
+        return;
+      }
+      walk(c);
+      if (!RICH_TAGS.has(c.tagName)) {
+        c.replaceWith(...c.childNodes);
+        return;
+      }
+      const st = [...c.style]
+        .filter(k => RICH_CSS.test(k))
+        .map(k => k + ':' + c.style.getPropertyValue(k))
+        .join(';');
+      [...c.attributes].forEach(a => c.removeAttribute(a.name));
+      if (st) c.setAttribute('style', st);
+    });
+  };
+  walk(doc.body);
+  return doc.body.innerHTML;
+}
+function h2t(h) {
+  const doc = new DOMParser().parseFromString('<body>' + (h || '') + '</body>', 'text/html');
+  doc.body.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
+  doc.body.querySelectorAll('div,p,li,h3').forEach(b => b.append('\n'));
+  return doc.body.textContent.replace(/\n$/, '');
+}
+const t2h = t => esc(t || '').replace(/\n/g, '<br>');
+const PT = (x, f) => (x.fmt ? h2t(x[f]) : x[f] || '');
+const RH = (x, f) => (x.fmt ? sanitize(x[f]) : t2h(x[f]));
+const noteName = n => n.title.trim() || PT(n, 'body').trim().split(/\s+/)[0] || 'Untitled';
+// kunci note: password disimpan sebagai hash; note terkunci disembunyiin, muncul kalau password diketik di search tab Notes
+const pwHash = t => {
+  let h1 = 0xdeadbeef ^ 7,
+    h2 = 0x41c6ce57 ^ 7;
+  for (const ch of 'diary:' + t) {
+    const c = ch.codePointAt(0);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+};
+// enkripsi note terkunci: AES-GCM 256, kunci dari password lewat PBKDF2-SHA256 (310rb iterasi), salt acak per note
+const NF = x => ('text' in x ? ['text'] : ['title', 'body']);
+const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u))),
+  ub64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function dKey(pw, salt) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' },
+    k,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+async function encWith(x, key, salt) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = {};
+  NF(x).forEach(f => (data[f] = x[f] || ''));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(data)));
+  x.enc = { salt: b64(salt), iv: b64(iv), ct: b64(ct) };
+  x.lock = true;
+}
+async function tryDec(x, pw) {
+  try {
+    const salt = ub64(x.enc.salt),
+      key = await dKey(pw, salt);
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(x.enc.iv) }, key, ub64(x.enc.ct));
+    return { key, salt, data: JSON.parse(new TextDecoder().decode(pt)) };
+  } catch (e) {
+    return null;
+  }
+}
+const KEYS = new Map(); // id -> {key,salt,pw}: cuma di memori selama note lagi dibuka lewat search
+const allLocked = () => [...S.notes, ...S.quick].filter(x => x.lock);
+const nVis = x => {
+  const k = KEYS.get(x.id);
+  return !!(k && srch.open.notes && srch.q.notes === k.pw);
+};
+function purgeLocked() {
+  allLocked().forEach(x => {
+    if (x.lock !== true) return;
+    if (nVis(x) || curNote === x.id || curNote === 'q:' + x.id) return;
+    KEYS.delete(x.id);
+    NF(x).forEach(f => (x[f] = ''));
+  });
+}
+let decT;
+async function unlockBySearch() {
+  const pw = srch.open.notes ? srch.q.notes || '' : '';
+  if (!pw) return;
+  let hitAny = false;
+  for (const x of allLocked()) {
+    if (KEYS.get(x.id)?.pw === pw) continue;
+    if (typeof x.lock === 'string') {
+      // kunci versi lama (cuma hash): kalau cocok, langsung dienkripsi beneran
+      if (pwHash(pw) !== x.lock) continue;
+      const salt = crypto.getRandomValues(new Uint8Array(16)),
+        key = await dKey(pw, salt);
+      await encWith(x, key, salt);
+      KEYS.set(x.id, { key, salt, pw });
+      save();
+      hitAny = true;
+      continue;
+    }
+    const r = await tryDec(x, pw);
+    if (!r) continue;
+    Object.assign(x, r.data);
+    KEYS.set(x.id, { key: r.key, salt: r.salt, pw });
+    hitAny = true;
+  }
+  if (hitAny && S.page === 'notes' && srch.q.notes === pw) {
+    render();
+    focusSearch();
+  }
+}
+const reencT = {};
+function reenc(x) {
+  const k = KEYS.get(x.id);
+  if (!k || x.lock !== true) return;
+  clearTimeout(reencT[x.id]);
+  reencT[x.id] = setTimeout(async () => {
+    await encWith(x, k.key, k.salt);
+    save();
+  }, 300);
+}
+let noteTab = 'notes',
+  findFor = null,
+  findIdx = 0;
+// find di dalam note: lapisan di belakang kolom ketik yang nandain semua hasil
+function findMarks() {
+  const qq = (srch.open.nfind && srch.q.nfind) || '',
+    lq = qq.toLowerCase(),
+    items = [];
+  document.querySelectorAll('.hlb').forEach(b => b.remove());
+  const HA = window.CSS && CSS.highlights;
+  if (HA) {
+    HA.delete('find');
+    HA.delete('findcur');
+  }
+  ['#nt', '#nb', '#qb']
+    .map(x => $(x))
+    .filter(Boolean)
+    .forEach(el => {
+      if (!qq) return;
+      if (el.isContentEditable) {
+        // isi rich: tandain pakai CSS Highlight API
+        const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT),
+          nodes = [];
+        let all = '',
+          t;
+        while ((t = tw.nextNode())) {
+          nodes.push([t, all.length]);
+          all += t.data;
+        }
+        const at = pos => {
+          let k = nodes.length - 1;
+          while (k > 0 && nodes[k][1] > pos) k--;
+          return [nodes[k][0], pos - nodes[k][1]];
+        };
+        const la = all.toLowerCase();
+        let i = 0,
+          j;
+        while ((j = la.indexOf(lq, i)) > -1) {
+          const r = document.createRange();
+          const a = at(j),
+            b = at(j + qq.length);
+          if (b[1] === 0 && b[0] !== a[0]) {
+            const pk = nodes.findIndex(n => n[0] === b[0]) - 1;
+            r.setStart(...a);
+            r.setEnd(nodes[pk][0], nodes[pk][0].data.length);
+          } else {
+            r.setStart(...a);
+            r.setEnd(...b);
+          }
+          items.push({ r });
+          i = j + qq.length;
+        }
+        return;
+      }
+      const b = document.createElement('div');
+      b.className = 'hlb';
+      b.setAttribute('aria-hidden', 'true');
+      const cs = getComputedStyle(el);
+      ['font', 'letterSpacing', 'lineHeight', 'textTransform', 'padding', 'textAlign', 'wordSpacing'].forEach(
+        k => (b.style[k] = cs[k])
+      );
+      b.style.whiteSpace = el.tagName === 'INPUT' ? 'pre' : 'pre-wrap';
+      b.style.top = el.offsetTop + 'px';
+      b.style.left = el.offsetLeft + 'px';
+      b.style.width = el.clientWidth + 'px';
+      b.style.height = el.offsetHeight + 'px';
+      const v = el.value,
+        lv = v.toLowerCase();
+      let i = 0,
+        h = '',
+        j;
+      while ((j = lv.indexOf(lq, i)) > -1) {
+        h += esc(v.slice(i, j)) + '<mark>' + esc(v.slice(j, j + qq.length)) + '</mark>';
+        i = j + qq.length;
+      }
+      b.innerHTML = h + esc(v.slice(i)) + '\n';
+      el.parentElement.insertBefore(b, el);
+      b.scrollTop = el.scrollTop;
+      b.scrollLeft = el.scrollLeft;
+      b.querySelectorAll('mark').forEach(m => items.push({ m }));
+    });
+  const c = $('#fcount');
+  document.querySelectorAll('.fnav').forEach(b => b.classList.toggle('dis', items.length < 2 && !(items.length === 1)));
+  document.querySelectorAll('.fnav').forEach(b => (b.style.display = items.length ? '' : 'none'));
+  if (!items.length) {
+    if (c) c.textContent = qq ? '0' : '';
+    return;
+  }
+  findIdx = ((findIdx % items.length) + items.length) % items.length;
+  const cur = items[findIdx];
+  if (HA && window.Highlight) {
+    const rs = items.filter(x => x.r).map(x => x.r);
+    if (rs.length) HA.set('find', new Highlight(...rs));
+    if (cur.r) HA.set('findcur', new Highlight(cur.r));
+  }
+  if (c) c.textContent = findIdx + 1 + '/' + items.length;
+  // scroll halaman biar hasil yang aktif ada di tengah area yang keliatan (antara header & toolbar)
+  const rc = cur.m ? (cur.m.classList.add('cur'), cur.m.getBoundingClientRect()) : cur.r.getBoundingClientRect();
+  const nh = document.querySelector('.nhead'),
+    hb = nh ? M.getBoundingClientRect().top + nh.offsetHeight + (parseFloat(getComputedStyle(nh).top) || 0) : 0,
+    tt = $('#ntools')?.getBoundingClientRect().top || innerHeight;
+  const mid = (hb + tt) / 2,
+    sc = M.scrollHeight > M.clientHeight ? M : document.scrollingElement;
+  if (rc.top < hb + 20 || rc.bottom > tt - 20 || findJump)
+    smoothTo(sc, (sc.__tg ?? sc.scrollTop) + rc.top + rc.height / 2 - mid - ((sc.__tg ?? sc.scrollTop) - sc.scrollTop));
+  findJump = false;
+}
+let findJump = false;
+// scroll halus buatan sendiri: kalau diklik beruntun, tujuannya tinggal diganti (gak saling batalin)
+function smoothTo(sc, t) {
+  t = Math.max(0, Math.min(t, sc.scrollHeight - sc.clientHeight));
+  sc.__tg = t;
+  if (sc.__raf) return;
+  const step = () => {
+    const d = sc.__tg - sc.scrollTop;
+    if (Math.abs(d) < 1) {
+      sc.scrollTop = sc.__tg;
+      sc.__raf = 0;
+      sc.__tg = null;
+      return;
+    }
+    sc.scrollTop += Math.sign(d) * Math.max(1, Math.abs(d) * 0.2);
+    sc.__raf = requestAnimationFrame(step);
+  };
+  sc.__raf = requestAnimationFrame(step);
+}
+function findStep(d) {
+  findIdx += d;
+  findJump = true;
+  findMarks();
+  $('#sq')?.focus({ preventScroll: true });
+}
+// Esc: note kosong dihapus; note berisi: Esc 1 keluar ngetik, Esc 2 balik ke daftar
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || S.page !== 'notes' || !curNote || document.querySelector('.modal') || e.target.id === 'sq')
+    return;
+  const n = noteTab !== 'quick' && S.notes.find(x => x.id === curNote),
+    q = noteTab === 'quick' && S.quick.find(x => 'q:' + x.id === curNote);
+  if (n && !n.title.trim() && !PT(n, 'body').trim()) S.notes = S.notes.filter(x => x !== n);
+  else if (q && !PT(q, 'text').trim()) S.quick = S.quick.filter(x => x !== q);
+  // ada isi: Esc pertama cuma keluar dari mode ngetik, Esc kedua balik ke daftar
+  else {
+    const f = document.activeElement;
+    if (f && /^(nt|nb|qb)$/.test(f.id)) {
+      f.blur();
+      return;
+    }
+    curNote = null;
+    pNotes();
+    return;
+  }
+  curNote = null;
+  save();
+  pNotes();
+  document.activeElement?.blur();
+});
+// toolbar format: berlaku ke teks yang diblok; tombol "Semua" ngeblok seluruh isi note
+const HL = { y: ['Yellow', '#ffe066'], g: ['Green', '#a9e5a0'], b: ['Blue', '#a5d0ff'] };
+function ntools() {
+  const B = (c, t, inner, cls = '') =>
+    `<button class="icbtn ${cls}" data-cmd="${c}" data-tip="${t}" aria-label="${t}">${inner}</button>`;
+  return `<div class="ntools" id="ntools">${B('bold', 'Bold (Cmd/Ctrl+B)', '<b>B</b>')}${B('italic', 'Italic (Cmd/Ctrl+I)', '<i style="font-family:Georgia,serif">I</i>')}${B('underline', 'Underline (Cmd/Ctrl+U)', '<u>U</u>')}${B('strikeThrough', 'Coret', '<s>S</s>')}
+  <span class="sep"></span>${Object.entries(HL)
+    .map(([k, [n, c]]) =>
+      B('hl:' + c, 'Highlight ' + n.toLowerCase(), `<span class="swd" style="background:${c}"></span>`)
+    )
+    .join('')}${B('hl:none', 'Remove highlight', '<span class="swd none"></span>')}
+  <span class="sep"></span>${B('heading', 'Heading', '<b>H</b>')}${B('insertUnorderedList', 'Bullet list', ic('list'))}${B('insertOrderedList', 'Numbered list', ic('olist'))}
+  <span class="sep"></span>${B('selall', 'Select all (Cmd/Ctrl+A)', ic('selall'))}${B('removeFormat', 'Clear formatting', ic('eraser'))}
+  <span class="sep"></span>${B('undo', 'Undo (Cmd/Ctrl+Z)', ic('undo'))}${B('redo', 'Redo (Cmd/Ctrl+Shift+Z)', ic('redo'))}</div><div class="ntip" id="ntip"></div><div class="nfade" id="nfade"></div>`;
+}
+document.addEventListener('selectionchange', () => window.__richSync && window.__richSync());
+function placeTools() {
+  const tb = $('#ntools'),
+    fd = $('#nfade'),
+    tp = $('#ntip');
+  if (!tb) return;
+  const m = M.getBoundingClientRect();
+  if (tp) {
+    tp.style.left = m.left + m.width / 2 + 'px';
+    tp.style.bottom = innerHeight - tb.getBoundingClientRect().top + 8 + 'px';
+  }
+  tb.style.left = m.left + m.width / 2 + 'px';
+  tb.style.maxWidth = m.width - 32 + 'px';
+  if (fd) {
+    fd.style.left = m.left + 'px';
+    fd.style.width = m.width + 'px';
+  }
+}
+addEventListener('resize', placeTools);
+// efek blur header cuma muncul kalau isinya udah ke-scroll, biar gak nutupin konten paling atas
+const headScroll = () => {
+  const h = document.querySelector('.nhead');
+  if (h) h.classList.toggle('scrolled', (M.scrollTop || document.scrollingElement.scrollTop) > 4);
+};
+M.addEventListener('scroll', headScroll, { passive: true });
+addEventListener('scroll', headScroll, { passive: true });
+// semua page: judul + baris pill pertama jadi header sticky (resep blur sama kayak Notes)
+function stickHead() {
+  if (M.querySelector(':scope>.nhead,:scope>.wpage')) return;
+  const h = M.querySelector(':scope>h1');
+  if (!h) return;
+  const w = document.createElement('div');
+  w.className = 'nhead';
+  const start = h.previousElementSibling?.matches('.back,.mhead') ? h.previousElementSibling : h;
+  const nx = h.nextElementSibling,
+    end = nx && nx.matches('.row') ? nx : h;
+  M.insertBefore(w, start);
+  let n = start;
+  while (n) {
+    const nn = n.nextSibling;
+    w.append(n);
+    if (n === end) break;
+    n = nn;
+  }
+  if (end.matches('.row')) end.style.marginBottom = end.style.marginBottom || '18px';
+  headScroll();
+  window.adzanApply && adzanApply();
+}
+{
+  const d = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+  Object.defineProperty(M, 'innerHTML', {
+    get() {
+      return d.get.call(this);
+    },
+    set(v) {
+      d.set.call(this, v);
+      stickHead();
+    }
+  });
+} // langsung (sinkron) biar fokus input gak ilangaddEventListener('scroll',headScroll,{passive:true});new ResizeObserver(()=>placeTools()).observe(M);
+function wireRich(ed) {
+  if (!ed) return;
+  const tb = $('#ntools');
+  placeTools();
+  setTimeout(placeTools, 260);
+  // riwayat undo/redo sendiri per note, biar tombolnya tau kapan bisa dipake
+  const H = { list: [ed.innerHTML], i: 0, t: 0 };
+  const ur = () => {
+    tb.querySelector('[data-cmd=undo]').classList.toggle('dis', H.i <= 0);
+    tb.querySelector('[data-cmd=redo]').classList.toggle('dis', H.i >= H.list.length - 1);
+  };
+  ed.addEventListener('input', e => {
+    if (e.__hist) return;
+    const v = ed.innerHTML;
+    if (v === H.list[H.i]) return;
+    const now = Date.now();
+    if (now - H.t < 600 && H.i > 0 && H.i === H.list.length - 1 && !e.__fmt) H.list[H.i] = v;
+    else {
+      H.list = H.list.slice(0, H.i + 1);
+      H.list.push(v);
+      H.i++;
+    }
+    H.t = e.__fmt ? 0 : now;
+    ur();
+  });
+  const jump = d => {
+    const k = H.i + d;
+    if (k < 0 || k >= H.list.length) return;
+    H.i = k;
+    ed.innerHTML = H.list[k];
+    const r = document.createRange();
+    r.selectNodeContents(ed);
+    r.collapse(false);
+    const s = getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    const ev = new Event('input');
+    ev.__hist = true;
+    ed.dispatchEvent(ev);
+    ur();
+  };
+  ed.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      jump(e.shiftKey ? 1 : -1);
+    } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') {
+      e.preventDefault();
+      jump(1);
+    }
+  });
+  ur();
+  document.execCommand('defaultParagraphSeparator', false, 'div');
+  ed.addEventListener('paste', e => {
+    e.preventDefault();
+    document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+  });
+  const inEd = () => {
+    const sel = getSelection();
+    return sel.rangeCount && ed.contains(sel.anchorNode);
+  };
+  const sync = () => {
+    if (!inEd()) return;
+    tb.querySelectorAll('[data-cmd]').forEach(b => {
+      const c = b.dataset.cmd;
+      let on = false;
+      try {
+        if (['bold', 'italic', 'underline', 'strikeThrough', 'insertUnorderedList', 'insertOrderedList'].includes(c))
+          on = document.queryCommandState(c);
+        else if (c === 'heading') on = /h3/i.test(document.queryCommandValue('formatBlock'));
+      } catch (e) {}
+      b.classList.toggle('on', on);
+    });
+  };
+  window.__richSync = sync;
+  // keterangan tombol: pill di tengah, persis di atas toolbar
+  const tp = $('#ntip');
+  let tpT;
+  tb.querySelectorAll('[data-tip]').forEach(b => {
+    b.addEventListener('mouseenter', () => {
+      clearTimeout(tpT);
+      placeTools();
+      tp.textContent = b.dataset.tip;
+      tp.classList.add('show');
+    });
+    b.addEventListener('mouseleave', () => {
+      tpT = setTimeout(() => tp.classList.remove('show'), 80);
+    });
+  });
+  tb.querySelectorAll('[data-cmd]').forEach(b => {
+    b.onmousedown = e => e.preventDefault();
+    b.onclick = () => {
+      const c = b.dataset.cmd;
+      if (c === 'undo' || c === 'redo') {
+        jump(c === 'undo' ? -1 : 1);
+        return;
+      }
+      if (!inEd()) {
+        ed.focus();
+        const r = document.createRange();
+        r.selectNodeContents(ed);
+        r.collapse(false);
+        const s = getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      }
+      if (c === 'selall') {
+        const r = document.createRange();
+        r.selectNodeContents(ed);
+        const s = getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } else if (c.startsWith('hl:')) {
+        document.execCommand('styleWithCSS', false, true);
+        document.execCommand('hiliteColor', false, c === 'hl:none' ? 'transparent' : c.slice(3));
+        document.execCommand('styleWithCSS', false, false);
+      } else if (c === 'heading')
+        document.execCommand(
+          'formatBlock',
+          false,
+          /h3/i.test(document.queryCommandValue('formatBlock')) ? 'div' : 'h3'
+        );
+      else if (c === 'removeFormat') {
+        document.execCommand('removeFormat');
+        document.execCommand('styleWithCSS', false, true);
+        document.execCommand('hiliteColor', false, 'transparent');
+        document.execCommand('styleWithCSS', false, false);
+        if (/h3/i.test(document.queryCommandValue('formatBlock'))) document.execCommand('formatBlock', false, 'div');
+      } else document.execCommand(c);
+      const ev = new Event('input');
+      ev.__fmt = true;
+      ed.dispatchEvent(ev);
+      sync();
+    };
+  });
+}
+// Reminders: checklist. Enter = bulet baru di bawahnya, Esc = lepas mode ngetik, Backspace di baris kosong = hapus baris.
+/* ---------- Preview: buka file .md / .txt pakai drag & drop, dirender sendiri (tanpa library) ----------
+   File cuma dibaca di browser, gak di-upload dan gak disimpen permanen. */
+// file Preview disimpen di S.previews (ikut cloud sync), kehapus otomatis 30 hari sejak terakhir dibuka
+const PREV_TTL = 30 * 864e5;
+let prevCur = null;
+const pd = () => S.previews || (S.previews = []);
+const prevDoc0 = () => pd().find(d => d.id === prevCur) || null;
+function prevExpire() {
+  const n = pd().length;
+  S.previews = pd().filter(d => Date.now() - (d.last || d.at) < PREV_TTL);
+  if (S.previews.length !== n) save();
+}
+function mdInline(t) {
+  const code = [];
+  t = t.replace(/`([^`]+)`/g, (_, c) => {
+    code.push(c);
+    return '\u0000' + (code.length - 1) + '\u0000';
+  });
+  t = esc(t);
+  t = t
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_, a, u) =>
+      /^(https?:|data:image\/)/.test(u)
+        ? `<img loading="lazy" src="${u}" alt="${a}">`
+        : `<span class="muted">[image: ${a || u}]</span>`
+    )
+    .replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (_, a, u) =>
+      /^(https?:|mailto:|#)/.test(u)
+        ? `<a href="${u}" ${u[0] === '#' ? '' : 'target="_blank" rel="noopener"'}>${a}</a>`
+        : a
+    )
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+    .replace(/\*\*\*(.+?)\*\*\*/g, '<b><i>$1</i></b>')
+    .replace(/(\*\*|__)(.+?)\1/g, '<b>$2</b>')
+    .replace(/(^|[^\w*])\*(?!\s)(.+?)\*(?!\w)/g, '$1<i>$2</i>')
+    .replace(/(^|[^\w])_(?!\s)(.+?)_(?!\w)/g, '$1<i>$2</i>')
+    .replace(/~~(.+?)~~/g, '<s>$1</s>')
+    .replace(/==(.+?)==/g, '<mark>$1</mark>');
+  return t.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(code[i])}</code>`);
+}
+const mdSlug = t =>
+  t
+    .toLowerCase()
+    .replace(/<[^>]+>/g, '')
+    .replace(/[^\w\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+function mdRender(src) {
+  const L = src
+      .replace(/\r\n?/g, '\n')
+      .replace(/^---\n[\s\S]*?\n---\n/, '')
+      .split('\n'),
+    out = [];
+  let i = 0;
+  const isList = l => /^\s*([-*+]|\d+[.)])\s+/.test(l),
+    blank = l => !l.trim();
+  const list = base => {
+    const ord = /^\s*\d/.test(L[i]),
+      items = [];
+    let start = ord ? parseInt(L[i]) : 1;
+    while (i < L.length && isList(L[i]) && L[i].match(/^\s*/)[0].length === base && /^\s*\d/.test(L[i]) === ord) {
+      let t = L[i].replace(/^\s*([-*+]|\d+[.)])\s+/, '');
+      i++;
+      const sub = [];
+      while (i < L.length && !blank(L[i]) && !isList(L[i]) && L[i].match(/^\s*/)[0].length > base)
+        t += ' ' + L[i++].trim();
+      while (i < L.length && isList(L[i]) && L[i].match(/^\s*/)[0].length > base)
+        sub.push(list(L[i].match(/^\s*/)[0].length));
+      if (
+        i < L.length &&
+        blank(L[i]) &&
+        i + 1 < L.length &&
+        isList(L[i + 1]) &&
+        L[i + 1].match(/^\s*/)[0].length >= base
+      )
+        i++;
+      const tk = t.match(/^\[( |x|X)\]\s+(.*)/);
+      items.push(
+        tk
+          ? `<li class="mdtask"><span class="mdbox ${tk[1] !== ' ' ? 'on' : ''}">${tk[1] !== ' ' ? ic('check') : ''}</span><span>${mdInline(tk[2])}</span>${sub.join('')}</li>`
+          : `<li>${mdInline(t)}${sub.join('')}</li>`
+      );
+    }
+    return ord ? `<ol${start !== 1 ? ` start="${start}"` : ''}>${items.join('')}</ol>` : `<ul>${items.join('')}</ul>`;
+  };
+  while (i < L.length) {
+    const l = L[i];
+    if (blank(l)) {
+      i++;
+      continue;
+    }
+    let m;
+    if ((m = l.match(/^\s*(```|~~~)\s*([\w+-]*)/))) {
+      const f = m[1],
+        c = [];
+      i++;
+      while (i < L.length && !L[i].trim().startsWith(f)) c.push(L[i++]);
+      i++;
+      out.push(
+        `<div class="mdcode">${m[2] ? `<span class="mdlang">${esc(m[2])}</span>` : ''}<button class="mdcp" title="Copy">${ic('copy')}</button><pre><code>${esc(c.join('\n'))}</code></pre></div>`
+      );
+      continue;
+    }
+    if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) {
+      const h = mdInline(m[2]);
+      out.push(`<h${m[1].length} id="${mdSlug(h)}">${h}</h${m[1].length}>`);
+      i++;
+      continue;
+    }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) {
+      out.push('<hr>');
+      i++;
+      continue;
+    }
+    if (/^\s*>/.test(l)) {
+      const b = [];
+      while (i < L.length && /^\s*>/.test(L[i])) b.push(L[i++].replace(/^\s*>\s?/, ''));
+      const cm = b[0]?.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/i);
+      if (cm) {
+        b.shift();
+        out.push(
+          `<div class="mdcall ${cm[1].toLowerCase()}"><b>${cm[1][0] + cm[1].slice(1).toLowerCase()}</b>${mdRender(b.join('\n'))}</div>`
+        );
+      } else out.push(`<blockquote>${mdRender(b.join('\n'))}</blockquote>`);
+      continue;
+    }
+    if (l.includes('|') && i + 1 < L.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(L[i + 1])) {
+      const cells = r =>
+        r
+          .trim()
+          .replace(/^\||\|$/g, '')
+          .split(/(?<!\\)\|/)
+          .map(c => c.trim().replace(/\\\|/g, '|'));
+      const hd = cells(l),
+        al = cells(L[i + 1]).map(c => (c.endsWith(':') ? (c.startsWith(':') ? 'center' : 'right') : ''));
+      i += 2;
+      const rows = [];
+      while (i < L.length && L[i].includes('|') && !blank(L[i])) rows.push(cells(L[i++]));
+      out.push(
+        `<div class="mdtbl"><table><thead><tr>${hd.map((c, j) => `<th${al[j] ? ` style="text-align:${al[j]}"` : ''}>${mdInline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${hd.map((_, j) => `<td${al[j] ? ` style="text-align:${al[j]}"` : ''}>${mdInline(r[j] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      );
+      continue;
+    }
+    if (isList(l)) {
+      out.push(list(l.match(/^\s*/)[0].length));
+      continue;
+    }
+    if (/^\s*<\/?(details|summary|br|div|p|img|kbd|sub|sup)[\s>/]/i.test(l) && !/<script|on\w+=/i.test(l)) {
+      out.push(`<p>${esc(l.replace(/<[^>]+>/g, ' ').trim())}</p>`);
+      i++;
+      continue;
+    }
+    const p = [];
+    while (
+      i < L.length &&
+      !blank(L[i]) &&
+      !/^(#{1,6}\s|\s*```|\s*~~~|\s*>)/.test(L[i]) &&
+      !isList(L[i]) &&
+      !(L[i].includes('|') && i + 1 < L.length && /^\s*\|?\s*:?-{2,}/.test(L[i + 1]))
+    )
+      p.push(L[i++]);
+    if (i < L.length && p.length && /^\s*(=+|-+)\s*$/.test(L[i])) {
+      out.push(`<h${L[i].includes('=') ? 1 : 2}>${mdInline(p.join(' '))}</h${L[i].includes('=') ? 1 : 2}>`);
+      i++;
+      continue;
+    }
+    if (!p.length) {
+      out.push(`<p>${mdInline(L[i++])}</p>`);
+      continue;
+    }
+    out.push(`<p>${p.map(mdInline).join('<br>')}</p>`);
+  }
+  return out.join('');
+}
+const PREV_EXT = /\.(md|markdown|mdx|mdown|txt|text|log|csv|json|ya?ml|toml|ini|env\.example)$/i;
+function prevOpen(files) {
+  const fs = [...(files || [])].filter(Boolean);
+  if (!fs.length) return;
+  let n = 0;
+  Promise.all(
+    fs.map(f => {
+      if (!PREV_EXT.test(f.name) && !f.type.startsWith('text/')) {
+        toast('Only text files like .md or .txt can be previewed');
+        return null;
+      }
+      if (f.size > 5 * 1048576) {
+        toast('That file is too big to preview (max 5 MB)');
+        return null;
+      }
+      return f.text().then(t => {
+        const d = { id: uid(), name: f.name, size: f.size, text: t, at: Date.now(), last: Date.now() };
+        pd().push(d);
+        prevCur = d.id;
+        n++;
+      });
+    })
+  ).then(() => {
+    if (n) {
+      save();
+      noteTab = 'prev';
+      curNote = null;
+      if (S.page === 'notes') pPrev();
+      else go('notes');
+    }
+  });
+}
+function pPrev() {
+  prevExpire();
+  const d = prevDoc0(),
+    md = d && /\.(md|markdown|mdx|mdown)$/i.test(d.name),
+    txt = d && !md && (/\.(txt|text)$/i.test(d.name) || !/\.[a-z0-9]{1,6}$/i.test(d.name)),
+    code = d && !md && /\.(json|ya?ml|toml|ini|csv)$/i.test(d.name),
+    kb = x => (x / 1024).toLocaleString(NLOC(), { maximumFractionDigits: 1 }) + ' KB';
+  const snip = t =>
+    t
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/[#>*_`~|\[\]()!-]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 140);
+  M.innerHTML =
+    `<div class="nhead">` +
+    head('', 'Notes') +
+    `<div class="row" style="margin-bottom:18px;flex-wrap:nowrap">
+    <button class="opt" data-nt="notes">${ic('notes')} Notes</button>
+    <button class="opt" data-nt="quick">${ic('quick')} Quick Notes</button>
+    <button class="opt" data-nt="rem">${ic('bell')} Reminders</button>
+    <button class="opt" data-nt="clip">${ic('copy')} Clips</button>
+    <button class="opt ${d ? '' : 'on'}" data-nt="prev">${ic('eye')} Preview</button>
+    ${d ? `<button class="opt on nopen" title="${esc(d.name)}">${esc(d.name)}</button>` : ''}
+    <span style="margin-left:auto;display:flex;gap:8px">${d ? `<button class="btn rnd del" id="pvx" title="Delete file">${ic('trash')}</button>` : ''}<button class="btn rnd" id="pvo" title="Open file">${ic('plus')}</button></span></div></div>
+  <input type="file" id="pvf" multiple accept=".md,.markdown,.mdx,.txt,.json,.yml,.yaml,.csv,.toml,.ini,text/*" hidden>
+  ${
+    d
+      ? `<div class="muted" style="font-size:13px;margin:4px 0 18px">${kb(d.size)} · ${d.text.split('\n').length.toLocaleString(NLOC())} lines${` · Auto-deletes ${fmt(dkey(new Date((d.last || d.at) + PREV_TTL)))} if not opened`}</div>
+    <article class="mddoc">${
+      md
+        ? mdRender(d.text)
+        : txt
+          ? d.text
+              .replace(/\r\n?/g, '\n')
+              .split(/\n{2,}/)
+              .filter(x => x.trim())
+              .map(
+                p =>
+                  `<p>${esc(p)
+                    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+                    .replace(/\n/g, '<br>')}</p>`
+              )
+              .join('')
+          : `<div class="mdcode"><button class="mdcp" title="Copy">${ic('copy')}</button><pre><code>${esc(
+              code && /\.json$/i.test(d.name)
+                ? (() => {
+                    try {
+                      return JSON.stringify(JSON.parse(d.text), null, 2);
+                    } catch (_) {
+                      return d.text;
+                    }
+                  })()
+                : d.text
+            )}</code></pre></div>`
+    }</article>`
+      : `<label class="mddrop ${pd().length ? 'sm' : ''}" id="pvd" for="pvf">${ic('upload')}<b>Drop a .md file here</b><span class="muted">or click to choose one. Text files like .txt and .json work too. Files are kept for 30 days after you last open them.</span></label>
+    ${
+      pd().length
+        ? `<div class="ngrid" style="margin-top:14px">${[...pd()]
+            .sort((a, b) => (b.last || b.at) - (a.last || a.at))
+            .map(
+              x =>
+                `<div class="ncard" data-pv="${x.id}"><b>${esc(x.name)}</b>${snip(x.text) ? `<p>${esc(snip(x.text))}</p>` : ''}<span>${kb(x.size)}</span></div>`
+            )
+            .join('')}</div>`
+        : ''
+    }`
+  }`;
+  M.querySelectorAll('[data-nt]').forEach(
+    b =>
+      (b.onclick = () => {
+        if (b.dataset.nt === 'prev') {
+          prevCur = null;
+          return pPrev();
+        }
+        noteTab = b.dataset.nt;
+        curNote = null;
+        pNotes();
+      })
+  );
+  M.querySelectorAll('[data-pv]').forEach(
+    c =>
+      (c.onclick = () =>
+        navPush(() => {
+          prevCur = c.dataset.pv;
+          const x = prevDoc0();
+          if (x) {
+            x.last = Date.now();
+            save();
+          }
+          pPrev();
+          M.scrollTop = 0;
+        }))
+  );
+  $('#pvo').onclick = () => $('#pvf').click();
+  $('#pvf').onchange = e => prevOpen(e.target.files);
+  $('#pvx')?.addEventListener('click', () => {
+    if (!confirm('Delete this file from Preview?')) return;
+    S.previews = pd().filter(x => x.id !== prevCur);
+    prevCur = null;
+    save();
+    pPrev();
+  });
+  M.querySelectorAll('.mdcp').forEach(
+    b =>
+      (b.onclick = () =>
+        navigator.clipboard?.writeText(b.parentNode.querySelector('code').textContent).then(() => toast('Copied')))
+  );
+  M.querySelectorAll('.mddoc a[href^="#"]').forEach(
+    a =>
+      (a.onclick = e => {
+        e.preventDefault();
+        M.querySelector(`[id="${CSS.escape(a.getAttribute('href').slice(1))}"]`)?.scrollIntoView({
+          behavior: 'smooth'
+        });
+      })
+  );
+}
+// drag & drop file ke mana aja di halaman Notes langsung kebuka di Preview
+addEventListener('dragover', e => {
+  if (S.page === 'notes' && [...(e.dataTransfer?.types || [])].includes('Files')) {
+    e.preventDefault();
+    document.body.classList.add('mddrag');
+  }
+});
+addEventListener('dragleave', e => {
+  if (!e.relatedTarget) document.body.classList.remove('mddrag');
+});
+addEventListener('drop', e => {
+  document.body.classList.remove('mddrag');
+  if (S.page !== 'notes' || !e.dataTransfer?.files?.length) return;
+  if (e.target.closest?.('[contenteditable]')) return;
+  e.preventDefault();
+  prevOpen(e.dataTransfer.files);
+});
+// reminder yang dicentang pindah ke History 24 jam kemudian, terus kehapus otomatis 30 hari setelah masuk History
+const RDAY = 864e5,
+  inHist = x => x.done && Date.now() - (x.doneAt || 0) >= RDAY;
+let remHist = false;
+function pRem() {
+  const now = Date.now();
+  S.reminders = S.reminders.filter(x => x.text.trim());
+  S.reminders.forEach(x => {
+    if (x.done && !x.doneAt) x.doneAt = now;
+  });
+  const n0 = S.reminders.length;
+  S.reminders = S.reminders.filter(x => !(x.done && now - x.doneAt >= RDAY * 31));
+  if (S.reminders.length !== n0) save();
+  if (remHist) return pRemHist();
+  const R = S.reminders.filter(x => !inHist(x));
+  let remFocus = null;
+  const shown = srch.q.notes ? R.filter(x => hit(x.text)) : R;
+  M.innerHTML =
+    `<div class="nhead">` +
+    head('', 'Notes') +
+    `<div class="row" style="margin-bottom:18px;flex-wrap:nowrap">
+    <button class="opt" data-nt="notes">${ic('notes')} Notes</button>
+    <button class="opt" data-nt="quick">${ic('quick')} Quick Notes</button>
+    <button class="opt on" data-nt="rem">${ic('bell')} Reminders</button>
+    <button class="opt" data-nt="clip">${ic('copy')} Clips</button>
+    <button class="opt" data-nt="prev">${ic('eye')} Preview</button>
+    <span style="margin-left:auto;display:flex;gap:8px"><button class="btn rnd" id="rhist" title="History">${ic('clock')}</button><button class="btn rnd" id="nnew" title="New reminder">${ic('plus')}</button>${sbox()}</span></div></div>
+  <div class="rlist">${shown.map(x => `<div class="rrow ${x.done ? 'done' : ''}" data-id="${x.id}"><button class="rchk" title="Mark as done">${ic('check')}</button><input class="rin" value="${esc(x.text)}" placeholder="Reminder"><span class="rdate">${fmt(x.c || x.at)}</span></div>`).join('')}</div>`;
+  headScroll();
+  const list = M.querySelector('.rlist');
+  const row = x => {
+    const d = document.createElement('div');
+    d.className = 'rrow' + (x.done ? ' done' : '');
+    d.dataset.id = x.id;
+    d.innerHTML = `<button class="rchk" title="Mark as done">${ic('check')}</button><input class="rin" value="${esc(x.text)}" placeholder="Reminder"><span class="rdate">${fmt(x.c || x.at)}</span>`;
+    wire(d);
+    return d;
+  };
+  const add = after => {
+    const x = { id: uid(), text: '', done: false, at: Date.now(), c: Date.now() };
+    const i = after ? S.reminders.findIndex(y => y.id === after.dataset.id) + 1 : S.reminders.length;
+    S.reminders.splice(i, 0, x);
+    const d = row(x);
+    after ? after.after(d) : list.append(d);
+    remFocus = x;
+    d.querySelector('.rin').focus();
+    return d;
+  };
+  function wire(d) {
+    const it = () => S.reminders.find(y => y.id === d.dataset.id),
+      inp = d.querySelector('.rin');
+    d.querySelector('.rchk').onclick = () => {
+      const x = it();
+      if (!x) return;
+      x.done = !x.done;
+      if (x.done) x.doneAt = Date.now();
+      else delete x.doneAt;
+      d.classList.toggle('done', x.done);
+      save();
+    };
+    inp.onfocus = () => {
+      remFocus = it();
+    };
+    inp.oninput = () => {
+      const x = it();
+      if (x) {
+        x.text = inp.value;
+        x.at = Date.now();
+        save();
+      }
+    };
+    inp.onblur = () => {
+      setTimeout(() => {
+        const x = it();
+        if (x && !x.text.trim() && document.activeElement !== inp) {
+          S.reminders = S.reminders.filter(y => y !== x);
+          d.remove();
+          save();
+        }
+      }, 0);
+    };
+    inp.onkeydown = e => {
+      if (e.isComposing) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (inp.value.trim()) add(d);
+        return;
+      }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        inp.blur();
+        const x = it();
+        if (x && !x.text.trim()) {
+          S.reminders = S.reminders.filter(y => y !== x);
+          d.remove();
+          save();
+        }
+        return;
+      }
+      if (e.key === 'Backspace' && !inp.value) {
+        const prev = d.previousElementSibling;
+        if (prev) {
+          e.preventDefault();
+          const pi = prev.querySelector('.rin');
+          pi.focus();
+          pi.setSelectionRange(pi.value.length, pi.value.length);
+        }
+      }
+      if (e.key === 'ArrowUp') {
+        const pr = d.previousElementSibling;
+        if (pr) {
+          e.preventDefault();
+          pr.querySelector('.rin').focus();
+        }
+      }
+      if (e.key === 'ArrowDown') {
+        const nx = d.nextElementSibling;
+        if (nx) {
+          e.preventDefault();
+          nx.querySelector('.rin').focus();
+        }
+      }
+    };
+  }
+  list.querySelectorAll('.rrow').forEach(wire);
+  M.querySelectorAll('[data-nt]').forEach(
+    b =>
+      (b.onclick = () => {
+        S.reminders = S.reminders.filter(x => x.text.trim());
+        save();
+        noteTab = b.dataset.nt;
+        curNote = null;
+        pNotes();
+      })
+  );
+  $('#nnew').onclick = () => add(null);
+  $('#rhist').onclick = () => {
+    S.reminders = S.reminders.filter(x => x.text.trim());
+    save();
+    remHist = true;
+    pRem();
+  };
+  if (!srch.q.notes) add(null);
+}
+function pRemHist() {
+  const H = S.reminders
+    .filter(inHist)
+    .filter(x => !srch.q.notes || hit(x.text))
+    .sort((a, b) => b.doneAt - a.doneAt);
+  M.innerHTML =
+    `<div class="nhead">` +
+    head('', 'Notes') +
+    `<div class="row" style="margin-bottom:18px;flex-wrap:nowrap">
+    <button class="opt" data-nt="notes">${ic('notes')} Notes</button>
+    <button class="opt" data-nt="quick">${ic('quick')} Quick Notes</button>
+    <button class="opt" data-nt="rem">${ic('bell')} Reminders</button>
+    <button class="opt on nopen">History</button>
+    <button class="opt" data-nt="clip">${ic('copy')} Clips</button>
+    <button class="opt" data-nt="prev">${ic('eye')} Preview</button>
+    <span style="margin-left:auto;display:flex;gap:8px">${sbox()}</span></div></div>
+  <div class="rlist">${H.map(x => `<div class="rrow done" data-id="${x.id}"><button class="rchk" title="Move back to Reminders">${ic('check')}</button><span class="rin" style="flex:1">${esc(x.text)}</span><span class="rdate">${fmt(x.c || x.at)} · Deletes ${fmt(dkey(new Date(x.doneAt + RDAY * 31)))}</span></div>`).join('')}</div>
+  ${H.length ? '' : '<div class="empty pe">No history yet. Checked reminders move here after 24 hours.</div>'}`;
+  headScroll();
+  M.querySelectorAll('.rrow .rchk').forEach(
+    b =>
+      (b.onclick = () => {
+        const x = S.reminders.find(y => y.id === b.closest('[data-id]').dataset.id);
+        if (!x) return;
+        x.done = false;
+        delete x.doneAt;
+        save();
+        toast('Moved back to Reminders');
+        pRemHist();
+      })
+  );
+  M.querySelectorAll('[data-nt]').forEach(
+    b =>
+      (b.onclick = () => {
+        remHist = false;
+        noteTab = b.dataset.nt;
+        curNote = null;
+        pNotes();
+      })
+  );
+}
+// Clips: simpan pesan utuh (broadcast WA dll), spasi dan baris baru tetep utuh, plus tanggal disimpan
+const cl = () => S.clips || (S.clips = []);
+function pClips() {
+  const L = cl()
+    .filter(x => !srch.q.notes || hit(x.text))
+    .sort((a, b) => b.at - a.at);
+  M.innerHTML =
+    `<div class="nhead">` +
+    head('', 'Notes') +
+    `<div class="row" style="margin-bottom:18px;flex-wrap:nowrap">
+    <button class="opt" data-nt="notes">${ic('notes')} Notes</button>
+    <button class="opt" data-nt="quick">${ic('quick')} Quick Notes</button>
+    <button class="opt" data-nt="rem">${ic('bell')} Reminders</button>
+    <button class="opt on" data-nt="clip">${ic('copy')} Clips</button>
+    <button class="opt" data-nt="prev">${ic('eye')} Preview</button>
+    <span style="margin-left:auto;display:flex;gap:8px"><span class="mcount">${cl().length}</span>${sbox()}</span></div></div>
+  <div class="card clipnew"><textarea id="clipin" placeholder="Paste a message here"></textarea><div class="row" style="justify-content:flex-end"><button class="btn" id="clipsave">Save</button></div></div>
+  <div class="cliplist">${L.map(x => `<div class="card clip" data-id="${x.id}"><div class="cliphd"><span class="rdate">${fmt(x.at)}</span><span style="margin-left:auto;display:flex;gap:8px"><button class="btn rnd" data-ccopy title="Copy">${ic('copy')}</button><button class="btn rnd del" data-cdel title="Delete">${ic('trash')}</button></span></div><div class="cliptx">${esc(x.text)}</div></div>`).join('')}</div>
+  ${L.length ? '' : `<div class="empty pe">${srch.q.notes ? 'No clips found.' : 'No clips yet. Paste a whole message above and it stays in one piece.'}</div>`}`;
+  headScroll();
+  const ta = $('#clipin'),
+    sv = () => {
+      const t = ta.value.replace(/^\s*\n|\s+$/g, '');
+      if (!t.trim()) return;
+      cl().unshift({ id: uid(), text: t, at: Date.now() });
+      save();
+      toast('Saved to Clips');
+      pClips();
+    };
+  $('#clipsave').onclick = sv;
+  ta.onkeydown = e => {
+    if (e.isComposing) return;
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      sv();
+    }
+  };
+  M.querySelectorAll('[data-ccopy]').forEach(
+    b =>
+      (b.onclick = () => {
+        const x = cl().find(y => y.id === b.closest('[data-id]').dataset.id);
+        if (!x) return;
+        navigator.clipboard.writeText(x.text).then(
+          () => toast('Copied'),
+          () => toast('Could not copy')
+        );
+      })
+  );
+  M.querySelectorAll('[data-cdel]').forEach(
+    b =>
+      (b.onclick = () => {
+        if (!confirm('Delete this clip?')) return;
+        S.clips = cl().filter(y => y.id !== b.closest('[data-id]').dataset.id);
+        save();
+        pClips();
+      })
+  );
+  M.querySelectorAll('[data-nt]').forEach(
+    b =>
+      (b.onclick = () => {
+        noteTab = b.dataset.nt;
+        curNote = null;
+        pNotes();
+      })
+  );
+}
+function pNotes() {
+  if (noteTab === 'rem') return pRem();
+  if (noteTab === 'clip') return pClips();
+  if (noteTab === 'prev') return pPrev();
+  // curNote null = grid daftar; ada id = note kebuka (jadi pill aktif di samping Notes / Quick Notes)
+  const qt = noteTab === 'quick';
+  const q = qt && curNote ? S.quick.find(x => 'q:' + x.id === curNote) : null,
+    n = !qt && curNote ? S.notes.find(x => x.id === curNote) : null;
+  if (!q && !n) curNote = null;
+  purgeLocked();
+  if (curNote !== findFor) {
+    srch.open.nfind = false;
+    srch.q.nfind = '';
+    findIdx = 0;
+    findFor = curNote;
+  }
+  const open = n || q,
+    qName = x => PT(x, 'text').trim().split('\n')[0] || 'Quick note',
+    openName = n ? noteName(n) : q ? qName(q) : '';
+  const cards = qt
+    ? S.quick
+        .filter(x => (x.lock ? nVis(x) : hit(PT(x, 'text'))))
+        .map(x => ({
+          id: 'q:' + x.id,
+          t: qName(x),
+          p: PT(x, 'text').trim().split('\n').slice(1).join(' '),
+          at: x.at,
+          lk: x.lock
+        }))
+    : S.notes
+        .filter(x => (x.lock ? nVis(x) : hit(x.title, PT(x, 'body'))))
+        .map(x => ({
+          id: x.id,
+          t: noteName(x),
+          p: PT(x, 'body').replace(/\n+/g, ' '),
+          at: x.at,
+          lk: 1 && x.lock
+        }));
+  M.innerHTML =
+    `<div class="nhead">` +
+    head('', 'Notes') +
+    `<div class="row" style="margin-bottom:18px;flex-wrap:nowrap">
+    <button class="opt ${!open && !qt ? 'on' : ''}" data-nt="notes">${ic('notes')} Notes</button>
+    ${open && !qt ? `<button class="opt on nopen" title="${esc(openName)}">${esc(openName)}</button>` : ''}
+    <button class="opt ${!open && qt ? 'on' : ''}" data-nt="quick">${ic('quick')} Quick Notes</button>
+    ${open && qt ? `<button class="opt on nopen" title="${esc(openName)}">${esc(openName)}</button>` : ''}
+    <button class="opt" data-nt="rem">${ic('bell')} Reminders</button>
+    <button class="opt" data-nt="clip">${ic('copy')} Clips</button>
+    <button class="opt" data-nt="prev">${ic('eye')} Preview</button>
+    <span style="margin-left:auto;display:flex;gap:8px">${open ? `<button class="${open.lock ? 'btn rnd' : 'icbtn'}" id="nlock" style="display:none" title="${open.lock ? 'Unlock' : 'Lock note'}">${ic('lock')}</button><button class="btn rnd del" id="ndel" title="Delete">${ic('trash')}</button>` : ''}<button class="btn rnd" id="nnew" title="New ${qt ? 'quick note' : 'note'}">${ic('plus')}</button>${sbox()}</span></div></div>
+  ${
+    open
+      ? n
+        ? `<div class="muted" style="font-size:13px;margin:22px 0 10px">Edited ${fmt(n.at)}</div>
+    <input class="ntitle" id="nt" value="${esc(n.title)}" placeholder="Title">${ntools()}<div class="nbody rich" id="nb" contenteditable="true" data-ph="Mulai nulis...">${RH(n, 'body')}</div>`
+        : `<div class="row" style="justify-content:space-between"><span class="muted" style="font-size:13px">${fmt(q.at)}</span><button class="link" id="qconv">Turn into note</button></div>
+    ${ntools()}<div class="nbody rich" id="qb" contenteditable="true" data-ph="Tulis sesuatu...">${RH(q, 'text')}</div>`
+      : `<div class="ngrid">${cards.map(c => `<div class="ncard" data-id="${c.id}"><b>${c.lk ? ic('lock', 'nlk') : ''}${esc(c.t)}</b>${c.p.trim() ? `<p>${esc(c.p.slice(0, 140))}</p>` : ''}<span>${fmt(c.at)}</span></div>`).join('')}</div>${cards.length ? '' : `<div class="empty pe">${qt ? 'No quick notes yet.' : 'No notes yet.'}</div>`}`
+  }`;
+  headScroll();
+  $('#nnew').onclick = () => {
+    if (qt) {
+      curNote = null;
+      go('quick');
+      return;
+    }
+    const x = { id: uid(), title: '', body: '', at: Date.now() };
+    S.notes.unshift(x);
+    curNote = x.id;
+    save();
+    navPush(pNotes);
+    $('#nt').focus();
+  };
+  M.querySelectorAll('[data-nt]').forEach(
+    b =>
+      (b.onclick = () => {
+        if (n && !n.title.trim() && !PT(n, 'body').trim()) {
+          S.notes = S.notes.filter(x => x !== n);
+          save();
+        }
+        if (q && !PT(q, 'text').trim()) {
+          S.quick = S.quick.filter(x => x !== q);
+          save();
+        }
+        noteTab = b.dataset.nt;
+        curNote = null;
+        pNotes();
+      })
+  );
+  M.querySelectorAll('.ncard').forEach(
+    el =>
+      (el.onclick = () =>
+        navPush(() => {
+          curNote = el.dataset.id;
+          pNotes();
+        }))
+  );
+  // note yang masih kosong: tombol + dan Hapus disembunyiin dulu to ada isi
+  const isEmpty = () => (n ? !n.title.trim() && !PT(n, 'body').trim() : q ? !PT(q, 'text').trim() : false);
+  const syncBtns = () => {
+    const e = isEmpty();
+    ['#nnew', '#ndel', '#qconv'].forEach(id => {
+      const b = M.querySelector(id);
+      if (b) b.style.display = e ? 'none' : '';
+    });
+  };
+  syncBtns();
+  if (open)
+    $('#nlock').onclick = () => {
+      if (open.lock) {
+        const m2 =
+          modal(`<h1>Unlock</h1><p class="muted" style="margin:0 0 6px">Enter this note’s password. The note will show in the list again without a password.</p>
+      <label>Password</label><input type="password" name="p" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false">
+      <div class="muted" data-err style="font-size:13px;color:#c0392b;min-height:16px;margin-top:8px"></div>
+      <div class="row" style="margin-top:12px"><button class="btn" data-s>Unlock</button><button class="ghost" data-x>Cancel</button></div>`);
+        const pi = m2.querySelector('[name=p]'),
+          er = m2.querySelector('[data-err]');
+        pi.focus();
+        m2.querySelector('[data-x]').onclick = () => m2.remove();
+        const go2 = async () => {
+          const pw = pi.value;
+          let ok = false;
+          if (typeof open.lock === 'string') ok = pwHash(pw) === open.lock;
+          else {
+            const r = await tryDec(open, pw);
+            if (r) {
+              Object.assign(open, r.data);
+              ok = true;
+            }
+          }
+          if (!ok) {
+            er.textContent = 'Wrong password.';
+            pi.select();
+            return;
+          }
+          clearTimeout(reencT[open.id]);
+          delete open.lock;
+          delete open.enc;
+          KEYS.delete(open.id);
+          save();
+          m2.remove();
+          pNotes();
+          toast('Unlocked');
+        };
+        m2.querySelector('[data-s]').onclick = go2;
+        pi.onkeydown = e => {
+          if (e.key === 'Enter') go2();
+        };
+        return;
+      }
+      const md =
+        modal(`<h1>Lock note</h1><p class="muted" style="margin:0 0 6px">The note will be hidden. To show it again, type this password in the Notes search.</p>
+      <label>Password</label><input type="password" name="p" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false"><label>Confirm password</label><input type="password" name="c" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false">
+      <div class="muted" data-err style="font-size:13px;color:#c0392b;min-height:16px;margin-top:8px"></div>
+      <div class="row" style="margin-top:12px"><button class="btn" data-s>Lock</button><button class="ghost" data-x>Cancel</button></div>`);
+      const p = md.querySelector('[name=p]'),
+        c = md.querySelector('[name=c]'),
+        er = md.querySelector('[data-err]');
+      p.focus();
+      md.querySelector('[data-x]').onclick = () => md.remove();
+      const ok = async () => {
+        if (!p.value) return ((er.textContent = 'Password is empty.'), p.focus());
+        if (p.value !== c.value) return ((er.textContent = 'Passwords don’t match.'), c.focus());
+        if (!crypto.subtle)
+          return (er.textContent = 'This browser doesn’t support encryption. Open it via localhost or https.');
+        er.textContent = '';
+        const salt = crypto.getRandomValues(new Uint8Array(16)),
+          key = await dKey(p.value, salt);
+        await encWith(open, key, salt);
+        KEYS.delete(open.id);
+        NF(open).forEach(f => (open[f] = ''));
+        curNote = null;
+        srch.open.notes = false;
+        srch.q.notes = '';
+        save();
+        md.remove();
+        pNotes();
+        toast('Note locked');
+      };
+      md.querySelector('[data-s]').onclick = ok;
+      p.onkeydown = e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          c.value ? ok() : c.focus();
+        }
+      };
+      c.onkeydown = e => {
+        if (e.key === 'Enter') ok();
+      };
+    };
+  if (open) {
+    findMarks();
+    ['#nt', '#nb', '#qb'].forEach(x => {
+      const el = $(x);
+      if (el)
+        el.addEventListener('scroll', () => {
+          const b = el.previousElementSibling;
+          if (b && b.classList.contains('hlb')) {
+            b.scrollTop = el.scrollTop;
+            b.scrollLeft = el.scrollLeft;
+          }
+        });
+    });
+  }
+  const pill = () => {
+    syncBtns();
+    if (srch.q.nfind) findMarks();
+    const p = M.querySelector('.nopen');
+    if (p) {
+      const t = n ? noteName(n) : qName(q);
+      p.textContent = t;
+      p.title = t;
+    }
+  };
+  // fitur kunci tersembunyi: tahan tombol trash 3 detik buat buka form kunci
+  {
+    const d = $('#ndel'),
+      l = $('#nlock');
+    if (d && l) {
+      let t = 0,
+        fired = false;
+      const stop = () => clearTimeout(t);
+      d.addEventListener('pointerdown', () => {
+        fired = false;
+        stop();
+        t = setTimeout(() => {
+          fired = true;
+          l.click();
+        }, 3000);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => d.addEventListener(ev, stop));
+      d.addEventListener('contextmenu', e => e.preventDefault());
+      d.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+      d.addEventListener(
+        'touchend',
+        e => {
+          e.preventDefault();
+          if (!fired) d.click();
+        },
+        { passive: false }
+      );
+      d.addEventListener(
+        'click',
+        e => {
+          if (fired) {
+            fired = false;
+            e.stopImmediatePropagation();
+            e.preventDefault();
+          }
+        },
+        true
+      );
+    }
+  }
+  if (open) wireRich($(n ? '#nb' : '#qb'));
+  if (n) {
+    const up = () => {
+      const b = $('#nb');
+      if (!h2t(b.innerHTML).trim() && !b.querySelector('li')) b.innerHTML = '';
+      n.title = $('#nt').value;
+      n.body = b.innerHTML;
+      n.fmt = 1;
+      n.at = Date.now();
+      save();
+      reenc(n);
+      pill();
+    };
+    $('#nt').oninput = up;
+    $('#nb').oninput = up;
+    $('#ndel').onclick = () => {
+      if (confirm('Delete this note?')) {
+        S.notes = S.notes.filter(x => x.id !== n.id);
+        curNote = null;
+        save();
+        pNotes();
+      }
+    };
+  }
+  if (q) {
+    $('#qb').oninput = e => {
+      const b = e.target;
+      if (!h2t(b.innerHTML).trim() && !b.querySelector('li')) b.innerHTML = '';
+      q.text = b.innerHTML;
+      q.fmt = 1;
+      save();
+      reenc(q);
+      pill();
+    };
+    $('#ndel').onclick = () => {
+      if (confirm('Delete this quick note?')) {
+        S.quick = S.quick.filter(x => x !== q);
+        curNote = null;
+        save();
+        pNotes();
+      }
+    };
+    $('#qconv').onclick = () => {
+      const doc = new DOMParser().parseFromString('<body>' + RH(q, 'text') + '</body>', 'text/html'),
+        bd = doc.body;
+      let t = '';
+      const f = bd.firstChild;
+      if (f && f.nodeType === 1 && /^(DIV|P|H3)$/.test(f.tagName)) {
+        t = f.textContent;
+        f.remove();
+      } else {
+        while (
+          bd.firstChild &&
+          !(bd.firstChild.nodeName === 'BR') &&
+          !(bd.firstChild.nodeType === 1 && /^(DIV|P|H3|UL|OL)$/.test(bd.firstChild.tagName))
+        ) {
+          t += bd.firstChild.textContent;
+          bd.firstChild.remove();
+        }
+        if (bd.firstChild?.nodeName === 'BR') bd.firstChild.remove();
+      }
+      const x = { id: uid(), title: t.trim(), body: bd.innerHTML, fmt: 1, at: Date.now() };
+      S.notes.unshift(x);
+      S.quick = S.quick.filter(y => y !== q);
+      curNote = x.id;
+      noteTab = 'notes';
+      save();
+      pNotes();
+      toast('Moved to Notes');
+    };
+  }
+}
+
+function dueTag(d, done) {
+  if (!d) return '';
+  const days = Math.ceil((new Date(d) - new Date().setHours(0, 0, 0, 0)) / 864e5);
+  const txt = done
+    ? fmt(d)
+    : days < 0
+      ? `${-days} days late`
+      : days === 0
+        ? 'Today'
+        : days === 1
+          ? 'Tomorrow'
+          : `${days} days left`;
+  return `<span class="dl ${done ? '' : days < 0 ? 'late' : days <= 3 ? 'soon' : ''}" title="${fmt(d)}">${txt}</span>`;
+}
+function pCourses() {
+  if (!S.sem) S.sem = 3;
+  S.courses.forEach(c => {
+    if (!c.sem) c.sem = S.sem;
+  });
+  const CS = S.courses.filter(c => c.sem === S.sem);
+  const all = CS.flatMap(c =>
+    c.tasks.filter(t => !t.done && t.due && hit(c.name, t.title)).map(t => ({ ...t, c: c.name }))
+  )
+    .sort((a, b) => a.due.localeCompare(b.due))
+    .slice(0, 5);
+  M.innerHTML =
+    head('This semester', 'Courses') +
+    `<div class="row"><label class="opt on selpill">${ic('grad')}<span>Semester ${S.sem}</span>${ic('chev')}<select id="semsel">${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option value="${n}" ${S.sem === n ? 'selected' : ''}>Semester ${n}</option>`).join('')}</select></label><span style="margin-left:auto;display:flex;gap:8px"><button class="btn rnd" id="cadd" title="Add course">${ic('plus')}</button>${sbox()}</span></div>
+  ${all.length ? `<h2>Upcoming deadlines</h2><div class="card">${all.map(t => `<div class="task"><span class="tt"><b>${esc(t.c)}</b> · ${esc(t.title)}</span>${dueTag(t.due)}</div>`).join('')}</div>` : ''}
+  <div style="height:18px"></div>${
+    CS.filter(c => hit(c.name) || c.tasks.some(t => hit(t.title)))
+      .map(
+        c => `<div class="card course" data-c="${c.id}"><header><b>${esc(c.name)}</b><span class="muted">${c.tasks.filter(t => !t.done).length} active tasks</span><button class="link" style="margin-left:auto" data-cdel>Delete</button></header>
+    ${(hit(c.name) ? c.tasks : c.tasks.filter(t => hit(t.title))).map(t => `<div class="task ${t.done ? 'done' : ''}" data-t="${t.id}"><input type="checkbox" ${t.done ? 'checked' : ''}><span class="tt">${esc(t.title)}</span>${dueTag(t.due, t.done)}<button class="x" data-tdel>${ic('x')}</button></div>`).join('')}
+    <div class="addtask"><input placeholder="New task" data-tt><input type="date" data-td><button class="btn rnd" data-tadd title="Add task">${ic('plus')}</button></div></div>`
+      )
+      .join('') || `<div class="empty pe">No courses in semester ${S.sem}.</div>`
+  }`;
+  $('#cadd').onclick = () => {
+    const md = modal(
+      `<h1>New course</h1><input name="n" placeholder="Course name"><div class="row" style="margin-top:20px"><button class="btn" data-s>Save</button><button class="ghost" data-x>Cancel</button></div>`
+    );
+    const i = md.querySelector('[name=n]');
+    i.focus();
+    md.querySelector('[data-x]').onclick = () => md.remove();
+    const ok = () => {
+      const v = i.value.trim();
+      if (!v) return i.focus();
+      S.courses.push({ id: uid(), name: v, tasks: [], sem: S.sem });
+      save();
+      md.remove();
+      pCourses();
+    };
+    md.querySelector('[data-s]').onclick = ok;
+    i.onkeydown = e => {
+      if (e.key === 'Enter') ok();
+    };
+  };
+  $('#semsel').onchange = e => {
+    S.sem = +e.target.value;
+    save();
+    pCourses();
+  };
+  M.querySelectorAll('.course').forEach(el => {
+    const c = S.courses.find(x => x.id === el.dataset.c);
+    el.querySelector('[data-cdel]').onclick = () => {
+      if (confirm(`Delete ${c.name} and its tasks?`)) {
+        S.courses = S.courses.filter(x => x !== c);
+        save();
+        pCourses();
+      }
+    };
+    const tadd = () => {
+      const t = el.querySelector('[data-tt]').value.trim();
+      if (!t) return;
+      c.tasks.push({ id: uid(), title: t, due: el.querySelector('[data-td]').value, done: false });
+      c.tasks.sort((a, b) => (a.due || '9').localeCompare(b.due || '9'));
+      save();
+      pCourses();
+    };
+    el.querySelector('[data-tadd]').onclick = tadd;
+    el.querySelector('[data-tt]').onkeydown = e => {
+      if (e.key === 'Enter') tadd();
+    };
+    el.querySelectorAll('.task[data-t]').forEach(r => {
+      const t = c.tasks.find(x => x.id === r.dataset.t);
+      r.querySelector('input').onchange = e => {
+        t.done = e.target.checked;
+        save();
+        pCourses();
+      };
+      r.querySelector('[data-tdel]').onclick = () => {
+        if (!confirm('Delete this task?')) return;
+        c.tasks = c.tasks.filter(x => x !== t);
+        save();
+        pCourses();
+      };
+    });
+  });
+}
+
+/* ---------- media: movies / series / books / songs ---------- */
+const tab = {};
+function stars(n) {
+  return n ? '<span class="stars">' + ic('star', 'fill').repeat(n) + '</span>' : '';
+}
+function sub(k, it) {
+  return k === 'songs'
+    ? esc(it.artist || '')
+    : k === 'books'
+      ? esc(it.author || it.year || '')
+      : esc([it.year, it.watched && fmt(it.watched)].filter(Boolean).join(' · '));
+}
+// tab Songs: Songs, Podcast, Playlist, Favorite
+function songTabs(t) {
+  return [
+    ['history', 'music', 'Songs'],
+    ['pod', 'mic', 'Podcast'],
+    ['playlist', 'list', 'Playlist'],
+    ['fav', 'star', 'Favorite']
+  ]
+    .map(
+      ([v, i, l]) =>
+        `<button class="opt ${t === v ? 'on' : ''}" data-tab="${v}">${ic(i, t === v && v === 'fav' ? 'fill' : '')} ${l}</button>`
+    )
+    .join('');
+}
+function pMedia(k) {
+  if (k === 'songs' && dupRev) return pDup();
+  const sOn = !!srch.open[k],
+    sQ = sOn && Q();
+  const t = sOn ? '' : tab[k] || 'history';
+  if (t === 'playlist') return pPlaylists();
+  const isW = k === 'movies' || k === 'series',
+    hasWL = isW || k === 'books',
+    list =
+      sOn && !sQ
+        ? []
+        : S[k]
+            .filter(
+              x =>
+                (sOn ||
+                  (t === 'fav'
+                    ? x.fav
+                    : t === 'watch'
+                      ? x.wl
+                      : t === 'pod'
+                        ? x.pod
+                        : !(hasWL && x.wl) && !(k === 'songs' && x.pod))) &&
+                hit(x.title, x.author, x.artist, x.album, x.year, x.note)
+            )
+            .sort((a, b) => b.at - a.at);
+  M.innerHTML =
+    head(k === 'books' ? 'Read' : k === 'songs' ? 'Your songs' : 'Watched', PAGES[k][1]) +
+    `<div class="row">${hasWL ? `<button class="opt ${t === 'watch' ? 'on' : ''}" data-tab="watch">${ic('bookmark', t === 'watch' ? 'fill' : '')} ${isW ? 'Watchlist' : 'To Be Read'}</button>` : ''}${k === 'songs' ? songTabs(t) : `<button class="opt ${t === 'history' ? 'on' : ''}" data-tab="history">${ic(t === 'history' ? 'clockf' : 'clock', t === 'history' ? 'fill' : '') + (isW ? ' Watch History' : ' Read')}</button><button class="opt ${t === 'fav' ? 'on' : ''}" data-tab="fav">${ic('star', t === 'fav' ? 'fill' : '')} Favorite</button>`}${sOn ? '' : `<span class="mcount" style="margin-left:auto" title="${list.length} in this list">${list.length.toLocaleString(NLOC())}</span>`}${k === 'songs' ? `<button class="btn rnd" id="mimp" style="${sOn ? 'margin-left:auto' : ''}" title="Import songs">${ic('imp')}</button>` : ''}<button class="btn rnd" id="madd" style="${k === 'songs' || !sOn ? '' : 'margin-left:auto'}" title="Add ${MEDIA[k].one}">${ic('plus')}</button>${sbox()}</div>
+  ${sQ && list.length ? '<h2 class="libh">From Library</h2>' : ''}<div class="mgrid">${list.map(it => `<div class="mi" data-id="${it.id}"><div class="cover ${MEDIA[k].sq ? 'sq' : ''}">${im(it.cover) ? `<img loading="lazy" decoding="async" src="${im(it.cover)}" alt="">` : esc(it.title)}${it.wl && k !== 'songs' ? `<button class="fav" data-done title="${k === 'books' ? 'Mark as read' : 'Mark as watched'}">${ic('check')}</button>` : `<button class="fav ${it.fav ? 'on' : ''}" data-fav title="Favorite">${ic('star', it.fav ? 'fill' : '')}</button>`}</div><b>${esc(it.title)}</b><span>${sub(k, it)}</span></div>`).join('')}</div>
+  ${sOn && !sQ ? recentBox(k) : sOn ? (list.length ? '' : '<div class="empty pe" id="snone">Nothing in your library matches.</div>') : list.length ? '' : `<div class="empty pe">${t === 'watch' ? (isW ? 'Your Watchlist is empty. Add something you want to watch.' : 'To Be Read is empty. Add books you want to read.') : t === 'pod' ? 'No podcasts yet. Add the podcasts you listen to.' : t === 'fav' ? 'No favorites yet. Hover a cover and click the star.' : 'Nothing here yet.'}</div>`}`;
+  M.querySelectorAll('[data-tab]').forEach(
+    b =>
+      (b.onclick = () => {
+        tab[k] = b.dataset.tab;
+        if (srch.open[k]) {
+          srch.open[k] = false;
+          srch.q[k] = '';
+        }
+        curPl = null;
+        render();
+      })
+  );
+  $('#madd').onclick = () => form(k);
+  $('#mimp')?.addEventListener('click', importMenu);
+  M.querySelectorAll('[data-rq]').forEach(
+    b =>
+      (b.onclick = () => {
+        srch.q[k] = b.dataset.rq;
+        addRecent(k, b.dataset.rq);
+        render();
+        focusSearch();
+      })
+  );
+  $('#rclr')?.addEventListener('click', () => {
+    S.recent[k] = [];
+    save();
+    render();
+    focusSearch();
+  });
+  const byId = new Map(S[k].map(x => [x.id, x]));
+  M.querySelectorAll('.mi').forEach(el => {
+    const it = byId.get(el.dataset.id);
+    el.onclick = e => {
+      if (e.target.closest('[data-fav]')) {
+        it.fav = !it.fav;
+        save();
+        pMedia(k);
+        return;
+      }
+      if (e.target.closest('[data-done]')) {
+        it.wl = false;
+        if (k === 'books') {
+          if (!it.readAt) it.readAt = todayStr();
+        } else if (!it.watched) it.watched = todayStr();
+        it.at = Date.now();
+        save();
+        toast(k === 'books' ? 'Moved to Read' : 'Moved to Watch History');
+        pMedia(k);
+        return;
+      }
+      detail(k, it);
+    };
+  });
+  if (k === 'movies' || k === 'series') tmdbPage(k);
+  if (k === 'books') {
+    gbPage();
+    fixCovers();
+  }
+  if (k === 'songs') itPage();
+}
+let curPl = null;
+function plCover(pl) {
+  const cv = pl.songs
+    .map(id => im(S.songs.find(x => x.id === id)?.cover))
+    .filter(Boolean)
+    .slice(0, 4);
+  return cv.length >= 4
+    ? `<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr">${cv.map(c => `<img loading="lazy" decoding="async" src="${c}" style="position:static;width:100%;height:100%;object-fit:cover">`).join('')}</div>`
+    : cv.length
+      ? `<img loading="lazy" decoding="async" src="${cv[0]}">`
+      : ic('list', 'big');
+}
+let plEdit = false;
+function pPlaylists() {
+  const tabs = `<div class="row">${songTabs('playlist')}`;
+  const pl = S.playlists.find(x => x.id === curPl);
+  if (!pl) {
+    curPl = null;
+    M.innerHTML =
+      head('Your songs', 'Music') +
+      tabs +
+      `${srch.open.songs ? '' : `<span class="mcount" style="margin-left:auto" title="${S.playlists.length} playlists">${S.playlists.length.toLocaleString(NLOC())}</span>`}<button class="btn rnd" id="pnew" style="${srch.open.songs ? 'margin-left:auto' : ''}" title="New playlist">${ic('plus')}</button>${sbox()}</div>
+    <div class="mgrid">${S.playlists
+      .filter(p => hit(p.name, ...p.songs.map(id => S.songs.find(x => x.id === id)?.title)))
+      .map(
+        p =>
+          `<div class="mi" data-pl="${p.id}"><div class="cover sq">${plCover(p)}</div><b>${esc(p.name)}</b><span>${p.songs.length} songs</span></div>`
+      )
+      .join('')}</div>${S.playlists.length ? '' : '<div class="empty pe">No playlists yet.</div>'}`;
+    $('#pnew').onclick = () => {
+      const md = modal(
+        `<h1>Name</h1><input name="n" placeholder="Late night study"><div class="row" style="margin-top:20px"><button class="btn" data-s>Create</button><button class="ghost" data-x>Cancel</button></div>`
+      );
+      const inp = md.querySelector('[name=n]');
+      inp.focus();
+      md.querySelector('[data-x]').onclick = () => md.remove();
+      const ok = () => {
+        if (!inp.value.trim()) return;
+        const p = { id: uid(), name: inp.value.trim(), songs: [] };
+        S.playlists.push(p);
+        curPl = p.id;
+        save();
+        md.remove();
+        pPlaylists();
+      };
+      md.querySelector('[data-s]').onclick = ok;
+      inp.onkeydown = e => {
+        if (e.key === 'Enter') ok();
+      };
+    };
+    M.querySelectorAll('[data-pl]').forEach(
+      el =>
+        (el.onclick = () =>
+          navPush(() => {
+            curPl = el.dataset.pl;
+            pPlaylists();
+          }))
+    );
+  } else {
+    const songs = pl.songs
+      .map(id => S.songs.find(x => x.id === id))
+      .filter(Boolean)
+      .filter(x => hit(x.title, x.artist, x.album));
+    M.innerHTML =
+      head('Playlist', pl.name) +
+      `<div class="row">${songTabs('')
+        .replace('data-tab="playlist">', 'data-tab="playlist">')
+        .replace(
+          /(data-tab="playlist">[^]*?<\/button>)/,
+          `$1<button class="opt on nopen" title="${esc(pl.name)}">${esc(pl.name)}</button>`
+        )}` +
+      `${plEdit ? `<button class="link" id="pren">Rename</button><button class="btn rnd del" id="pdel" title="Delete playlist">${ic('trash')}</button>` : ''}<span style="margin-left:auto;display:flex;gap:8px">${srch.open.songs ? '' : `<span class="mcount" title="${pl.songs.length} songs">${pl.songs.length.toLocaleString(NLOC())}</span>`}${1 ? `<button class="btn rnd" id="pedit" title="${plEdit ? 'Done' : 'Edit playlist'}">${plEdit ? ic('check') : ic('quick')}</button>` : ''}<button class="btn rnd" id="padd" title="Add songs">${ic('plus')}</button>${sbox()}</span></div>
+    <div class="card plcard ${plEdit ? 'pledit' : ''}" style="margin-top:18px">${
+      songs
+        .map(
+          (
+            it,
+            i
+          ) => `<div class="task" data-id="${it.id}"><span class="muted" style="width:18px">${i + 1}</span><div class="cover sq" style="width:44px;padding:0;border-radius:8px;font-size:11px;flex:none">${im(it.cover) ? `<img loading="lazy" decoding="async" src="${im(it.cover)}">` : ic('music')}</div><span class="tt"><b>${esc(it.title)}</b><br><span class="muted">${esc(it.artist || '')}</span></span>
+      <span style="margin-left:auto;display:flex;gap:6px">${plEdit ? `<button class="btn rnd del" data-rm title="Remove from playlist">${ic('trash')}</button>` : `<button class="btn rnd" data-play title="Play">${ic('play', 'fill')}</button>`}</span></div>`
+        )
+        .join('') || '<div class="empty" style="padding:10px 0">This playlist is empty.</div>'
+    }</div>`;
+    $('#pedit')?.addEventListener('click', () => {
+      plEdit = !plEdit;
+      pPlaylists();
+    });
+    $('#pdel') &&
+      ($('#pdel').onclick = () => {
+        if (confirm(`Delete playlist ${pl.name}? The songs stay in your library.`)) {
+          S.playlists = S.playlists.filter(x => x !== pl);
+          curPl = null;
+          plEdit = false;
+          save();
+          pPlaylists();
+        }
+      });
+    if ($('#pren'))
+      $('#pren').onclick = () => {
+        const n = prompt('Playlist name', pl.name);
+        if (n && n.trim()) {
+          pl.name = n.trim();
+          save();
+          pPlaylists();
+        }
+      };
+    $('#padd').onclick = () => {
+      if (!S.songs.length) return toast('Add some songs first');
+      const md = modal(`<h1>${esc(pl.name)}</h1><div style="margin-top:12px">${[...S.songs]
+        .sort((a, b) => a.title.localeCompare(b.title))
+        .map(
+          it =>
+            `<label class="task" style="text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);margin:0;cursor:pointer"><input type="checkbox" value="${it.id}" ${pl.songs.includes(it.id) ? 'checked' : ''}><span class="tt"><b>${esc(it.title)}</b> <span class="muted">${esc(it.artist || '')}</span></span></label>`
+        )
+        .join('')}</div>
+        <div class="row" style="margin-top:20px"><button class="btn" data-s>Save</button><button class="ghost" data-x>Cancel</button></div>`);
+      md.querySelector('[data-x]').onclick = () => md.remove();
+      md.querySelector('[data-s]').onclick = () => {
+        const on = [...md.querySelectorAll('input:checked')].map(x => x.value);
+        pl.songs = [...pl.songs.filter(id => on.includes(id)), ...on.filter(id => !pl.songs.includes(id))];
+        save();
+        md.remove();
+        pPlaylists();
+      };
+    };
+    M.querySelectorAll('.task[data-id]').forEach(r => {
+      const id = r.dataset.id;
+      r.querySelector('[data-play]')?.addEventListener('click', () => songPlay(S.songs.find(x => x.id === id)));
+      if (r.querySelector('[data-rm]'))
+        r.querySelector('[data-rm]').onclick = () => {
+          if (!confirm('Remove this song from the playlist? It stays in your library.')) return;
+          pl.songs = pl.songs.filter(x => x !== id);
+          save();
+          pPlaylists();
+        };
+      // mode edit: geser baris buat ngatur urutan (mouse dan sentuh)
+      if (plEdit)
+        r.onpointerdown = e => {
+          if (e.target.closest('button') || e.button > 0) return;
+          e.preventDefault();
+          r.classList.add('drag');
+          let over = null;
+          const mv = ev => {
+            const t = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.plcard>.task');
+            if (t !== over) {
+              over?.classList.remove('over');
+              over = t && t !== r ? t : null;
+              over?.classList.add('over');
+            }
+          };
+          const up = ev => {
+            if (ev?.clientX != null) mv(ev);
+            removeEventListener('pointermove', mv);
+            removeEventListener('pointerup', up);
+            removeEventListener('pointercancel', up);
+            r.classList.remove('drag');
+            if (over) {
+              const to = over.dataset.id,
+                a = pl.songs.indexOf(id),
+                b = pl.songs.indexOf(to);
+              pl.songs.splice(a, 1);
+              pl.songs.splice(b, 0, id);
+              save();
+            }
+            pPlaylists();
+          };
+          addEventListener('pointermove', mv);
+          addEventListener('pointerup', up);
+          addEventListener('pointercancel', up);
+        };
+    });
+  }
+  M.querySelectorAll('[data-tab]').forEach(
+    b =>
+      (b.onclick = () => {
+        tab.songs = b.dataset.tab;
+        curPl = null;
+        plEdit = false;
+        b.dataset.tab === 'playlist' ? pPlaylists() : pMedia('songs');
+      })
+  );
+}
+// tombol - / + sendiri buat semua input angka (gantiin spinner bawaan browser)
+function numWrap(root = document) {
+  root.querySelectorAll?.('input[type=number]:not([data-nw])').forEach(i => {
+    i.dataset.nw = 1;
+    const w = document.createElement('span');
+    w.className = 'nstep';
+    if (i.style.width) w.style.width = i.style.width;
+    i.replaceWith(w);
+    w.append(i);
+    const mk = (c, d, n, t) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = c;
+      b.tabIndex = -1;
+      b.title = t;
+      b.innerHTML = ic(n);
+      b.onclick = () => {
+        const st = parseFloat(i.step) || 1,
+          lb =
+            (w.previousElementSibling?.tagName === 'LABEL'
+              ? w.previousElementSibling.textContent
+              : w.parentNode.firstElementChild?.tagName === 'LABEL'
+                ? w.parentNode.firstElementChild.textContent
+                : i.placeholder) +
+            ' ' +
+            (i.name || ''),
+          inc = +i.dataset.inc || (/Rp|amount|cost|price|nominal|budget|^tt$/i.test(lb) ? 1000 : st < 1 ? 1 : st),
+          min = i.min === '' ? -Infinity : +i.min,
+          max = i.max === '' ? Infinity : +i.max;
+        const v = Math.min(max, Math.max(min, Math.round(((parseFloat(i.value) || 0) + d * inc) * 100) / 100));
+        i.value = v;
+        i.dispatchEvent(new Event('input', { bubbles: true }));
+        i.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+      return b;
+    };
+    w.prepend(mk('nm', -1, 'minus', 'Decrease'));
+    w.append(mk('np', 1, 'plus', 'Increase'));
+  });
+}
+new MutationObserver(ms => {
+  for (const m of ms)
+    for (const n of m.addedNodes) if (n.nodeType === 1) numWrap(n.matches?.('input[type=number]') ? n.parentNode : n);
+}).observe(document.documentElement, { childList: true, subtree: true });
+function modal(html) {
+  const m = document.createElement('div');
+  m.className = 'modal';
+  m.innerHTML = `<div class="sheet">${html}</div>`;
+  m.onclick = e => {
+    if (e.target === m) m.remove();
+  };
+  document.body.append(m);
+  const esck = e => {
+    if (e.key === 'Escape') {
+      m.remove();
+      removeEventListener('keydown', esck);
+    }
+  };
+  addEventListener('keydown', esck);
+  return m;
+}
+function shrink(file) {
+  return new Promise(r => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const w = 360,
+          h = Math.round((im.height * w) / im.width),
+          c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        c.getContext('2d').drawImage(im, 0, 0, w, h);
+        r(c.toDataURL('image/jpeg', 0.82));
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+function form(k, it, preset) {
+  const e = it || {},
+    isW = k === 'movies' || k === 'series',
+    isPod = k === 'songs' && (it ? it.pod : preset ? preset.pod : tab.songs === 'pod');
+  const extra =
+    k === 'books'
+      ? `<div class="grid2"><div><label>Author</label><input name="author" value="${esc(e.author)}"></div><div><label>Year</label><input name="year" value="${esc(e.year)}"></div></div>
+    <label>Book file path</label><input name="path" value="${esc(e.path)}" placeholder="/Users/kamu/Books/judul.pdf"><div class="muted" style="margin-top:6px">Tip: in Finder, right-click the file while holding Option and choose "Copy as Pathname".</div>`
+      : k === 'songs'
+        ? isPod
+          ? `<label>Host</label><input name="artist" value="${esc(e.artist)}">`
+          : `<div class="grid2"><div><label>Artist</label><input name="artist" value="${esc(e.artist)}"></div><div><label>Album</label><input name="album" value="${esc(e.album)}"></div></div>`
+        : `<div class="grid2"><div><label>Year</label><input name="year" value="${esc(e.year)}"></div><div><label>Watched on</label><input type="date" name="watched" value="${esc(e.watched)}"></div></div>
+    <label>YouTube trailer link (optional)</label><input name="trailer" value="${esc(e.trailer)}" placeholder="https://youtu.be/...">`;
+  const m = modal(`<h1>${it ? esc(e.title) : 'Baru'}</h1>
+    ${isW && !it ? `<label>Search TMDB</label><input name="tq" placeholder="${S.tmdb ? 'Type a title, e.g. Interstellar' : 'Add your TMDB API key in Settings first'}" ${S.tmdb ? '' : 'disabled'} autocomplete="off"><div class="tres" id="tres"></div>` : ''}
+    ${k === 'songs' && !it ? `<label>${isPod ? 'Search podcasts' : 'Search songs'}</label><input name="sq2" placeholder="${isPod ? 'Type a podcast name, e.g. Rapot' : 'Type a title or artist, e.g. Evaluasi Hindia'}" autocomplete="off"><div class="tres" id="sres"></div>` : ''}
+    ${k === 'books' && !it ? `<div class="pdrop" id="pdrop">${ic('imp')}<b>Drop PDF files here</b><span>or click to choose, several at once. Title, author and cover are filled in automatically${S.bookDir ? '' : '. Isi Folder buku di Settings biar tombol Open book jalan'}.</span><input type="file" accept="application/pdf,.pdf" multiple hidden></div>` : ''}
+    ${k === 'books' && !it ? `<label>Search Open Library</label><input name="gq" placeholder="Type a title or author, e.g. Laskar Pelangi" autocomplete="off"><div class="tres" id="gres"></div>` : ''}
+    <label>Title</label><input name="title" value="${esc(e.title)}" required>${extra}
+    <div class="grid2"><div><label>Rating</label><select name="rating">${[0, 1, 2, 3, 4, 5].map(n => `<option value="${n}" ${+e.rating === n ? 'selected' : ''}>${n ? n + ' stars' : 'Not rated'}</option>`).join('')}</select></div>
+    <div><label>Cover</label><input type="file" name="cover" accept="image/*"></div></div>
+    <label>Notes</label><textarea name="note" rows="3">${esc(e.note)}</textarea>
+    <div class="row" style="margin-top:20px"><button class="btn" data-save>Save</button><button class="ghost" data-cancel>Cancel</button>${it && isW ? `<button class="icbtn" data-del title="Delete" style="margin-left:auto">${ic('trash')}</button>` : ''}</div>`);
+  const v = n => m.querySelector(`[name=${n}]`)?.value.trim() ?? '';
+  m.querySelector('[data-cancel]').onclick = () => m.remove();
+  m.querySelector('[data-del]')?.addEventListener('click', () => {
+    if (confirm(`Delete ${it.title}?`)) {
+      S[k] = S[k].filter(x => x !== it);
+      if (it.fileId) fileDel(it.fileId);
+      save();
+      m.remove();
+      pMedia(k);
+    }
+  });
+  m.querySelector('[data-save]').onclick = async () => {
+    if (!v('title')) return m.querySelector('[name=title]').focus();
+    if (m.__song?.ready) {
+      const sb = m.querySelector('[data-save]');
+      sb.textContent = 'Fetching cover...';
+      sb.disabled = true;
+      await Promise.race([m.__song.ready, new Promise(r => setTimeout(r, 15000))]);
+    }
+    if (m.__gb?.ready) {
+      const sb = m.querySelector('[data-save]');
+      sb.textContent = 'Loading...';
+      sb.disabled = true;
+      await Promise.race([m.__gb.ready, new Promise(r => setTimeout(r, 15000))]);
+    }
+    const o = it || { id: uid(), at: Date.now(), fav: false, ...(k !== 'songs' ? { wl: true } : {}) };
+    ['title', 'author', 'year', 'path', 'artist', 'album', 'watched', 'trailer', 'note'].forEach(n => {
+      if (m.querySelector(`[name=${n}]`)) o[n] = v(n);
+    });
+    o.rating = +v('rating');
+    const f = m.querySelector('[name=cover]').files[0];
+    if (f) o.cover = await shrink(f);
+    else if (m.__pick?.cover && !o.cover) o.cover = m.__pick.cover;
+    if (m.__gb) {
+      o.olKey = m.__gb.id;
+      o.ebook = m.__gb.ebook;
+      o.ia = m.__gb.ia;
+      if (m.__gb.rating) o.gbRating = m.__gb.rating;
+      if (m.__gb.pages) o.pages = m.__gb.pages;
+      if (!f && !o.cover && m.__gb.cover) o.cover = m.__gb.cover;
+    }
+    if (k === 'songs' && !it && isPod) o.pod = true;
+    if (m.__song) {
+      o.itunesId = m.__song.id;
+      o.appleUrl = m.__song.url;
+      if (m.__song.year && !o.year) o.year = m.__song.year;
+      if (!f && !o.cover && m.__song.cover) o.cover = m.__song.cover;
+    }
+    if (m.__pick) {
+      o.tmdbId = m.__pick.id;
+      o.tmdbRating = m.__pick.rating;
+      o.tmdbVotes = m.__pick.votes;
+    }
+    if (!it && k === 'songs') {
+      const ex = S.songs.filter(e => songSim(e, o));
+      if (ex.length) {
+        m.remove();
+        tab.songs = o.pod ? 'pod' : 'history';
+        dupRev = {
+          src: 'manual',
+          fresh: [],
+          total: 1,
+          groups: [{ items: [...ex.map(e => ({ o: e, isNew: false, sel: true })), { o, isNew: true, sel: true }] }]
+        };
+        pMedia('songs');
+        return;
+      }
+    }
+    if (!it) {
+      S[k].push(o);
+      if (k === 'songs') tab.songs = o.pod ? 'pod' : 'history';
+      if (k !== 'songs') {
+        tab[k] = 'watch';
+        if (!M.querySelector('.wpage')) toast(k === 'books' ? 'Added to To Be Read' : 'Added to Watchlist');
+      }
+    }
+    save();
+    m.remove();
+    M.querySelector('.wpage') && it ? watchDetail(k, it) : pMedia(k);
+  };
+  const tq = m.querySelector('[name=tq]');
+  if (tq) {
+    tq.focus();
+    let tm = 0;
+    const box = m.querySelector('#tres'),
+      kind = k === 'movies' ? 'movie' : 'tv';
+    tq.oninput = () => {
+      clearTimeout(tm);
+      const q = tq.value.trim();
+      if (!q) {
+        box.innerHTML = '';
+        return;
+      }
+      tm = setTimeout(async () => {
+        try {
+          const d = await tmdb(`/search/${kind}`, { query: q, language: isID() ? 'id-ID' : 'en-US' });
+          box.innerHTML =
+            (d.results || [])
+              .slice(0, 6)
+              .map(
+                (x, i) =>
+                  `<button class="tr" data-i="${i}">${x.poster_path ? `<img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w92${x.poster_path}" alt="">` : '<span class="np"></span>'}<span><b>${esc(x.title || x.name)}</b><span class="muted">${esc((x.release_date || x.first_air_date || '').slice(0, 4))} · ${ic('star', 'fill')} ${(x.vote_average || 0).toFixed(1)}</span></span></button>`
+              )
+              .join('') || '<div class="muted">No results.</div>';
+          box.querySelectorAll('.tr').forEach(b => (b.onclick = () => choose(d.results[+b.dataset.i])));
+        } catch (err) {
+          box.innerHTML = `<div class="muted">${net() ? 'Couldn’t reach TMDB, check your API key in Settings.' : 'You are offline.'}</div>`;
+        }
+      }, 350);
+    };
+    var choose = async x => {
+      box.innerHTML = '<div class="muted">Loading details...</div>';
+      const set = (n, val) => {
+        const el = m.querySelector(`[name=${n}]`);
+        if (el && val) el.value = val;
+      };
+      set('title', x.title || x.name);
+      set('year', (x.release_date || x.first_air_date || '').slice(0, 4));
+      if (x.overview && !v('note')) set('note', x.overview);
+      const pick = { id: x.id, rating: x.vote_average, votes: x.vote_count };
+      try {
+        const vd = await tmdb(`/${kind}/${x.id}/videos`, {});
+        const yt = (vd.results || [])
+          .filter(y => y.site === 'YouTube')
+          .sort((a, b) => (b.type === 'Trailer') - (a.type === 'Trailer') || b.official - a.official)[0];
+        if (yt) set('trailer', 'https://youtu.be/' + yt.key);
+      } catch (_) {}
+      if (x.poster_path)
+        try {
+          const bl = await (await fetch(`https://image.tmdb.org/t/p/w342${x.poster_path}`)).blob();
+          pick.cover = await shrink(bl);
+        } catch (_) {}
+      m.__pick = pick;
+      box.innerHTML = `<div class="muted">Filled from TMDB. TMDB rating ${(x.vote_average || 0).toFixed(1)}/10.</div>`;
+    };
+    if (preset) {
+      tq.value = preset.title || preset.name;
+      choose(preset);
+    }
+  } else if (m.querySelector('[name=sq2]')) {
+    const sq = m.querySelector('[name=sq2]'),
+      box = m.querySelector('#sres');
+    let tm = 0,
+      res = [];
+    sq.focus();
+    const set = (n, val) => {
+      const el = m.querySelector(`[name=${n}]`);
+      if (el && val) el.value = val;
+    };
+    sq.oninput = () => {
+      clearTimeout(tm);
+      const q = sq.value.trim();
+      if (!q) {
+        box.innerHTML = '';
+        return;
+      }
+      tm = setTimeout(async () => {
+        try {
+          res = await itunes(q, isPod);
+          box.innerHTML =
+            res
+              .map(
+                (x, i) =>
+                  `<button class="tr" data-i="${i}">${x.img ? `<img loading="lazy" decoding="async" src="${esc(x.img)}" alt="" style="aspect-ratio:1;object-fit:cover">` : '<span class="np"></span>'}<span><b>${esc(x.title)}</b><span class="muted">${esc([x.artist, x.album, x.year].filter(Boolean).join(' · '))}</span></span></button>`
+              )
+              .join('') || '<div class="muted">No results.</div>';
+          box.querySelectorAll('.tr').forEach(b => (b.onclick = () => choose(res[+b.dataset.i])));
+        } catch (_) {
+          box.innerHTML = `<div class="muted">${net() ? 'Couldn’t reach iTunes, try again.' : 'You are offline.'}</div>`;
+        }
+      }, 350);
+    };
+    const choose = async x => {
+      set('title', x.title);
+      set('artist', x.artist);
+      set('album', x.album);
+      const sg = { id: x.id, url: x.url, year: x.year };
+      m.__song = sg;
+      box.innerHTML = '<div class="muted">Fetching cover...</div>';
+      sg.ready = x.img
+        ? fetch(x.img.replace('100x100bb', '600x600bb'))
+            .then(r => r.blob())
+            .then(shrink)
+            .then(c => {
+              sg.cover = c;
+            })
+            .catch(() => {})
+        : Promise.resolve();
+      await sg.ready;
+      if (m.__song === sg) box.innerHTML = '<div class="muted">Filled from iTunes.</div>';
+    };
+    if (preset) {
+      sq.value = preset.title;
+      choose(preset);
+    }
+  }
+  const pd = m.querySelector('#pdrop');
+  if (pd) {
+    const fi = pd.querySelector('input'),
+      take = fl => {
+        const pdfs = [...fl].filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
+        if (!pdfs.length) return toast('Only PDF files');
+        if (pdfs.length < fl.length) toast(`${fl.length - pdfs.length} file bukan PDF, dilewati`);
+        m.remove();
+        importPDFs(pdfs);
+      };
+    pd.onclick = () => fi.click();
+    fi.onchange = () => take(fi.files);
+    pd.ondragover = e => {
+      e.preventDefault();
+      pd.classList.add('over');
+    };
+    pd.ondragleave = () => pd.classList.remove('over');
+    pd.ondrop = e => {
+      e.preventDefault();
+      pd.classList.remove('over');
+      take(e.dataTransfer.files);
+    };
+    // drop di mana aja di form juga diterima
+    m.addEventListener('dragover', e => {
+      e.preventDefault();
+      pd.classList.add('over');
+    });
+    m.addEventListener('drop', e => {
+      if (e.target.closest('#pdrop')) return;
+      e.preventDefault();
+      take(e.dataTransfer.files);
+    });
+  }
+  if (false) {
+  } else if (m.querySelector('[name=gq]')) {
+    const gq = m.querySelector('[name=gq]'),
+      box = m.querySelector('#gres');
+    let tm = 0;
+    gq.focus();
+    const set = (n, val) => {
+      const el = m.querySelector(`[name=${n}]`);
+      if (el && val) el.value = val;
+    };
+    const choose = async x => {
+      set('title', x.title);
+      set('author', x.author);
+      set('year', x.year);
+      // data Open Library langsung ditempel; deskripsi dan cover bisa makan beberapa detik, jadi tombol Simpan nungguin promise-nya
+      const gb = { id: x.id, rating: x.rating, pages: x.pages, ebook: x.ebook, ia: x.ia };
+      m.__gb = gb;
+      box.innerHTML = '<div class="muted">Fetching description and cover...</div>';
+      const descP = v('note')
+        ? Promise.resolve()
+        : olDesc(x.id).then(ds => {
+            if (ds && !v('note')) set('note', ds);
+          });
+      const coverP = x.img
+        ? gbCover(x.img).then(c => {
+            gb.cover = c;
+          })
+        : Promise.resolve();
+      gb.ready = Promise.all([descP, coverP]);
+      await gb.ready;
+      if (m.__gb === gb)
+        box.innerHTML = `<div class="muted">Filled from Open Library${x.rating ? `. Rating ${x.rating}/5` : ''}.</div>`;
+    };
+    gq.oninput = () => {
+      clearTimeout(tm);
+      const q = gq.value.trim();
+      if (!q) {
+        box.innerHTML = '';
+        return;
+      }
+      tm = setTimeout(async () => {
+        try {
+          const res = await gbooks(q);
+          box.innerHTML =
+            res
+              .slice(0, 6)
+              .map(
+                (x, i) =>
+                  `<button class="tr" data-i="${i}">${x.img ? `<img loading="lazy" decoding="async" src="${esc(x.img)}" alt="">` : '<span class="np"></span>'}<span><b>${esc(x.title)}</b><span class="muted">${esc([x.author, x.year].filter(Boolean).join(' · '))}</span></span></button>`
+              )
+              .join('') || '<div class="muted">No results.</div>';
+          box.querySelectorAll('.tr').forEach(b => (b.onclick = () => choose(res[+b.dataset.i])));
+        } catch (err) {
+          box.innerHTML = `<div class="muted">${gbErr(err)}</div>`;
+        }
+      }, 350);
+    };
+    if (preset) {
+      gq.value = preset.title;
+      choose(preset);
+    }
+  } else m.querySelector('[name=title]').focus();
+}
+const gcache = {};
+let gpT = 0;
+// Open Library: gratis, tanpa API key
+const gbErr = e => (!net() ? 'You are offline.' : 'Couldn’t reach Open Library, try again in a bit.');
+async function gbooks(q) {
+  if (gcache[q]) return gcache[q];
+  const u = new URL('https://openlibrary.org/search.json');
+  u.searchParams.set('q', q);
+  u.searchParams.set('limit', '20');
+  u.searchParams.set(
+    'fields',
+    'key,title,subtitle,author_name,first_publish_year,cover_i,number_of_pages_median,ratings_average,ebook_access,ia'
+  );
+  const r = await fetch(u);
+  if (!r.ok) throw new Error(r.status);
+  const d = await r.json();
+  return (gcache[q] = (d.docs || []).map(x => ({
+    id: x.key,
+    title: x.title + (x.subtitle ? ': ' + x.subtitle : ''),
+    author: (x.author_name || []).slice(0, 3).join(', '),
+    year: x.first_publish_year ? String(x.first_publish_year) : '',
+    rating: x.ratings_average ? Math.round(x.ratings_average * 10) / 10 : 0,
+    pages: x.number_of_pages_median || 0,
+    ebook: x.ebook_access || '',
+    ia: (x.ia || [])[0] || '',
+    img: x.cover_i ? `https://covers.openlibrary.org/b/id/${x.cover_i}-M.jpg` : ''
+  })));
+}
+// deskripsi gak ada di hasil search, diambil dari data work-nya
+async function olDesc(key) {
+  try {
+    const d = await (await fetch(`https://openlibrary.org${key}.json`)).json();
+    const t = typeof d.description === 'string' ? d.description : d.description?.value || '';
+    return t
+      .replace(/\r/g, '')
+      .split(/\n-{3,}|\(\[source\]/)[0]
+      .trim();
+  } catch (_) {
+    return '';
+  }
+}
+async function gbCover(src) {
+  try {
+    const bl = await (await fetch(src.replace('-M.jpg', '-L.jpg'))).blob();
+    if (!bl.type.startsWith('image')) throw 0;
+    return await shrink(bl);
+  } catch (_) {
+    return src;
+  }
+}
+// buku dari Open Library yang kesimpen tanpa cover (misal Simpan dipencet sebelum cover kelar): ambil ulang di belakang
+const coverTried = new Set();
+// buku tanpa ID Open Library: dicari pake judul + penulis, cuma dipake kalau judulnya sama persis dan penulisnya cocok
+const norm = t =>
+  String(t || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+async function olCoverId(it) {
+  if (it.olKey) {
+    const d = await (await fetch(`https://openlibrary.org${it.olKey}.json`)).json();
+    return (d.covers || []).find(c => c > 0);
+  }
+  if (!it.author) return;
+  const u = new URL('https://openlibrary.org/search.json');
+  u.searchParams.set('title', it.title);
+  u.searchParams.set('author', it.author);
+  u.searchParams.set('limit', '5');
+  u.searchParams.set('fields', 'key,title,author_name,cover_i');
+  const d = await (await fetch(u)).json();
+  const a = norm(it.author);
+  const hit = (d.docs || []).find(
+    x =>
+      x.cover_i &&
+      norm(x.title) === norm(it.title) &&
+      (x.author_name || []).some(n => norm(n).includes(a) || a.includes(norm(n)))
+  );
+  if (hit) {
+    it.olKey = hit.key;
+    return hit.cover_i;
+  }
+}
+async function fixCovers() {
+  const miss = S.books.filter(x => !x.cover && !coverTried.has(x.id));
+  if (!miss.length || !net()) return;
+  for (const it of miss) {
+    coverTried.add(it.id);
+    try {
+      const id = await olCoverId(it);
+      if (!id) continue;
+      const c = await gbCover(`https://covers.openlibrary.org/b/id/${id}-M.jpg`);
+      if (c) {
+        it.cover = c;
+        save();
+        if (S.page === 'books' && !document.querySelector('.modal')) render();
+      }
+    } catch (_) {}
+  }
+}
+// Baca/Pinjam: buka halaman buku di Open Library (dia yang milihin edisi yang bisa dibaca). public = gratis, borrowable = pinjam pake akun archive.org
+// app baca buku: cari judul + penulis di toko/perpustakaan digital pilihan
+const READ = {
+  gplay: ['Google Play Books', q => 'https://play.google.com/store/search?c=books&q=' + q],
+  gramedia: ['Gramedia', q => 'https://www.gramedia.com/search?q=' + q],
+  openlib: ['Open Library', q => 'https://openlibrary.org/search?q=' + q]
+};
+function bookRead(it) {
+  if (!net()) return toast(offMsg());
+  const q = encodeURIComponent([it.title, it.author].filter(Boolean).join(' '));
+  const open = k => window.open(READ[k][1](q), '_blank', 'noopener');
+  if (READ[S.readApp]) return open(S.readApp);
+  const md = modal(
+    `<h1>Read on</h1><div class="row">${Object.entries(READ)
+      .map(([k, [n]]) => `<button class="ghost" data-r="${k}">${n}</button>`)
+      .join('')}</div><div class="muted" style="margin-top:12px">You can set a default app in Settings.</div>`
+  );
+  md.querySelectorAll('[data-r]').forEach(
+    b =>
+      (b.onclick = () => {
+        md.remove();
+        open(b.dataset.r);
+      })
+  );
+}
+async function ebookBtn(it, m) {
+  const slot = m.querySelector('#ebk');
+  if (!slot) return;
+  if (it.ebook === undefined && it.olKey && net()) {
+    try {
+      const d = await (
+        await fetch(
+          `https://openlibrary.org/search.json?q=key:${encodeURIComponent(it.olKey)}&fields=ebook_access,ia&limit=1`
+        )
+      ).json();
+      const x = (d.docs || [])[0] || {};
+      it.ebook = x.ebook_access || 'no_ebook';
+      it.ia = (x.ia || [])[0] || '';
+      save();
+    } catch (_) {
+      return;
+    }
+  }
+  if (!document.body.contains(slot)) return;
+  if (!it.olKey || !['public', 'borrowable'].includes(it.ebook)) {
+    if (!it.wl) return;
+    slot.innerHTML = `<button class="btn live" data-ebook>${ic('book')} Read</button>`;
+    slot.querySelector('[data-ebook]').onclick = () => bookRead(it);
+    return;
+  }
+  const pub = it.ebook === 'public';
+  slot.innerHTML = `<button class="${it.wl ? 'btn live' : 'ghost'}" data-ebook title="${pub ? 'Free, opens on Open Library' : 'Free to borrow on Open Library, needs an archive.org account'}">${ic(pub ? 'book' : 'clock')} ${pub ? 'Read' : 'Borrow'}</button>`;
+  slot.querySelector('[data-ebook]').onclick = () => {
+    if (!net()) return toast(offMsg());
+    window.open(`https://openlibrary.org${it.olKey}`, '_blank', 'noopener');
+  };
+}
+// hasil iTunes di search page Songs, klik buat langsung nambah
+function itPage() {
+  const q = (srch.q.songs || '').trim();
+  if (!q || !srch.open.songs) return;
+  M.querySelector('.empty.pe')?.remove();
+  const sec = document.createElement('div');
+  sec.className = 'tsec';
+  sec.innerHTML = `<h2>From iTunes</h2><div class="mgrid" id="igrid"></div>`;
+  M.append(sec);
+  const g = sec.querySelector('#igrid');
+  const show = res => {
+    g.innerHTML = res.length
+      ? res
+          .map(
+            (x, i) =>
+              `<div class="mi" data-it="${i}"><div class="cover sq">${x.img ? `<img loading="lazy" decoding="async" src="${esc(x.img.replace('100x100bb', '300x300bb'))}" alt="">` : esc(x.title)}</div><b>${esc(x.title)}</b><span>${esc(x.artist)}</span></div>`
+          )
+          .join('')
+      : '<div class="muted">Not found on iTunes.</div>';
+    g.querySelectorAll('[data-it]').forEach(el => (el.onclick = () => form('songs', null, res[+el.dataset.it])));
+  };
+  if (itcache[q]) return show(itcache[q]);
+  if (!net()) {
+    g.innerHTML = '<div class="muted">You are offline.</div>';
+    return;
+  }
+  g.innerHTML = '<div class="muted">Searching...</div>';
+  clearTimeout(itT);
+  itT = setTimeout(async () => {
+    try {
+      await itunes(q);
+      if (S.page === 'songs' && (srch.q.songs || '').trim() === q) {
+        const f = document.activeElement?.id === 'sq';
+        render();
+        if (f) focusSearch();
+      }
+    } catch (_) {
+      if (g.isConnected) g.innerHTML = '<div class="muted">Couldn’t reach iTunes, try again.</div>';
+    }
+  }, 400);
+}
+function gbPage() {
+  const q = (srch.q.books || '').trim();
+  if (!q) return;
+  if (M.querySelector('.empty.pe')) M.querySelector('.empty.pe').remove();
+  const sec = document.createElement('div');
+  sec.className = 'tsec';
+  sec.innerHTML = `<h2>From Open Library</h2><div class="mgrid" id="ggrid"></div>`;
+  M.append(sec);
+  const g = sec.querySelector('#ggrid');
+  const show = res => {
+    g.innerHTML = res.length
+      ? res
+          .slice(0, 12)
+          .map(
+            (x, i) =>
+              `<div class="mi" data-g="${i}"><div class="cover">${x.img ? `<img loading="lazy" decoding="async" src="${esc(x.img)}" alt="">` : esc(x.title)}</div><b>${esc(x.title)}</b><span>${esc([x.author, x.year].filter(Boolean).join(' · '))}</span></div>`
+          )
+          .join('')
+      : '<div class="muted">Not found on Open Library.</div>';
+    g.querySelectorAll('[data-g]').forEach(el => (el.onclick = () => form('books', null, res[+el.dataset.g])));
+  };
+  if (gcache[q]) return show(gcache[q]);
+  g.innerHTML = '<div class="muted">Searching...</div>';
+  clearTimeout(gpT);
+  gpT = setTimeout(async () => {
+    try {
+      await gbooks(q);
+      if (S.page === 'books' && (srch.q.books || '').trim() === q) {
+        const f = document.activeElement?.id === 'sq';
+        render();
+        if (f) focusSearch();
+      }
+    } catch (err) {
+      const el = M.querySelector('#ggrid');
+      if (el) el.innerHTML = `<div class="muted">${gbErr(err)}</div>`;
+    }
+  }, 400);
+}
+// search bar di page Movies/Series juga nyari ke TMDB
+const tcache = {};
+let tpT = 0;
+function tmdbPage(k) {
+  const q = (srch.q[k] || '').trim();
+  if (!q) return;
+  const kind = k === 'movies' ? 'movie' : 'tv',
+    ck = kind + ':' + q;
+  if (M.querySelector('.empty.pe')) M.querySelector('.empty.pe').remove();
+  const sec = document.createElement('div');
+  sec.className = 'tsec';
+  sec.innerHTML = `<h2>From TMDB</h2><div class="mgrid" id="tgrid"></div>`;
+  M.append(sec);
+  const g = sec.querySelector('#tgrid');
+  const show = res => {
+    g.innerHTML = res.length
+      ? res
+          .slice(0, 12)
+          .map(
+            (x, i) =>
+              `<div class="mi" data-t="${i}"><div class="cover">${x.poster_path ? `<img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w342${x.poster_path}" alt="">` : esc(x.title || x.name)}</div><b>${esc(x.title || x.name)}</b><span>${esc((x.release_date || x.first_air_date || '').slice(0, 4))} · TMDB ${(x.vote_average || 0).toFixed(1)}</span></div>`
+          )
+          .join('')
+      : '<div class="muted">Not found on TMDB.</div>';
+    g.querySelectorAll('[data-t]').forEach(el => (el.onclick = () => form(k, null, res[+el.dataset.t])));
+  };
+  if (!S.tmdb) {
+    g.outerHTML = '<div class="muted">Add your TMDB API key in Settings to search movies online.</div>';
+    return;
+  }
+  if (tcache[ck]) return show(tcache[ck]);
+  g.innerHTML = '<div class="muted">Searching...</div>';
+  clearTimeout(tpT);
+  tpT = setTimeout(async () => {
+    try {
+      const d = await tmdb(`/search/${kind}`, { query: q, language: isID() ? 'id-ID' : 'en-US' });
+      tcache[ck] = d.results || [];
+      if (S.page === k && (srch.q[k] || '').trim() === q) {
+        const f = document.activeElement?.id === 'sq';
+        render();
+        if (f) focusSearch();
+      }
+    } catch (_) {
+      const el = M.querySelector('#tgrid');
+      if (el)
+        el.innerHTML = `<div class="muted">${net() ? 'Couldn’t reach TMDB, check your API key in Settings.' : 'You are offline.'}</div>`;
+    }
+  }, 400);
+}
+async function tmdb(path, params) {
+  const k = S.tmdb || '',
+    u = new URL('https://api.themoviedb.org/3' + path);
+  Object.entries(params).forEach(([a, b]) => u.searchParams.set(a, b));
+  const h = { accept: 'application/json' };
+  if (k.length > 40) h.Authorization = 'Bearer ' + k;
+  else u.searchParams.set('api_key', k);
+  const r = await fetch(u, { headers: h });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+function ytId(u) {
+  const m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  return m && m[1];
+}
+function detail(k, it) {
+  if (k === 'songs') return songSheet(it);
+  if (k === 'movies' || k === 'series') {
+    const c = M.querySelector(`.mi[data-id="${it.id}"] .cover`);
+    return morph(
+      c,
+      () => watchDetail(k, it),
+      () => M.querySelector('.wbanner')
+    );
+  }
+  const isW = k === 'movies' || k === 'series',
+    yt = ytId(it.trailer);
+  const meta = [
+    k === 'books' && it.author,
+    k === 'songs' && it.artist,
+    k === 'songs' && it.album,
+    it.year,
+    it.watched && 'Watched ' + fmt(it.watched),
+    it.readAt && 'Read ' + fmt(it.readAt)
+  ]
+    .filter(Boolean)
+    .map(esc)
+    .join(' · ');
+  const m =
+    modal(`<div class="detail"><div class="cover ${MEDIA[k].sq ? 'sq' : ''}">${im(it.cover) ? `<img loading="lazy" decoding="async" src="${im(it.cover)}" alt="">` : esc(it.title)}</div>
+    <div><h1>${esc(it.title)}</h1><div class="muted">${meta}</div><div style="margin:8px 0">${stars(it.rating)}</div>${it.tmdbRating != null ? `<div class="muted" style="margin-bottom:8px">TMDB ${ic('star', 'fill')} ${(+it.tmdbRating).toFixed(1)}/10${it.tmdbVotes ? ` · ${it.tmdbVotes} vote` : ''}</div>` : ''}
+    ${it.note ? `<p style="font-size:15px;line-height:1.5;white-space:pre-wrap">${esc(it.note)}</p>` : ''}
+    ${k === 'books' && (bookPath(it) || it.fileName) ? `<div class="muted" style="margin-top:10px;word-break:break-all">${esc(bookPath(it) || it.fileName + ' (set Book folder in Settings to open it)')}</div>` : ''}</div></div>
+    <div id="vid"></div>
+    <div class="row" style="margin-top:20px">
+      ${k === 'books' ? '<span id="ebk" style="display:contents"></span>' : ''}
+      ${k === 'books' && it.wl ? `<button class="btn" data-read>${ic('check')} Mark as read</button>` : ''}
+      ${k === 'books' && (bookPath(it) || it.fileId) ? `<button class="${it.wl ? 'ghost' : 'btn'}" data-open>Open book</button>` : ''}
+      ${k === 'songs' ? `<button class="btn live" data-song>${ic('play', 'fill')} Play</button>` : ''}
+      ${isW && yt ? `<button class="btn live" data-play>${ic('play', 'fill')} Play trailer</button>` : ''}
+      ${it.wl ? '' : `<button class="ghost" data-fv>${ic('star', it.fav ? 'fill' : '')} ${it.fav ? 'Unfavorite' : 'Favorite'}</button>`}${it.wl ? '' : `<button class="btn rnd" data-edit title="Edit">${ic('quick')}</button>`}${it.wl ? `<button class="icbtn" data-unsave title="Remove from To Be Read">${ic('unsave')}</button>` : `<button class="icbtn" data-del title="Delete">${ic('trash')}</button>`}</div>`);
+  m.querySelector('[data-play]')?.addEventListener('click', () => {
+    if (!net()) return toast('You are offline, trailers need internet');
+    m.querySelector('#vid').innerHTML =
+      `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe></div>`;
+  });
+  m.querySelector('[data-open]')?.addEventListener('click', () =>
+    it.fileId ? openBookFile(it) : openBook(bookPath(it))
+  );
+  m.querySelector('[data-song]')?.addEventListener('click', () => songPlay(it));
+  if (k === 'books') ebookBtn(it, m);
+  m.querySelector('[data-read]')?.addEventListener('click', () => {
+    it.wl = false;
+    if (!it.readAt) it.readAt = todayStr();
+    it.at = Date.now();
+    save();
+    toast('Moved to Read');
+    m.remove();
+    pMedia(k);
+    detail(k, it);
+  });
+  m.querySelector('[data-fv]')?.addEventListener('click', () => {
+    it.fav = !it.fav;
+    save();
+    m.remove();
+    pMedia(k);
+    detail(k, it);
+  });
+  m.querySelector('[data-unsave]')?.addEventListener('click', () => {
+    S[k] = S[k].filter(x => x !== it);
+    if (it.fileId) fileDel(it.fileId);
+    save();
+    m.remove();
+    pMedia(k);
+    toast('Removed from To Be Read');
+  });
+  m.querySelector('[data-edit]')?.addEventListener('click', () => {
+    m.remove();
+    form(k, it);
+  });
+  const dl = m.querySelector('[data-del]');
+  if (dl)
+    dl.onclick = () => {
+      if (confirm(`Delete ${it.title}?`)) {
+        S[k] = S[k].filter(x => x !== it);
+        if (it.fileId) fileDel(it.fileId);
+        S.playlists.forEach(p => (p.songs = p.songs.filter(id => id !== it.id)));
+        save();
+        m.remove();
+        pMedia(k);
+      }
+    };
+}
+// ---------- detail lagu & podcast gaya Now Playing iOS: cover rounded, latar ikut warna cover, info lengkap ----------
+Object.entries({
+  more: '<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>'
+}).forEach(([k, v]) => {
+  if (!IC[k]) IC[k] = v;
+});
+async function songInfo(it) {
+  if (it.info && it.info.v === 1) return it.info;
+  if (!net()) return it.info || null;
+  const inf = { v: 1 },
+    J = async u => (await fetch(u)).json(),
+    n = x => (x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  try {
+    let r = null;
+    if (it.itunesId) r = (await J(`https://itunes.apple.com/lookup?id=${it.itunesId}&country=ID`)).results?.[0];
+    if (!r) {
+      const q = [it.title, it.artist].filter(Boolean).join(' ');
+      const d = await J(
+        `https://itunes.apple.com/search?media=${it.pod ? 'podcast&entity=podcast' : 'music&entity=song'}&limit=6&country=ID&term=${encodeURIComponent(q)}`
+      );
+      r =
+        (d.results || []).find(x => n(it.pod ? x.collectionName : x.trackName) === n(it.title)) ||
+        d.results?.[0] ||
+        null;
+    }
+    if (r) {
+      Object.assign(inf, {
+        artist: r.artistName,
+        album: it.pod ? '' : (r.collectionName || '').replace(/ - (Single|EP)$/, ''),
+        genre: r.primaryGenreName,
+        date: r.releaseDate,
+        ms: it.pod ? null : r.trackTimeMillis,
+        no: r.trackNumber,
+        of: r.trackCount,
+        explicit: r.trackExplicitness === 'explicit' || r.collectionExplicitness === 'explicit',
+        albumUrl: r.collectionViewUrl,
+        artistUrl: r.artistViewUrl,
+        eps: it.pod ? r.trackCount : null,
+        art: (r.artworkUrl100 || '').replace('100x100bb', '600x600bb')
+      });
+      if (!it.pod && r.collectionId) {
+        try {
+          const a = (await J(`https://itunes.apple.com/lookup?id=${r.collectionId}&country=ID`)).results?.[0];
+          if (a) inf.label = (a.copyright || '').replace(/^[℗©]\s*\d{4}\s*/, '');
+        } catch (_) {}
+      }
+    }
+  } catch (_) {}
+  if (!it.pod)
+    try {
+      // penulis lagu dan rating dari MusicBrainz (database musik terbuka). Data diambil dari "work" (lagunya), bukan rekaman tertentu
+      const ar = (it.artist || inf.artist || '').replace(/"/g, ''),
+        q = `recording:"${it.title.replace(/"/g, '')}"` + (ar ? ` AND artist:"${ar}"` : ''),
+        wait = () => new Promise(r => setTimeout(r, 1100));
+      const recs = (
+        (await J(`https://musicbrainz.org/ws/2/recording?fmt=json&limit=5&query=${encodeURIComponent(q)}`))
+          .recordings || []
+      )
+        .filter(x => x.score >= 90)
+        .slice(0, 3);
+      let wk = null;
+      for (const rc of recs) {
+        await wait();
+        const rr = await J(`https://musicbrainz.org/ws/2/recording/${rc.id}?fmt=json&inc=work-rels`);
+        wk = (rr.relations || []).find(x => x.work)?.work;
+        if (wk) break;
+      }
+      if (wk) {
+        await wait();
+        const w = await J(`https://musicbrainz.org/ws/2/work/${wk.id}?fmt=json&inc=artist-rels+ratings`);
+        const W = new Set();
+        (w.relations || []).forEach(x => {
+          if (['composer', 'lyricist', 'writer'].includes(x.type) && x.artist) W.add(x.artist.name);
+        });
+        if (W.size) inf.writers = [...W];
+        if (w.rating?.value != null && w.rating['votes-count']) inf.rating = [w.rating.value, w.rating['votes-count']];
+      }
+    } catch (_) {}
+  it.info = inf;
+  save();
+  return inf;
+}
+// buka album / artis / lagu di app musik default user (Settings > Apps)
+function musicOpen(it, kind) {
+  if (kind === 'track') return songPlay(it);
+  if (!net()) return toast(offMsg());
+  const inf = it.info || {},
+    term = (
+      kind === 'album'
+        ? [inf.album || it.album || (it.pod ? it.title : ''), inf.artist || it.artist]
+        : [inf.artist || it.artist]
+    )
+      .filter(Boolean)
+      .join(' '),
+    q = encodeURIComponent(term);
+  const U = {
+    apple: () =>
+      (kind === 'album' ? inf.albumUrl : inf.artistUrl) ||
+      (it.pod ? 'https://podcasts.apple.com/search?term=' : 'https://music.apple.com/search?term=') + q,
+    spotify: () => 'https://open.spotify.com/search/' + q,
+    ytmusic: () => 'https://music.youtube.com/search?q=' + q,
+    soundcloud: () => 'https://soundcloud.com/search?q=' + q
+  };
+  const go = k => {
+    const u = U[k](),
+      a =
+        k === 'apple'
+          ? u.replace(/^https:\/\//, /podcasts\.apple/.test(u) ? 'podcasts://' : 'music://')
+          : k === 'spotify'
+            ? 'spotify:search:' + q
+            : null;
+    if (a) location.href = a;
+    else window.open(u, '_blank', 'noopener');
+  };
+  if (U[S.musicApp]) return go(S.musicApp);
+  const md = modal(
+    `<h1>Open in</h1><div class="row">${Object.entries(MUSIC)
+      .map(([k, [nm]]) => `<button class="ghost" data-m="${k}">${nm}</button>`)
+      .join('')}</div><div class="muted" style="margin-top:12px">You can set a default app in Settings.</div>`
+  );
+  md.querySelectorAll('[data-m]').forEach(
+    b =>
+      (b.onclick = () => {
+        md.remove();
+        go(b.dataset.m);
+      })
+  );
+}
+// warna rata-rata cover (diberatin ke warna yang lebih "hidup"), lalu digelapin biar teks putih tetep kontras
+function coverTint(src) {
+  return new Promise(res => {
+    if (!src) return res(null);
+    const im = new Image();
+    if (!/^(data|blob):/.test(src)) im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      try {
+        const c = document.createElement('canvas');
+        c.width = c.height = 24;
+        const x = c.getContext('2d');
+        x.drawImage(im, 0, 0, 24, 24);
+        const d = x.getImageData(0, 0, 24, 24).data;
+        let r = 0,
+          g = 0,
+          b = 0,
+          w = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          const mx = Math.max(d[i], d[i + 1], d[i + 2]),
+            mn = Math.min(d[i], d[i + 1], d[i + 2]),
+            k = 1 + (mx - mn) / 30;
+          r += d[i] * k;
+          g += d[i + 1] * k;
+          b += d[i + 2] * k;
+          w += k;
+        }
+        res([r / w, g / w, b / w]);
+      } catch (_) {
+        res(null);
+      }
+    };
+    im.onerror = () => res(null);
+    im.src = src;
+  });
+}
+function tintBg(c) {
+  if (!c) return 'linear-gradient(180deg,#3a332b,#17140f)';
+  const L = ([r, g, b]) => {
+    const f = v => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  let top = c.slice();
+  while (L(top) > 0.16) top = top.map(v => v * 0.92);
+  const bot = top.map(v => v * 0.42);
+  const s = a => `rgb(${a.map(Math.round).join(',')})`;
+  return `linear-gradient(180deg,${s(top)},${s(bot)})`;
+}
+function songSheet(it) {
+  const k = 'songs';
+  let src = im(it.cover) || it.info?.art || '';
+  const w = document.createElement('div');
+  w.className = 'modal smodal';
+  const dur = ms => (ms ? `${Math.floor(ms / 60000)}:${String(Math.round(ms / 1000) % 60).padStart(2, '0')}` : '');
+  const rows = inf => {
+    const a = [];
+    const R = (l, v, act) =>
+      v &&
+      a.push(
+        `<div class="srow"${act ? ` data-go="${act}"` : ''}><span>${l}</span><b>${esc(v)}</b>${act ? ic('chev') : ''}</div>`
+      );
+    if (it.pod) {
+      R('Publisher', inf.artist || it.artist, 'artist');
+      R('Category', inf.genre);
+      R('Episodes', inf.eps && String(inf.eps));
+      R('Latest episode', inf.date && fmt(inf.date.slice(0, 10)));
+    } else {
+      R('Artist', inf.artist || it.artist, 'artist');
+      R('Album', inf.album || it.album, 'album');
+      R('Written by', inf.writers?.join(', '));
+      R('Genre', inf.genre);
+      R('Released', inf.date ? fmt(inf.date.slice(0, 10)) : it.year);
+      R('Duration', dur(inf.ms));
+      R('Track', inf.no && inf.of ? `${inf.no} of ${inf.of}` : '');
+      R('Label', inf.label);
+      R(
+        'Rating',
+        inf.rating
+          ? `${(+inf.rating[0]).toFixed(1)} / 5 · ${inf.rating[1]} vote${inf.rating[1] > 1 ? 's' : ''} (MusicBrainz)`
+          : ''
+      );
+    }
+    if (it.rating) a.push(`<div class="srow"><span>Your rating</span><b>${stars(it.rating)}</b></div>`);
+    return a.join('') || '<div class="srow"><span>No extra info found.</span></div>';
+  };
+  const draw = inf => {
+    w.innerHTML = `<div class="ssin" style="background:${w.__bg || tintBg(null)}"><button class="sgrab" data-x aria-label="Close"></button>
+    <div class="scov">${src ? `<img src="${src}" alt="">` : `<span>${esc(it.title)}</span>`}</div>
+    <div class="shead"><div class="stt"><h2>${esc(it.title)}${inf?.explicit ? ' <i class="sexp">E</i>' : ''}</h2><div class="sart">${esc(inf?.artist || it.artist || '')}</div></div>
+      <button class="sic" data-fv title="${it.fav ? 'Unfavorite' : 'Favorite'}">${ic('star', it.fav ? 'fill' : '')}</button><button class="sic" data-more title="More">${ic('more')}</button></div>
+    <button class="splay" data-song>${ic('play', 'fill')} Play</button>
+    <div class="slinks">${it.pod ? `<button data-go="album">${ic('mic')} Show</button>` : `<button data-go="album">${ic('music')} Album</button>`}<button data-go="artist">${ic('user')} ${it.pod ? 'Publisher' : 'Artist'}</button></div>
+    <div class="sinfo">${inf ? rows(inf) : '<div class="srow"><span>Loading info...</span></div>'}</div></div>`;
+    wire();
+  };
+  const close = () => {
+    const s = w.querySelector('.ssin');
+    if (!s) {
+      w.remove();
+      return;
+    }
+    s.style.transition = 'transform .3s cubic-bezier(.65,0,.35,1),opacity .3s';
+    s.style.transform = MOB.matches ? 'translateY(100%)' : 'scale(.96)';
+    s.style.opacity = MOB.matches ? '1' : '0';
+    w.style.transition = 'background .3s';
+    w.style.background = 'transparent';
+    w.style.pointerEvents = 'none';
+    s.style.overflow = 'hidden';
+    setTimeout(() => {
+      w.style.visibility = 'hidden';
+      requestAnimationFrame(() => w.remove());
+    }, 320);
+  };
+  const wire = () => {
+    w.querySelector('[data-x]').onclick = close;
+    w.querySelector('[data-song]').onclick = () => songPlay(it);
+    w.querySelectorAll('[data-go]').forEach(b => (b.onclick = () => musicOpen(it, b.dataset.go)));
+    w.querySelector('[data-fv]').onclick = () => {
+      it.fav = !it.fav;
+      save();
+      pMedia(k);
+      draw(it.info);
+    };
+    w.querySelector('[data-more]').onclick = () => {
+      const md = modal(
+        `<h1>${esc(it.title)}</h1><div class="row"><button class="btn" data-e>${ic('quick')} Edit</button><button class="ghost" data-d>${ic('trash')} Delete</button></div>`
+      );
+      md.querySelector('[data-e]').onclick = () => {
+        md.remove();
+        w.remove();
+        form(k, it);
+      };
+      md.querySelector('[data-d]').onclick = () => {
+        if (confirm(`Delete ${it.title}?`)) {
+          S[k] = S[k].filter(x => x !== it);
+          if (it.fileId) fileDel(it.fileId);
+          S.playlists.forEach(p => (p.songs = p.songs.filter(id => id !== it.id)));
+          save();
+          md.remove();
+          w.remove();
+          pMedia(k);
+        }
+      };
+    };
+    // tarik ke bawah buat nutup (HP)
+    const s = w.querySelector('.ssin');
+    let st = null;
+    s.addEventListener(
+      'touchstart',
+      e => {
+        st = null;
+        if (e.touches.length > 1 || s.scrollTop > 2) return;
+        st = { y: e.touches[0].clientY, x: e.touches[0].clientX, on: false, dy: 0 };
+      },
+      { passive: true }
+    );
+    s.addEventListener(
+      'touchmove',
+      e => {
+        if (!st) return;
+        const dy = e.touches[0].clientY - st.y,
+          dx = e.touches[0].clientX - st.x;
+        if (!st.on) {
+          if (dy < 0 || Math.abs(dx) > Math.abs(dy)) {
+            st = null;
+            return;
+          }
+          // dari gerakan pertama udah diambil alih, biar iPhone gak sempet mulai scroll/mantul sendiri (itu yang bikin layar nyangkut abis sheet-nya dibuang)
+          if (e.cancelable) e.preventDefault();
+          if (dy < 8) return;
+          st.on = true;
+        }
+        if (e.cancelable) e.preventDefault();
+        st.dy = dy;
+        s.style.transition = 'none';
+        s.style.transform = `translateY(${dy}px)`;
+      },
+      { passive: false }
+    );
+    const se = () => {
+      if (!st) return;
+      const k2 = st;
+      st = null;
+      if (!k2.on) return;
+      if (k2.dy > 110) return close();
+      s.style.transition = 'transform .28s cubic-bezier(.65,0,.35,1)';
+      s.style.transform = '';
+    };
+    s.addEventListener('touchend', se);
+    s.addEventListener('touchcancel', se);
+  };
+  w.onclick = e => {
+    if (e.target === w) close();
+  };
+  const esck = e => {
+    if (e.key === 'Escape') {
+      close();
+      removeEventListener('keydown', esck);
+    }
+  };
+  addEventListener('keydown', esck);
+  document.body.append(w);
+  draw(it.info && it.info.v === 1 ? it.info : null);
+  coverTint(src).then(c => {
+    w.__bg = tintBg(c);
+    const s = w.querySelector('.ssin');
+    if (s) s.style.background = w.__bg;
+  });
+  if (!(it.info && it.info.v === 1))
+    songInfo(it).then(inf => {
+      if (w.isConnected && inf) {
+        if (!src && inf.art) {
+          src = inf.art;
+          coverTint(src).then(c => {
+            w.__bg = tintBg(c);
+            const s2 = w.querySelector('.ssin');
+            if (s2) s2.style.background = w.__bg;
+          });
+        }
+        const y = w.querySelector('.ssin')?.scrollTop || 0;
+        draw(inf);
+        const s = w.querySelector('.ssin');
+        if (s) {
+          s.style.animation = 'none';
+          s.scrollTop = y;
+        }
+      }
+    });
+  return w;
+}
+// tampilan detail ala streaming: banner trailer autoplay (mute) + info di bawahnya
+// animasi cover <-> banner pakai View Transitions (fallback: langsung ganti)
+function morph(from, update, to) {
+  if (!document.startViewTransition || !from || matchMedia('(prefers-reduced-motion: reduce)').matches) return update();
+  from.style.viewTransitionName = 'wcover';
+  const t = document.startViewTransition(() => {
+    from.style.viewTransitionName = '';
+    update();
+    const el = to();
+    if (el) el.style.viewTransitionName = 'wcover';
+  });
+  t.finished.finally(() => {
+    const el = to();
+    if (el) el.style.viewTransitionName = '';
+  });
+}
+// Play: cuma ke layanan streaming legal (data Where to Watch TMDB, region Indonesia)
+const PROV = {
+  8: 'https://www.netflix.com/search?q=',
+  119: 'https://www.primevideo.com/search?phrase=',
+  9: 'https://www.primevideo.com/search?phrase=',
+  2: 'https://tv.apple.com/search?term=',
+  350: 'https://tv.apple.com/search?term=',
+  3: 'https://play.google.com/store/search?c=movies&q=',
+  192: 'https://www.youtube.com/results?search_query=',
+  122: 'https://www.hotstar.com/id/explore?search_query=',
+  337: 'https://www.hotstar.com/id/explore?search_query=',
+  1820: 'https://www.vidio.com/search?q='
+};
+const provCache = {};
+// lagu: iTunes Search API (gratis, tanpa key). Play cuma buka app musik pilihan, bukan muter di sini
+const itcache = {};
+let itT = 0;
+async function itunes(q, pod) {
+  const ck = (pod ? 'p:' : '') + q;
+  if (itcache[ck]) return itcache[ck];
+  const d = await (
+    await fetch(
+      `https://itunes.apple.com/search?media=${pod ? 'podcast&entity=podcast' : 'music&entity=song'}&limit=8&country=ID&term=${encodeURIComponent(q)}`
+    )
+  ).json();
+  return (itcache[ck] = (d.results || []).map(x =>
+    pod
+      ? {
+          id: x.collectionId,
+          title: x.collectionName,
+          artist: x.artistName,
+          album: '',
+          year: '',
+          img: x.artworkUrl100 || '',
+          url: x.collectionViewUrl || '',
+          pod: true
+        }
+      : {
+          id: x.trackId,
+          title: x.trackName,
+          artist: x.artistName,
+          album: (x.collectionName || '').replace(/ - Single$/, ''),
+          year: (x.releaseDate || '').slice(0, 4),
+          img: x.artworkUrl100 || '',
+          url: x.trackViewUrl || ''
+        }
+  ));
+}
+const MUSIC = {
+  spotify: ['Spotify', (q, it) => it.spotifyUrl || 'https://open.spotify.com/search/' + q],
+  apple: ['Apple Music', (q, it) => it.appleUrl || 'https://music.apple.com/search?term=' + q],
+  ytmusic: ['YouTube Music', q => 'https://music.youtube.com/search?q=' + q],
+  soundcloud: ['SoundCloud', q => 'https://soundcloud.com/search/sounds?q=' + q]
+};
+// ---------- import lagu dari file export Apple Music (Library.xml) dan Spotify (CSV Exportify) ----------
+function parseAppleXML(txt) {
+  const doc = new DOMParser().parseFromString(txt, 'application/xml');
+  if (doc.querySelector('parsererror')) throw new Error('xml');
+  const root = doc.querySelector('plist>dict');
+  let tracks = null;
+  for (let n = root?.firstElementChild; n; n = n.nextElementSibling)
+    if (n.tagName === 'key' && n.textContent === 'Tracks') {
+      tracks = n.nextElementSibling;
+      break;
+    }
+  if (!tracks) throw new Error('notracks');
+  const out = [];
+  for (const d of tracks.children) {
+    if (d.tagName !== 'dict') continue;
+    const o = {};
+    for (let n = d.firstElementChild; n; n = n.nextElementSibling)
+      if (n.tagName === 'key') {
+        const v = n.nextElementSibling;
+        o[n.textContent] = v.tagName === 'true' ? true : v.tagName === 'false' ? false : v.textContent;
+      }
+    if (!o.Name || o.Podcast || o.Movie || o['TV Show'] || o['Music Video'] || /video/i.test(o.Kind || '')) continue;
+    out.push({
+      tid: o['Track ID'],
+      title: o.Name,
+      artist: o.Artist || o['Album Artist'] || '',
+      album: o.Album || '',
+      year: o.Year || '',
+      fav: !!(o.Loved || o.Favorited)
+    });
+  }
+  // playlist buatan user (bukan Library utama, folder, atau playlist bawaan kayak Music/Purchased)
+  out.playlists = [];
+  let pls = null;
+  for (let n = root.firstElementChild; n; n = n.nextElementSibling)
+    if (n.tagName === 'key' && n.textContent === 'Playlists') {
+      pls = n.nextElementSibling;
+      break;
+    }
+  for (const d of pls?.children || []) {
+    if (d.tagName !== 'dict') continue;
+    const o = {};
+    let items = [];
+    for (let n = d.firstElementChild; n; n = n.nextElementSibling)
+      if (n.tagName === 'key') {
+        const v = n.nextElementSibling;
+        if (n.textContent === 'Playlist Items')
+          items = [...v.querySelectorAll('dict')]
+            .map(x => {
+              const k = [...x.children].find(c => c.tagName === 'key' && c.textContent === 'Track ID');
+              return k?.nextElementSibling.textContent;
+            })
+            .filter(Boolean);
+        else o[n.textContent] = v.tagName === 'true' ? true : v.tagName === 'false' ? false : v.textContent;
+      }
+    if (o.Master || o.Folder || o['Distinguished Kind'] || o.Visible === false || !o.Name || !items.length) continue;
+    out.playlists.push({ name: o.Name, tids: items });
+  }
+  return out;
+}
+function parseCSV(txt) {
+  const rows = [];
+  let r = [],
+    f = '',
+    q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (q) {
+      if (c === '"') {
+        if (txt[i + 1] === '"') {
+          f += '"';
+          i++;
+        } else q = false;
+      } else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') {
+      r.push(f);
+      f = '';
+    } else if (c === '\n' || c === '\r') {
+      if (c === '\r' && txt[i + 1] === '\n') i++;
+      r.push(f);
+      f = '';
+      if (r.length > 1 || r[0]) rows.push(r);
+      r = [];
+    } else f += c;
+  }
+  if (f || r.length) {
+    r.push(f);
+    rows.push(r);
+  }
+  return rows;
+}
+function parseSpotifyCSV(txt) {
+  const rows = parseCSV(txt.replace(/^\ufeff/, ''));
+  const h = (rows.shift() || []).map(x => x.trim().toLowerCase());
+  const col = re => h.findIndex(x => re.test(x)),
+    ti = col(/^track name$|^name$|^title$/),
+    ar = col(/^artist name|^artist/),
+    al = col(/^album name$|^album$/),
+    yr = col(/release date/),
+    im = col(/image url/),
+    ur = col(/^track uri$|^spotify uri$/);
+  if (ti < 0) throw new Error('cols');
+  return rows
+    .map(r => {
+      const id = (r[ur] || '').split(':').pop();
+      return {
+        title: r[ti],
+        artist: (r[ar] || '').split(/[,;]/)[0].replace(/\\/g, '').trim(),
+        album: al >= 0 ? r[al] : '',
+        year: yr >= 0 ? (r[yr] || '').slice(0, 4) : '',
+        cover: im >= 0 && /^https:/.test(r[im] || '') ? r[im] : '',
+        spotifyUrl: id && ur >= 0 ? 'https://open.spotify.com/track/' + id : ''
+      };
+    })
+    .filter(x => x.title);
+}
+// ---------- cek duplikat: judul + artis yang mirip (abaikan huruf besar, aksen, tanda baca, isi kurung, feat, "- Remastered") ----------
+const dnorm = x =>
+  String(x || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+const normT = t =>
+  dnorm(t)
+    .replace(/[\(\[].*?[\)\]]/g, ' ')
+    .replace(/\s+-\s+.*$/, ' ')
+    .replace(/\b(feat|ft)\.?\s.*$/, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+const normA = a =>
+  dnorm(a)
+    .split(/,|&|\bfeat\.?|\bft\.?|\bx\b|\band\b|\bdan\b/)[0]
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+function songSim(a, b) {
+  if (!!a.pod !== !!b.pod) return false;
+  const ta = normT(a.title),
+    tb = normT(b.title);
+  if (!ta || ta !== tb) return false;
+  const x = normA(a.artist),
+    y = normA(b.artist);
+  return !x || !y || x === y || x.includes(y) || y.includes(x);
+}
+let dupRev = null;
+// hasil import: yang gak mirip apa-apa langsung masuk, yang mirip dikumpulin per grup buat dipilih user
+function importSongs(list, src) {
+  const now = Date.now(),
+    seen = [],
+    fresh = [],
+    groups = [],
+    ref = {};
+  list.forEach((x, i) => {
+    const o = {
+      id: uid(),
+      at: now - i,
+      fav: !!x.fav,
+      title: x.title,
+      artist: x.artist,
+      album: x.album,
+      year: String(x.year || ''),
+      rating: 0,
+      src: 'import'
+    };
+    if (x.cover) o.cover = x.cover;
+    if (x.spotifyUrl) o.spotifyUrl = x.spotifyUrl;
+    const dup = seen.find(y => normT(y.title) === normT(o.title) && normA(y.artist) === normA(o.artist));
+    if (dup) {
+      if (x.tid) ref[x.tid] = ref[dup.__tid] || { o: dup };
+      return;
+    } // dobel di file yang sama
+    o.__tid = x.tid;
+    seen.push(o);
+    const ex = S.songs.filter(e => songSim(e, o));
+    if (!ex.length) {
+      fresh.push(o);
+      if (x.tid) ref[x.tid] = { o };
+      return;
+    }
+    let g = groups.find(g => g.items.some(it => !it.isNew && ex.includes(it.o)));
+    if (g) g.items.push({ o, isNew: true, sel: false });
+    else
+      groups.push(
+        (g = { items: [...ex.map(e => ({ o: e, isNew: false, sel: true })), { o, isNew: true, sel: false }] })
+      );
+    if (x.tid) ref[x.tid] = { o, g };
+  });
+  seen.forEach(o => delete o.__tid);
+  return { fresh, groups, src, total: list.length, ref, playlists: list.playlists || [] };
+}
+// bikin playlist hasil import setelah duplikat beres; lagu yang dilewati diganti versi yang disimpen
+function importPlaylists(r) {
+  if (!r.playlists?.length) return 0;
+  const has = o => S.songs.includes(o);
+  const pick = x => {
+    if (!x) return null;
+    if (has(x.o)) return x.o.id;
+    const k = x.g?.items.find(it => has(it.o));
+    return k ? k.o.id : null;
+  };
+  let n = 0;
+  r.playlists.forEach(pl => {
+    const ids = [...new Set(pl.tids.map(t => pick(r.ref[t])).filter(Boolean))];
+    if (!ids.length) return;
+    const ex = S.playlists.find(p => p.name.toLowerCase() === pl.name.toLowerCase());
+    if (ex) ex.songs = [...new Set([...ex.songs, ...ids])];
+    else S.playlists.push({ id: uid(), name: pl.name, songs: ids });
+    n++;
+  });
+  save();
+  return n;
+}
+const plMsg = n => (n ? `, ${n} playlist` : '');
+function finishImport(r) {
+  S.songs.push(...r.fresh);
+  save();
+  if (r.groups.length) {
+    dupRev = r;
+    tab.songs = 'history';
+    go('songs');
+    return;
+  }
+  const pn = importPlaylists(r);
+  toast(
+    `${r.fresh.length} songs added${plMsg(pn)}${r.total - r.fresh.length ? `, ${r.total - r.fresh.length} duplicates in the file skipped` : ''}`
+  );
+  render();
+  coverQueue();
+}
+function pDup() {
+  const r = dupRev,
+    man = r.src === 'manual';
+  M.innerHTML =
+    head('', 'Check duplicates') +
+    `<p class="muted" style="margin:-8px 0 18px;max-width:620px">${man ? 'Something similar is already in your library.' : `${r.fresh.length} new songs from ${esc(r.src)} were added. ${r.groups.length} look similar to ones you already have.`} Choose which to keep, you can keep more than one.</p>
+  ${r.groups.length > 1 ? `<div class="row" style="margin-bottom:16px"><button class="ghost" data-all="old">Keep all existing</button><button class="ghost" data-all="both">Keep everything</button></div>` : ''}
+  ${r.groups
+    .map(
+      (g, gi) =>
+        `<div class="card dupg">${g.items
+          .map(
+            (
+              it,
+              ii
+            ) => `<button class="dupi ${it.sel ? 'on' : ''}" data-g="${gi}" data-i="${ii}"><span class="rchk">${ic('check')}</span>
+    <span class="dcv">${im(it.o.cover) ? `<img loading="lazy" decoding="async" src="${esc(im(it.o.cover))}" alt="">` : ic(it.o.pod ? 'mic' : 'music')}</span>
+    <span class="dtx"><b>${esc(it.o.title)}</b><small>${esc([it.o.artist, it.o.album, it.o.year].filter(Boolean).join(' · '))}</small></span>
+    <span class="dtag">${it.isNew ? (man ? 'New' : 'From ' + esc(r.src)) : 'Already saved'}</span></button>`
+          )
+          .join('')}</div>`
+    )
+    .join('')}
+  <div class="row" style="margin-top:22px"><button class="btn" id="dsave">Save selection</button><button class="ghost" id="dcancel">${man ? 'Cancel' : 'Skip all similar'}</button></div>`;
+  M.querySelectorAll('.dupi').forEach(
+    b =>
+      (b.onclick = () => {
+        const it = r.groups[+b.dataset.g].items[+b.dataset.i];
+        it.sel = !it.sel;
+        b.classList.toggle('on', it.sel);
+      })
+  );
+  M.querySelectorAll('[data-all]').forEach(
+    b =>
+      (b.onclick = () => {
+        r.groups.forEach(g => g.items.forEach(it => (it.sel = b.dataset.all === 'both' || !it.isNew)));
+        pDup();
+      })
+  );
+  $('#dcancel').onclick = () => {
+    dupRev = null;
+    const pn = man ? 0 : importPlaylists(r);
+    toast(man ? 'Not added' : `${r.fresh.length} songs added${plMsg(pn)}, similar ones skipped`);
+    render();
+    coverQueue();
+  };
+  $('#dsave').onclick = () => {
+    if (r.groups.some(g => !g.items.some(it => it.sel))) return toast('Pick at least one in each group');
+    let add = 0,
+      del = 0;
+    r.groups.forEach(g =>
+      g.items.forEach(it => {
+        if (it.isNew && it.sel) {
+          S.songs.push(it.o);
+          add++;
+        }
+        if (!it.isNew && !it.sel) {
+          S.songs = S.songs.filter(x => x !== it.o);
+          S.playlists.forEach(p => (p.songs = p.songs.filter(id => id !== it.o.id)));
+          del++;
+        }
+      })
+    );
+    save();
+    dupRev = null;
+    const pn = man ? 0 : importPlaylists(r);
+    toast(
+      man
+        ? add
+          ? 'Saved'
+          : 'Kept the existing one'
+        : `${r.fresh.length + add} songs added${plMsg(pn)}${del ? `, ${del} existing replaced` : ''}`
+    );
+    render();
+    coverQueue();
+  };
+}
+// cover lagu hasil import: diambil dari iTunes satu per satu (batas iTunes sekitar 20 request per menit), disimpen sebagai link biar gak menuhin storage
+let cvRun = false;
+// ambil cover 3 sekaligus; jeda mulai 0,4 dtk, kalau iTunes nolak jedanya dilipatgandain (maks 30 dtk), kalau lancar pelan-pelan dicepetin lagi
+async function coverQueue() {
+  if (cvRun) return;
+  cvRun = true;
+  let gap = 400,
+    lastR = 0;
+  const busy = new Set(),
+    sleep = ms => new Promise(r => setTimeout(r, ms));
+  const paint = () => {
+    const el = $('#cvstat');
+    if (el) el.textContent = cvStat();
+    if (Date.now() - lastR < 1500) return;
+    lastR = Date.now();
+    save();
+    if (
+      S.page === 'songs' &&
+      !document.querySelector('.modal') &&
+      !srch.open.songs &&
+      !document.activeElement?.matches('input,textarea')
+    ) {
+      const y = M.scrollTop;
+      render();
+      M.scrollTop = y;
+    }
+  };
+  const worker = async () => {
+    while (net()) {
+      const it = S.songs.find(x => !x.cover && !x.cvTried && !x.pod && x.src === 'import' && !busy.has(x));
+      if (!it) break;
+      busy.add(it);
+      try {
+        const r = await fetch(
+          `https://itunes.apple.com/search?media=music&entity=song&limit=1&country=ID&term=${encodeURIComponent(it.title + ' ' + it.artist)}`
+        );
+        if (!r.ok) throw 0;
+        const d = await r.json();
+        const x = (d.results || [])[0];
+        if (x && x.artworkUrl100) {
+          it.cover = x.artworkUrl100.replace('100x100bb', '300x300bb');
+          if (!it.appleUrl) it.appleUrl = x.trackViewUrl || '';
+        } else it.cvTried = 1;
+        gap = Math.max(400, gap * 0.9);
+        paint();
+      } catch (_) {
+        gap = Math.min(30000, gap * 2);
+      } finally {
+        busy.delete(it);
+      }
+      await sleep(gap);
+    }
+  };
+  try {
+    await Promise.all([worker(), worker(), worker()]);
+  } finally {
+    save();
+    paint();
+    cvRun = false;
+  }
+}
+// poster film/series yang ilang (misal abis hapus data situs) diambil ulang otomatis: TMDB kalau ada key, kalau gak ada pakai iTunes (gratis tanpa key)
+let pvRun = false;
+async function posterQueue() {
+  if (pvRun || !net()) return;
+  pvRun = true;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  try {
+    for (const c of ['movies', 'series'])
+      for (const it of S[c] || []) {
+        if (!net()) break;
+        if (im(it.cover) || it.pvTried === it.title) continue;
+        let url = '';
+        const q = encodeURIComponent(it.title),
+          y = String(it.year || '').slice(0, 4);
+        try {
+          if (S.tmdb) {
+            const d = await (
+              await fetch(
+                `https://api.themoviedb.org/3/search/${c === 'movies' ? 'movie' : 'tv'}?api_key=${encodeURIComponent(S.tmdb)}&query=${q}${y ? `&${c === 'movies' ? 'year' : 'first_air_date_year'}=${y}` : ''}`
+              )
+            ).json();
+            const x = (d.results || []).find(r => r.poster_path);
+            if (x) url = `https://image.tmdb.org/t/p/w342${x.poster_path}`;
+          }
+          if (!url) {
+            const d = await (
+              await fetch(
+                `https://itunes.apple.com/search?media=${c === 'movies' ? 'movie&entity=movie' : 'tvShow&entity=tvSeason'}&limit=5&country=US&term=${q}`
+              )
+            ).json();
+            const rs = d.results || [],
+              x = rs.find(r => y && String(r.releaseDate || '').startsWith(y)) || rs[0];
+            if (x?.artworkUrl100) url = x.artworkUrl100.replace('100x100bb', '400x600bb');
+          }
+          if (url) {
+            it.cover = await shrink(await (await fetch(url)).blob());
+            save();
+            if (S.page === c && !document.querySelector('.modal')) {
+              const y2 = M.scrollTop;
+              render();
+              M.scrollTop = y2;
+            }
+          } else {
+            it.pvTried = it.title;
+            save();
+          }
+        } catch (_) {}
+        await sleep(700);
+      }
+  } finally {
+    pvRun = false;
+  }
+}
+function cvStat() {
+  const im = S.songs.filter(x => x.src === 'import'),
+    left = im.filter(x => !x.cover && !x.cvTried).length;
+  return im.length
+    ? left
+      ? `Covers: ${im.length - left} of ${im.length} songs, the rest are fetched slowly while Persona is open.`
+      : `Covers: all ${im.length} imported songs checked.`
+    : '';
+}
+function importMenu() {
+  const st = cvStat();
+  const md = modal(`<h1>Import songs</h1><p style="font-size:15px">Bring in all your saved songs at once.</p>
+    <div class="pdrop" id="idrop" style="margin-top:16px">${ic('imp')}<b>Drop export files here</b><span>.xml from Apple Music or .csv from Spotify (Exportify). The type is detected automatically.</span></div>
+    <div class="row" style="margin-top:14px"><button class="ghost" data-k="apple">From Apple Music</button><button class="ghost" data-k="spotify">From Spotify</button></div>
+    ${st ? `<div class="muted" id="cvstat" style="margin-top:12px">${st}</div>` : ''}`);
+  md.querySelectorAll('[data-k]').forEach(
+    b =>
+      (b.onclick = () => {
+        md.remove();
+        importDlg(b.dataset.k);
+      })
+  );
+  const dz = md.querySelector('#idrop'),
+    fi = Object.assign(document.createElement('input'), { type: 'file', multiple: true, accept: '.xml,.csv' });
+  dz.onclick = () => fi.click();
+  fi.onchange = () => {
+    md.remove();
+    importFiles(fi.files);
+  };
+  md.addEventListener('dragover', e => {
+    e.preventDefault();
+    dz.classList.add('over');
+  });
+  dz.ondragleave = () => dz.classList.remove('over');
+  md.addEventListener('drop', e => {
+    e.preventDefault();
+    md.remove();
+    importFiles(e.dataTransfer.files);
+  });
+}
+// file .xml = Apple Music, .csv = Spotify; boleh dicampur
+async function importFiles(fl) {
+  let all = [],
+    srcs = new Set(),
+    bad = 0;
+  all.playlists = [];
+  for (const f of fl) {
+    const t = await f.text();
+    try {
+      if (/\.xml$/i.test(f.name)) {
+        const r = parseAppleXML(t);
+        all.push(...r);
+        all.playlists.push(...r.playlists);
+        srcs.add('Apple Music');
+      } else if (/\.csv$/i.test(f.name)) {
+        all.push(...parseSpotifyCSV(t));
+        srcs.add('Spotify');
+      } else bad++;
+    } catch (_) {
+      bad++;
+    }
+  }
+  if (bad) toast(`${bad} files not recognized, skipped`);
+  if (!all.length) return;
+  finishImport(importSongs(all, [...srcs].join(' and ')));
+}
+function importDlg(kind) {
+  const ap = kind === 'apple';
+  const md = modal(`<h1>Import from ${ap ? 'Apple Music' : 'Spotify'}</h1>
+    <p style="font-size:15px;line-height:1.6">${
+      ap
+        ? 'On a Mac, open the <b>Music</b> app, choose <b>File</b>, <b>Library</b>, <b>Export Library...</b>, save the file, then pick that <b>.xml</b> file here. Your playlists come along into the Playlist tab.'
+        : 'Open <b>exportify.net</b>, log in with Spotify, and export <b>Liked Songs</b> or any playlist. You get a <b>.csv</b> file, pick it here (several files at once is fine).'
+    }</p>
+    <div class="muted" style="margin-top:8px">Songs you already have won’t be duplicated. Covers are fetched automatically afterwards.</div>
+    <div class="row" style="margin-top:20px"><button class="btn" data-pick>Choose file</button><button class="ghost" data-x>Cancel</button></div><input type="file" hidden data-f accept="${ap ? '.xml' : '.csv'}" ${ap ? '' : 'multiple'}>`);
+  const f = md.querySelector('[data-f]');
+  md.querySelector('[data-x]').onclick = () => md.remove();
+  md.querySelector('[data-pick]').onclick = () => f.click();
+  f.onchange = async () => {
+    let all = [];
+    try {
+      for (const file of f.files) {
+        const t = await file.text();
+        all = all.concat(ap ? parseAppleXML(t) : parseSpotifyCSV(t));
+      }
+    } catch (_) {
+      return toast(ap ? 'This isn’t a Library export from the Music app' : 'Unknown CSV format');
+    }
+    md.remove();
+    finishImport(importSongs(all, ap ? 'Apple Music' : 'Spotify'));
+  };
+}
+function songPlay(it) {
+  if (!net()) return toast(offMsg());
+  const q = encodeURIComponent([it.title, it.artist].filter(Boolean).join(' '));
+  // Spotify dan Apple Music dibuka langsung lewat skema app-nya (spotify:, music://), gak lewat website dulu
+  const app = (k, u) =>
+    k === 'spotify'
+      ? u.match(/open\.spotify\.com\/(track|album|artist|playlist|episode|show)\/([A-Za-z0-9]+)/)
+        ? `spotify:${RegExp.$1}:${RegExp.$2}`
+        : 'spotify:search:' + q
+      : k === 'apple'
+        ? u.replace(/^https:\/\//, 'music://')
+        : null;
+  const open = k => {
+    const u = MUSIC[k][1](q, it),
+      a = app(k, u);
+    if (a) location.href = a;
+    else window.open(u, '_blank', 'noopener');
+  };
+  if (MUSIC[S.musicApp]) return open(S.musicApp);
+  const md = modal(
+    `<h1>Play on</h1><div class="row">${Object.entries(MUSIC)
+      .map(([k, [n]]) => `<button class="ghost" data-m="${k}">${n}</button>`)
+      .join('')}</div><div class="muted" style="margin-top:12px">You can set a default app in Settings.</div>`
+  );
+  md.querySelectorAll('[data-m]').forEach(
+    b =>
+      (b.onclick = () => {
+        md.remove();
+        open(b.dataset.m);
+      })
+  );
+}
+const WATCH = {
+  netflix: ['Netflix', [8]],
+  prime: ['Prime Video', [9, 119]],
+  hotstar: ['Disney+ Hotstar', [122, 337]],
+  vidio: ['Vidio', [1820]],
+  appletv: ['Apple TV', [2, 350]],
+  youtube: ['YouTube', [192]],
+  gplay: ['Google Play', [3]]
+};
+async function legalPlay(k, it, btn) {
+  if (!net()) return toast(offMsg());
+  if (!S.tmdb) return toast('Add your TMDB API key in Settings first');
+  const key = k + it.tmdbId;
+  let d = provCache[key];
+  if (!(key in provCache)) {
+    btn.disabled = true;
+    try {
+      d = provCache[key] =
+        (await tmdb(`/${k === 'movies' ? 'movie' : 'tv'}/${it.tmdbId}/watch/providers`, {})).results?.ID || null;
+    } catch (_) {
+      btn.disabled = false;
+      return toast('Couldn’t reach TMDB');
+    }
+    btn.disabled = false;
+  }
+  const seen = new Set(),
+    list = [];
+  [
+    ['flatrate', 'Subscription'],
+    ['free', 'Free'],
+    ['ads', 'Free'],
+    ['rent', 'Rent'],
+    ['buy', 'Buy']
+  ].forEach(([t, l]) =>
+    (d?.[t] || []).forEach(p => {
+      if (!seen.has(p.provider_id)) {
+        seen.add(p.provider_id);
+        list.push({ ...p, kind: l });
+      }
+    })
+  );
+  if (!list.length) return toast('Not available on legal streaming services in Indonesia yet');
+  const url = p => (PROV[p.provider_id] ? PROV[p.provider_id] + encodeURIComponent(it.title) : d.link);
+  if (list.length === 1) return window.open(url(list[0]), '_blank', 'noopener');
+  const fav = WATCH[S.watchApp] && list.find(p => WATCH[S.watchApp][1].includes(p.provider_id));
+  if (fav) return window.open(url(fav), '_blank', 'noopener');
+  const md =
+    modal(`<h1>Watch on</h1><div class="plist">${list.map((p, i) => `<a class="pv" href="${esc(url(p))}" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w92${p.logo_path}" alt=""><span><b>${esc(p.provider_name)}</b><small>${p.kind}</small></span></a>`).join('')}</div>
+    <div class="muted" style="margin-top:12px;font-size:13px">Data from TMDB and JustWatch.</div>`);
+  md.querySelectorAll('a').forEach(a => a.addEventListener('click', () => md.remove()));
+}
+// latar sidebar: trailer (atau poster) di-blur, cuma selama detail kebuka
+function wbgOff() {
+  document.querySelector('.wsbg')?.remove();
+  const was = document.body.classList.contains('wforce');
+  document.body.classList.remove('wbg-on', 'wbg-dark', 'wbg-light', 'wforce');
+  if (was) applyTheme();
+}
+// pilih teks terang/gelap di sidebar sesuai terang-gelapnya latar (dari poster); default gelap + teks terang
+// detail Movies/Series selalu mode gelap, apa pun tema user
+function wbgTone() {
+  document.body.classList.add('wbg-dark');
+}
+function wbgOn(yt, cover) {
+  wbgOff();
+  if (!yt && !cover) return;
+  const d = document.createElement('div');
+  d.className = 'wsbg';
+  // cuma poster blur, gak pakai player YouTube kedua biar hemat memori
+  const bg = cover || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : '');
+  d.innerHTML = '<div class="wmir">' + (bg ? `<img decoding="async" src="${bg}" alt="">` : '') + '<b></b></div><i></i>';
+  document.body.append(d);
+  document.body.classList.add('wbg-on');
+  wbgTone(cover);
+  requestAnimationFrame(() => {
+    wbgFit();
+    d.classList.add('on');
+  });
+}
+// cermin: ukuran & posisi sama persis kayak banner, lalu di-flip dari pinggir kiri banner
+function wbgFit() {
+  const d = document.querySelector('.wsbg'),
+    b = M.querySelector('.wbanner');
+  if (!d || !b) return;
+  const r = b.getBoundingClientRect(),
+    w = d.querySelector('.wmir');
+  w.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+}
+addEventListener('resize', wbgFit);
+{
+  const a = document.querySelector('aside'),
+    h = document.querySelector('.shead');
+  if (a && h) a.addEventListener('scroll', () => h.classList.toggle('scrolled', a.scrollTop > 2), { passive: true });
+}
+addEventListener('scroll', wbgFit, { passive: true });
+M.addEventListener('scroll', wbgFit, { passive: true });
+function watchDetail(k, it) {
+  const yt = ytId(it.trailer),
+    on = net();
+  const meta = [it.year, it.watched && 'Watched ' + fmt(it.watched)].filter(Boolean).map(esc).join(' · ');
+  M.innerHTML = `<div class="wpage"><div class="wbanner">${im(it.cover) ? `<img class="wbg" decoding="async" src="${im(it.cover)}" alt="">` : ''}
+      ${yt && on ? `<iframe id="wyt" src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt}&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1" allow="autoplay;encrypted-media" tabindex="-1"></iframe>` : ''}
+      <div class="wshade"></div>
+      ${yt && on ? `<button class="wmute" id="wmute" title="${S.trailerSound ? 'Mute' : 'Unmute'}">${ic(S.trailerSound ? 'vol' : 'mute')}</button>` : ''}
+      <button class="wclose" data-x title="Close">${ic('x')}</button>
+      <h1 class="wtitle">${im(it.logo) ? `<img class="wlogo" src="${im(it.logo)}" alt="${esc(it.title)}">` : esc(it.title)}</h1></div>
+    <div class="wbody">
+      <div class="wcols"><div>
+      <div class="wmeta">${meta ? `<span>${meta}</span>` : ''}<span id="wextra"></span></div>
+      <div class="wrate">${it.tmdbRating != null ? `<span class="wtm">TMDB ${ic('star', 'fill')} ${(+it.tmdbRating).toFixed(1)}<small>/10${it.tmdbVotes ? ` · ${it.tmdbVotes} vote` : ''}</small></span>` : ''}${it.rating ? `<span class="wmine">Your rating ${stars(it.rating)}</span>` : ''}</div>
+      <p class="wdesc" id="wdesc" title="${esc(it.note || '')}">${esc(it.note || '')}</p>
+      <div class="row" style="margin-top:18px">${it.tmdbId ? `<button class="btn live" data-play>${ic('play', 'fill')} Play</button>` : ''}${it.wl ? `<button class="btn" data-seen>${ic('check')} Mark as watched</button>` : ''}${it.wl ? '' : `<button class="icbtn" data-fv title="${it.fav ? 'Remove from favorites' : 'Favorite'}">${ic('star', it.fav ? 'fill' : '')}</button>`}${it.wl ? `<button class="icbtn" data-unsave title="Remove from Watchlist">${ic('unsave')}</button>` : `<button class="btn rnd" data-edit title="Edit">${ic('quick')}</button>`}</div>
+      </div><div class="wside" id="wside"></div></div>
+    </div></div>`;
+  M.scrollTop = 0;
+  scrollTo(0, 0);
+  const m = M.querySelector('.wpage');
+  wbgOn(yt && on ? yt : null, im(it.cover));
+  document.body.classList.add('wforce', 'wbg-dark');
+  document.documentElement.classList.add('dark');
+  {
+    const c = getComputedStyle(M);
+    m.style.margin = `-${c.paddingTop} -${c.paddingRight} 0 -${c.paddingLeft}`;
+    m.style.setProperty('--px', c.paddingLeft);
+  }
+  const close = () => {
+    if (m.__closing) return;
+    m.__closing = 1;
+    removeEventListener('keydown', ek);
+    m.removeEventListener('wheel', wh);
+    wbgOff();
+    morph(
+      M.querySelector('.wbanner'),
+      () => pMedia(k),
+      () => M.querySelector(`.mi[data-id="${it.id}"] .cover`)
+    );
+  };
+  const ek = e => {
+    if (e.key === 'Escape' && M.contains(m)) close();
+  };
+  addEventListener('keydown', ek);
+  m.querySelector('[data-x]').onclick = close;
+  M.__wclose = close;
+  // HP: tarik dari atas ke bawah buat nutup detail (kayak sheet iOS)
+  {
+    let st = null;
+    const ease = 'cubic-bezier(.65,0,.35,1)';
+    m.addEventListener(
+      'touchstart',
+      e => {
+        st = null;
+        if (!MOB.matches || e.touches.length > 1 || scrollY > 2 || e.target.closest('input,textarea,iframe,.wside'))
+          return;
+        const t = e.touches[0];
+        st = { x: t.clientX, y: t.clientY, on: false, dy: 0 };
+      },
+      { passive: true }
+    );
+    m.addEventListener(
+      'touchmove',
+      e => {
+        if (!st) return;
+        const t = e.touches[0],
+          dx = t.clientX - st.x,
+          dy = t.clientY - st.y;
+        if (!st.on) {
+          if (dy < 0 || (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8)) {
+            st = null;
+            return;
+          }
+          if (dy < 8) return;
+          st.on = true;
+        }
+        if (e.cancelable) e.preventDefault();
+        st.dy = dy;
+        const s = Math.max(0.9, 1 - dy / 3000);
+        m.style.transition = 'none';
+        m.style.transformOrigin = '50% 0';
+        m.style.transform = `translateY(${dy * 0.85}px) scale(${s})`;
+        m.style.borderRadius = Math.min(28, dy / 4) + 'px';
+        m.style.overflow = 'hidden';
+      },
+      { passive: false }
+    );
+    const end = () => {
+      if (!st) return;
+      const k = st;
+      st = null;
+      if (!k.on) return;
+      if (k.dy > 110) {
+        close();
+        return;
+      }
+      m.style.transition = `transform .28s ${ease},border-radius .28s ${ease}`;
+      m.style.transform = '';
+      m.style.borderRadius = '';
+      setTimeout(() => {
+        m.style.transition = '';
+        m.style.overflow = '';
+      }, 300);
+    };
+    m.addEventListener('touchend', end);
+    m.addEventListener('touchcancel', end);
+  }
+  // scroll (desktop) = tutup, sama kayak tombol X
+  const t0 = Date.now();
+  let acc = 0;
+  const wh = e => {
+    if (innerWidth <= 760) return;
+    e.preventDefault();
+    if (Date.now() - t0 < 700) return;
+    acc += Math.abs(e.deltaY) + Math.abs(e.deltaX);
+    if (acc > 60) close();
+  };
+  m.addEventListener('wheel', wh, { passive: false });
+  const f = m.querySelector('#wyt');
+  if (f) {
+    let muted = !S.trailerSound;
+    const b = m.querySelector('#wmute');
+    const cmd = fn => f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: fn, args: [] }), '*');
+    // Settings > Trailer sound cuma nentuin kondisi awal; tombol ini tetep bisa mute/unmute
+    // iPhone/iPad cuma ngizinin autoplay kalau videonya mute: mulai mute + paksa play, suara baru dinyalain abis user nyentuh layar
+    const touch = matchMedia('(hover:none)').matches;
+    f.onload = () => {
+      setTimeout(() => f.classList.add('on'), 3500);
+      [300, 1000, 2000, 3500].forEach(t =>
+        setTimeout(() => {
+          if (touch || muted) cmd('mute');
+          cmd('playVideo');
+        }, t)
+      );
+      if (!muted) {
+        if (touch)
+          addEventListener(
+            'pointerdown',
+            () => {
+              if (!muted && f.isConnected) {
+                cmd('unMute');
+                cmd('playVideo');
+              }
+            },
+            { once: true, capture: true }
+          );
+        else
+          [800, 1800, 3000].forEach(t =>
+            setTimeout(() => {
+              if (!muted) cmd('unMute');
+            }, t)
+          );
+      }
+    };
+    // hemat RAM: trailer dilepas otomatis abis 5 menit, poster tetep tampil
+    setTimeout(() => {
+      if (f.isConnected) {
+        f.src = 'about:blank';
+        f.remove();
+        b.remove();
+      }
+    }, 5 * 60e3);
+    b.onclick = () => {
+      muted = !muted;
+      cmd(muted ? 'mute' : 'unMute');
+      b.innerHTML = ic(muted ? 'mute' : 'vol');
+      b.title = muted ? 'Unmute' : 'Mute';
+    };
+  }
+  const fvClick = e => {
+    it.fav = !it.fav;
+    save();
+    const b = e.currentTarget;
+    b.innerHTML = ic('star', it.fav ? 'fill' : '');
+    b.title = it.fav ? 'Remove from favorites' : 'Favorite';
+  }; // update di tempat, trailer gak reload
+  m.querySelector('[data-fv]')?.addEventListener('click', fvClick);
+  m.querySelector('[data-play]')?.addEventListener('click', e => legalPlay(k, it, e.currentTarget));
+  // ambil daftar layanan dari awal, biar pas Play dipencet link-nya langsung kebuka (gak keblok popup blocker)
+  if (it.tmdbId && S.tmdb && net() && !(k + it.tmdbId in provCache))
+    tmdb(`/${k === 'movies' ? 'movie' : 'tv'}/${it.tmdbId}/watch/providers`, {})
+      .then(d => {
+        provCache[k + it.tmdbId] = d.results?.ID || null;
+      })
+      .catch(() => {});
+  m.querySelector('[data-seen]')?.addEventListener('click', () => {
+    it.wl = false;
+    if (!it.watched) it.watched = todayStr();
+    it.at = Date.now();
+    save();
+    toast('Moved to Watch History');
+    m.querySelector('[data-seen]')?.remove();
+    const mt = m.querySelector('.wmeta>span:first-child:not(#wextra)'),
+      txt = [it.year, 'Watched ' + fmt(it.watched)].filter(Boolean).join(' · ');
+    if (mt) mt.textContent = txt;
+    else m.querySelector('.wmeta')?.insertAdjacentHTML('afterbegin', `<span>${esc(txt)}</span>`);
+  });
+  m.querySelector('[data-edit]')?.addEventListener('click', () => form(k, it));
+  m.querySelector('[data-unsave]')?.addEventListener('click', () => {
+    S[k] = S[k].filter(x => x !== it);
+    if (it.fileId) fileDel(it.fileId);
+    save();
+    m.remove();
+    render();
+    toast('Removed from Watchlist');
+  });
+  m.querySelector('[data-seen]')?.addEventListener('click', () => {
+    const u = m.querySelector('[data-unsave]');
+    if (u)
+      u.outerHTML = `<button class="icbtn" data-fv title="Favorite">${ic('star')}</button><button class="btn rnd" data-edit title="Edit">${ic('quick')}</button>`;
+    m.querySelector('[data-fv]')?.addEventListener('click', fvClick);
+    m.querySelector('[data-edit]')?.addEventListener('click', () => form(k, it));
+  });
+  // info tambahan dari TMDB (genre, durasi, sinopsis) kalau online
+  // logo judul resmi dari TMDB (font khas tiap film), disimpen biar tetep ada pas offline
+  if (it.tmdbId && S.tmdb && on && it.logo == null)
+    tmdb(`/${k === 'movies' ? 'movie' : 'tv'}/${it.tmdbId}/images`, { include_image_language: 'en,id,null' })
+      .then(async d => {
+        const L = (d.logos || []).sort(
+          (a, b) =>
+            (b.iso_639_1 === 'en') - (a.iso_639_1 === 'en') ||
+            (b.iso_639_1 === 'id') - (a.iso_639_1 === 'id') ||
+            b.vote_average - a.vote_average
+        )[0];
+        if (!L) {
+          it.logo = '';
+          save();
+          return;
+        }
+        const bl = await (await fetch(`https://image.tmdb.org/t/p/w500${L.file_path}`)).blob();
+        it.logo = await new Promise(res => {
+          const fr = new FileReader();
+          fr.onload = () => res(fr.result);
+          fr.readAsDataURL(bl);
+        });
+        save();
+        const h = m.querySelector('.wtitle');
+        if (h && M.contains(m)) {
+          h.innerHTML = `<img class="wlogo" src="${im(it.logo)}" alt="${esc(it.title)}">`;
+          h.querySelector('img').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+        }
+      })
+      .catch(() => {});
+  if (it.tmdbId && S.tmdb && on)
+    tmdb(`/${k === 'movies' ? 'movie' : 'tv'}/${it.tmdbId}`, {
+      language: isID() ? 'id-ID' : 'en-US',
+      append_to_response: 'credits'
+    })
+      .then(d => {
+        const cast = (d.credits?.cast || [])
+            .slice(0, 5)
+            .map(x => x.name)
+            .join(', '),
+          dir =
+            (d.credits?.crew || [])
+              .filter(x => x.job === 'Director')
+              .map(x => x.name)
+              .join(', ') || (d.created_by || []).map(x => x.name).join(', ');
+        const sd = m.querySelector('#wside');
+        if (sd)
+          sd.innerHTML = [
+            ['Cast', cast],
+            [k === 'movies' ? 'Director' : 'Creator', dir],
+            ['Genre', (d.genres || []).map(x => x.name).join(', ')]
+          ]
+            .filter(x => x[1])
+            .map(([a, b]) => `<p><span>${a}:</span> ${esc(b)}</p>`)
+            .join('');
+        const g = (d.genres || []).map(x => x.name).join(', '),
+          rt = d.runtime
+            ? `${Math.floor(d.runtime / 60)}j ${d.runtime % 60}m`
+            : d.number_of_seasons
+              ? `${d.number_of_seasons} season`
+              : '';
+        const ex = m.querySelector('#wextra');
+        if (ex) ex.textContent = [rt, g].filter(Boolean).join(' · ');
+        const ds = m.querySelector('#wdesc');
+        if (ds && !it.note && d.overview) {
+          ds.textContent = d.overview;
+          ds.title = d.overview;
+        }
+      })
+      .catch(() => {});
+}
+// ---------- file PDF buku: disimpen di IndexedDB (localStorage kekecilan), dibuka sebagai blob ----------
+const fdb = () =>
+  new Promise((res, rej) => {
+    const r = indexedDB.open('diary-files', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('f');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+async function fileOp(mode, fn) {
+  const db = await fdb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('f', mode),
+      st = tx.objectStore('f'),
+      rq = fn(st);
+    tx.oncomplete = () => res(rq?.result);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+const filePut = (id, b) => fileOp('readwrite', st => st.put(b, id)),
+  fileGet = id => fileOp('readonly', st => st.get(id)),
+  fileDel = id => fileOp('readwrite', st => st.delete(id)).catch(() => {});
+// judul dari nama file: buang ekstensi, garis bawah, tag kayak (z-lib.org), [PDF], tahun, dsb
+function pdfTitle(n) {
+  return n
+    .replace(/\.pdf$/i, '')
+    .replace(/[\(\[][^\)\]]*[\)\]]/g, ' ')
+    .replace(/[_+]+/g, ' ')
+    .replace(/\b(ebook|e-book|pdf|z-lib|zlib|libgen|scan)\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+let pdfjsP = null;
+const pdfjs = () =>
+  (pdfjsP ||= import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').then(m => {
+    m.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+    return m;
+  }));
+// baca metadata (judul, penulis) + render halaman pertama jadi cover cadangan
+async function pdfInfo(file) {
+  try {
+    const lib = await pdfjs(),
+      doc = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+    const md = (await doc.getMetadata().catch(() => null))?.info || {},
+      pg = await doc.getPage(1),
+      vp0 = pg.getViewport({ scale: 1 }),
+      sc = 360 / vp0.width,
+      vp = pg.getViewport({ scale: sc });
+    const c = document.createElement('canvas');
+    c.width = vp.width;
+    c.height = vp.height;
+    await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    const r = {
+      title: (md.Title || '').trim(),
+      author: (md.Author || '').trim(),
+      pages: doc.numPages,
+      cover: c.toDataURL('image/jpeg', 0.8)
+    };
+    doc.destroy();
+    return r;
+  } catch (_) {
+    return {};
+  }
+}
+const tok = t =>
+  normT(t)
+    .split(' ')
+    .filter(w => w.length > 1);
+function titleMatch(a, b) {
+  const x = tok(a),
+    y = tok(b);
+  if (!x.length || !y.length) return false;
+  const hit = x.filter(w => y.includes(w)).length;
+  return hit / Math.min(x.length, y.length) >= 0.8 && hit / Math.max(x.length, y.length) >= 0.5;
+}
+async function importPDFs(files) {
+  go('books');
+  tab.books = 'watch';
+  let done = 0,
+    skip = 0,
+    ol = 0;
+  const tt = document.createElement('div');
+  tt.className = 'toast';
+  document.body.append(tt);
+  for (const f of files) {
+    tt.textContent = `Processing ${done + skip + 1} of ${files.length}: ${f.name}`;
+    const info = await pdfInfo(f),
+      guess =
+        info.title && info.title.length > 2 && !/^(untitled|microsoft word|document)/i.test(info.title)
+          ? info.title
+          : pdfTitle(f.name);
+    const o = {
+      id: uid(),
+      at: Date.now(),
+      fav: false,
+      wl: true,
+      title: guess,
+      author: info.author || '',
+      year: '',
+      rating: 0,
+      note: '',
+      fileName: f.name
+    };
+    if (info.pages) o.pages = info.pages;
+    // validasi ke Open Library: cuma dipake kalau judulnya beneran cocok
+    if (net())
+      try {
+        const res = await gbooks([guess, o.author].filter(Boolean).join(' '));
+        const x = res.find(r => titleMatch(r.title, guess) || titleMatch(r.title, pdfTitle(f.name)));
+        if (x) {
+          o.title = x.title;
+          o.author = x.author || o.author;
+          o.year = x.year || '';
+          o.olKey = x.id;
+          o.ebook = x.ebook;
+          if (x.rating) o.gbRating = x.rating;
+          if (x.pages && !o.pages) o.pages = x.pages;
+          const ds = await olDesc(x.id).catch(() => '');
+          if (ds) o.note = ds;
+          if (x.img) {
+            const c = await Promise.race([gbCover(x.img), new Promise(r => setTimeout(() => r(''), 15000))]);
+            if (c) o.cover = c;
+          }
+          ol++;
+        }
+      } catch (_) {}
+    if (!o.cover && info.cover) o.cover = info.cover;
+    if (
+      S.books.some(
+        b => normT(b.title) === normT(o.title) && (!b.author || !o.author || normA(b.author) === normA(o.author))
+      )
+    ) {
+      skip++;
+      continue;
+    }
+    S.books.push(o);
+    save();
+    done++;
+    if (S.page === 'books' && !document.querySelector('.modal')) render();
+  }
+  tt.remove();
+  toast(
+    `${done} books added to To Be Read${ol ? `, ${ol} matched on Open Library` : ''}${skip ? `, ${skip} already there so skipped` : ''}`
+  );
+  render();
+}
+async function openBookFile(it) {
+  const w = window.open('', '_blank');
+  try {
+    const b = await fileGet(it.fileId);
+    if (!b) throw 0;
+    const u = URL.createObjectURL(b);
+    if (w) w.location = u;
+    else window.open(u, '_blank');
+    setTimeout(() => URL.revokeObjectURL(u), 6e4);
+  } catch (_) {
+    w?.close();
+    toast('The PDF file isn’t on this device');
+  }
+}
+const bookPath = it =>
+  it.path || (it.fileName && S.bookDir ? S.bookDir.replace(/[\/\\]+$/, '') + '/' + it.fileName : '');
+function openBook(p) {
+  navigator.clipboard?.writeText(p).catch(() => {});
+  if (window.diaryNative?.openPath) return window.diaryNative.openPath(p); // kalau nanti dibungkus Electron/Tauri
+  const url = /^[a-z]+:\/\//i.test(p) ? p : 'file://' + encodeURI(p.startsWith('/') ? p : '/' + p.replace(/\\/g, '/'));
+  window.open(url, '_blank');
+  toast('Path copied. If it doesn’t open, press Cmd+Shift+G in Finder and paste');
+}
+
+/* ---------- sholat ---------- */
+const CITIES = [
+  ['Jakarta', -6.2088, 106.8456],
+  ['Bogor', -6.595, 106.8166],
+  ['Depok', -6.4025, 106.7942],
+  ['Tangerang', -6.1783, 106.6319],
+  ['Bekasi', -6.2383, 106.9756],
+  ['Bandung', -6.9175, 107.6191],
+  ['Cirebon', -6.732, 108.5523],
+  ['Semarang', -6.9667, 110.4167],
+  ['Solo', -7.5755, 110.8243],
+  ['Yogyakarta', -7.7956, 110.3695],
+  ['Surabaya', -7.2575, 112.7521],
+  ['Malang', -7.9666, 112.6326],
+  ['Serang', -6.12, 106.1503],
+  ['Denpasar', -8.6705, 115.2126],
+  ['Mataram', -8.5833, 116.1167],
+  ['Kupang', -10.1772, 123.607],
+  ['Medan', 3.5952, 98.6722],
+  ['Banda Aceh', 5.5483, 95.3238],
+  ['Padang', -0.9471, 100.4172],
+  ['Pekanbaru', 0.5071, 101.4478],
+  ['Batam', 1.0456, 104.0305],
+  ['Jambi', -1.6101, 103.6131],
+  ['Palembang', -2.9761, 104.7754],
+  ['Bengkulu', -3.8004, 102.2655],
+  ['Bandar Lampung', -5.45, 105.2667],
+  ['Pangkal Pinang', -2.1291, 106.109],
+  ['Pontianak', -0.0263, 109.3425],
+  ['Palangka Raya', -2.2161, 113.9135],
+  ['Banjarmasin', -3.3194, 114.5908],
+  ['Balikpapan', -1.2379, 116.8529],
+  ['Samarinda', -0.5022, 117.1536],
+  ['Makassar', -5.1477, 119.4327],
+  ['Palu', -0.8917, 119.8707],
+  ['Kendari', -3.9985, 122.513],
+  ['Manado', 1.4748, 124.8421],
+  ['Gorontalo', 0.5435, 123.0568],
+  ['Ambon', -3.6954, 128.1814],
+  ['Ternate', 0.79, 127.38],
+  ['Jayapura', -2.5337, 140.7181],
+  ['Sorong', -0.8762, 131.2558]
+];
+const PRAYERS = [
+  ['subuh', 'Subuh', 'dawn'],
+  ['dzuhur', 'Dzuhur', 'noon'],
+  ['ashar', 'Ashar', 'asr'],
+  ['maghrib', 'Maghrib', 'dusk'],
+  ['isya', 'Isya', 'night']
+];
+// Metode Kemenag RI: Subuh 20°, Isya 18°, Ashar Syafi'i, ihtiyat +2 menit
+function prayerTimes(date, lat, lng) {
+  const rad = Math.PI / 180,
+    deg = 180 / Math.PI,
+    y = date.getFullYear(),
+    m = date.getMonth() + 1,
+    d = date.getDate();
+  const tz = -new Date(y, m - 1, d, 12).getTimezoneOffset() / 60;
+  const A = Math.floor((14 - m) / 12),
+    Y = y + 4800 - A,
+    Mo = m + 12 * A - 3;
+  const jd =
+    d +
+    Math.floor((153 * Mo + 2) / 5) +
+    365 * Y +
+    Math.floor(Y / 4) -
+    Math.floor(Y / 100) +
+    Math.floor(Y / 400) -
+    32045 -
+    lng / 360;
+  const D = jd - 2451545,
+    g = (357.529 + 0.98560028 * D) * rad,
+    q = 280.459 + 0.98564736 * D;
+  const L = (q + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad,
+    e = (23.439 - 0.00000036 * D) * rad;
+  const RA = (Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)) * deg) / 15,
+    dec = Math.asin(Math.sin(e) * Math.sin(L));
+  const eqt = q / 15 - (((RA % 24) + 24) % 24),
+    eq = ((((eqt + 12) % 24) + 24) % 24) - 12;
+  const noon = 12 + tz - lng / 15 - eq,
+    la = lat * rad;
+  const T = a =>
+    (Math.acos((Math.sin(a * rad) - Math.sin(dec) * Math.sin(la)) / (Math.cos(dec) * Math.cos(la))) * deg) / 15;
+  const asrAlt = Math.atan(1 / (1 + Math.tan(Math.abs(la - dec)))) * deg;
+  const h = {
+    subuh: noon - T(-20),
+    terbit: noon - T(-0.833),
+    dzuhur: noon,
+    ashar: noon + T(asrAlt),
+    maghrib: noon + T(-0.833),
+    isya: noon + T(-18)
+  };
+  const out = {};
+  for (const k in h) {
+    const add = k === 'terbit' ? -2 : 2;
+    const mins = Math.ceil(h[k] * 60) + add;
+    out[k] = new Date(y, m - 1, d, 0, mins);
+  }
+  out.imsak = new Date(out.subuh - 10 * 6e4);
+  return out;
+}
+const hm = t => t.toLocaleTimeString(LOC(), { hour: '2-digit', minute: '2-digit', hour12: false }).replace('.', ':');
+const dkey = d => {
+  const x = new Date(d - d.getTimezoneOffset() * 6e4);
+  return x.toISOString().slice(0, 10);
+};
+let sholatTimer = null;
+function sholatCfg() {
+  if (!S.sholat) S.sholat = { city: 'Jakarta', lat: -6.2088, lng: 106.8456, log: {} };
+  const c = S.sholat;
+  if (c.mqId === undefined) {
+    c.mqId = '58a2fc6ed39fd083f55d4182bf88826d';
+    c.mqName = 'KOTA JAKARTA';
+  }
+  c.mq = c.mq || {};
+  return c;
+}
+// Jadwal resmi Kemenag dari MyQuran API, disimpen per bulan. Kalau belum ada, pakai hitungan offline.
+const MQ = 'https://api.myquran.com/v3/sholat/';
+const ymOf = d => dkey(d).slice(0, 7);
+function getTimes(d) {
+  const c = sholatCfg(),
+    day = c.mqId && c.mq[c.mqId + '|' + ymOf(d)]?.days?.[dkey(d)];
+  if (day) {
+    const [y, m, dd] = dkey(d).split('-').map(Number),
+      o = { src: 'kemenag' };
+    ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'].forEach(k => {
+      const [h, mi] = day[k].split(':').map(Number);
+      o[k] = new Date(y, m - 1, dd, h, mi);
+    });
+    return o;
+  }
+  return Object.assign(prayerTimes(d, c.lat, c.lng), { src: 'hitung' });
+}
+let mqBusy = false;
+async function syncSholat() {
+  const c = sholatCfg();
+  if (!c.mqId || mqBusy || !net()) return;
+  const now = new Date(),
+    months = [ymOf(now)];
+  if (now.getDate() >= 25) {
+    const n = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    months.push(ymOf(n));
+  }
+  const need = months.filter(m => {
+    const e = c.mq[c.mqId + '|' + m];
+    return !e || Date.now() - e.at > 3 * 864e5;
+  });
+  if (!need.length) return;
+  mqBusy = true;
+  let changed = false;
+  for (const m of need) {
+    try {
+      const j = await (await fetch(MQ + 'jadwal/' + c.mqId + '/' + m)).json();
+      if (j.status && j.data?.jadwal) {
+        c.mq[c.mqId + '|' + m] = { at: Date.now(), days: j.data.jadwal };
+        changed = true;
+      }
+    } catch (_) {}
+  }
+  mqBusy = false;
+  if (changed) {
+    for (const k in c.mq) {
+      const [id, m] = k.split('|');
+      if (id !== c.mqId || m < ymOf(new Date(now.getFullYear(), now.getMonth() - 1, 1))) delete c.mq[k];
+    }
+    save();
+    if (S.page === 'sholat') pSholat();
+  }
+}
+function pickCity(after) {
+  const c = sholatCfg(),
+    done = () => (after ? after() : pSholat());
+  const md =
+    modal(`<h1>Choose city</h1><input id="cq" placeholder="Type a city or regency, e.g. Bogor"><div id="cres" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:16px"><button class="ghost" data-geo>${ic('pin')} Use my location (offline)</button><button class="ghost" data-x>Cancel</button></div>`);
+  const res = md.querySelector('#cres'),
+    q = md.querySelector('#cq');
+  q.focus();
+  md.querySelector('[data-x]').onclick = () => md.remove();
+  const list = items =>
+    (res.innerHTML =
+      items
+        .map(
+          ([id, n, lat, lng]) =>
+            `<div class="task" style="cursor:pointer" data-id="${id || ''}" data-n="${esc(n)}" ${lat != null ? `data-lat="${lat}" data-lng="${lng}"` : ''}><span class="tt">${esc(n)}</span><span class="muted" style="margin-left:auto">${id ? 'Kemenag' : 'Offline'}</span></div>`
+        )
+        .join('') || '<div class="empty" style="padding:10px 0">No results.</div>');
+  const offline = t =>
+    list(CITIES.filter(x => x[0].toLowerCase().includes(t.toLowerCase())).map(x => [null, x[0], x[1], x[2]]));
+  let tm;
+  q.oninput = () => {
+    clearTimeout(tm);
+    const t = q.value.trim();
+    if (t.length < 3) return (res.innerHTML = '');
+    if (!net()) return offline(t);
+    tm = setTimeout(async () => {
+      try {
+        const j = await (await fetch(MQ + 'kabkota/cari/' + encodeURIComponent(t))).json();
+        list((j.data || []).map(x => [x.id, x.lokasi]));
+      } catch (_) {
+        offline(t);
+      }
+    }, 350);
+  };
+  res.onclick = e => {
+    const el = e.target.closest('[data-n]');
+    if (!el) return;
+    const n = el.dataset.n;
+    if (el.dataset.id) {
+      c.mqId = el.dataset.id;
+      c.mqName = n;
+      const base = n.replace(/^(KOTA|KAB\.)\s+/, '').toLowerCase(),
+        f = CITIES.find(x => x[0].toLowerCase() === base);
+      if (f) {
+        c.lat = f[1];
+        c.lng = f[2];
+      }
+      c.city = f ? f[0] : c.city;
+    } else {
+      c.mqId = '';
+      c.mqName = '';
+      c.city = n;
+      c.lat = +el.dataset.lat;
+      c.lng = +el.dataset.lng;
+    }
+    save();
+    md.remove();
+    done();
+    syncSholat();
+  };
+  md.querySelector('[data-geo]').onclick = () => {
+    if (!navigator.geolocation) return toast('Location isn’t supported on this device');
+    navigator.geolocation.getCurrentPosition(
+      p => {
+        c.mqId = '';
+        c.mqName = '';
+        c.city = 'My location';
+        c.lat = p.coords.latitude;
+        c.lng = p.coords.longitude;
+        save();
+        md.remove();
+        done();
+        toast('Using times calculated from your location');
+      },
+      () => toast('Couldn’t get location')
+    );
+  };
+}
+let prayTab = 'sholat';
+function prayTabs(extra = '') {
+  return `<div class="row">${[
+    ['sholat', 'dawn', 'Sholat'],
+    ['dzikir', 'tasbih', 'Dzikir'],
+    ['puasa', 'moon', 'Puasa']
+  ]
+    .map(([v, i, l]) => `<button class="opt ${prayTab === v ? 'on' : ''}" data-pt="${v}">${ic(i)} ${l}</button>`)
+    .join('')}${extra}</div>`;
+}
+function prayWire() {
+  M.querySelectorAll('[data-pt]').forEach(
+    b =>
+      (b.onclick = () => {
+        prayTab = b.dataset.pt;
+        dzCur = null;
+        pSholat();
+      })
+  );
+}
+/* ---------- dzikir + counter tasbih ---------- */
+const DZ = [
+  [
+    'paket',
+    'Dzikir setelah sholat',
+    'سُبْحَانَ اللّٰهِ · اَلْحَمْدُ لِلّٰهِ · اَللّٰهُ أَكْبَرُ',
+    'Tasbih, tahmid, takbir masing-masing 33 kali, ditutup tahlil',
+    0
+  ],
+  ['tasbih', 'Subhanallah', 'سُبْحَانَ اللّٰهِ', 'Maha Suci Allah', 33],
+  ['tahmid', 'Alhamdulillah', 'اَلْحَمْدُ لِلّٰهِ', 'Segala puji bagi Allah', 33],
+  ['takbir', 'Allahu Akbar', 'اَللّٰهُ أَكْبَرُ', 'Allah Maha Besar', 33],
+  ['tahlil', 'La ilaha illallah', 'لَا إِلٰهَ إِلَّا اللّٰهُ', 'Tiada Tuhan selain Allah', 100],
+  ['istighfar', 'Astaghfirullah', 'أَسْتَغْفِرُ اللّٰهَ', 'Aku memohon ampun kepada Allah', 100],
+  [
+    'istighfar2',
+    "Astaghfirullahal 'azhim",
+    'أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ',
+    'Aku memohon ampun kepada Allah Yang Maha Agung',
+    100
+  ],
+  ['tasbihbihamdih', 'Subhanallahi wa bihamdihi', 'سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ', 'Maha Suci Allah dan segala puji bagi-Nya', 100],
+  ['tasbihazhim', "Subhanallahil 'azhim", 'سُبْحَانَ اللّٰهِ الْعَظِيْمِ', 'Maha Suci Allah Yang Maha Agung', 33],
+  [
+    'baqiyat',
+    'Subhanallah wal hamdulillah wa la ilaha illallah wallahu akbar',
+    'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ',
+    'Maha Suci Allah, segala puji bagi Allah, tiada Tuhan selain Allah, Allah Maha Besar',
+    33
+  ],
+  [
+    'hauqalah',
+    'La hawla wa la quwwata illa billah',
+    'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ',
+    'Tiada daya dan kekuatan kecuali dengan pertolongan Allah',
+    33
+  ],
+  [
+    'hasbunallah',
+    "Hasbunallah wa ni'mal wakil",
+    'حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ',
+    'Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung',
+    33
+  ],
+  [
+    'yunus',
+    'La ilaha illa anta subhanaka inni kuntu minazh zhalimin',
+    'لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِيْنَ',
+    'Tiada Tuhan selain Engkau, Maha Suci Engkau, sungguh aku termasuk orang yang zalim',
+    33
+  ],
+  [
+    'shalawat',
+    "Allahumma shalli 'ala sayyidina Muhammad",
+    'اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ',
+    'Ya Allah, limpahkan shalawat kepada junjungan kami Nabi Muhammad',
+    100
+  ],
+  ['bebas', 'Hitung bebas', '', 'Counter tanpa target, buat dzikir apa aja', 0]
+];
+const DZPAKET = [
+  ['tasbih', 33],
+  ['tahmid', 33],
+  ['takbir', 33],
+  ['tahlil_akhir', 1]
+];
+const DZEND = [
+  "La ilaha illallahu wahdahu la syarika lah, lahul mulku wa lahul hamdu wa huwa 'ala kulli syai'in qadir",
+  'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ',
+  'Tiada Tuhan selain Allah Yang Maha Esa, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Maha Kuasa atas segala sesuatu'
+];
+// dzikir buatan user disimpen di S.dzCustom, formatnya sama kayak DZ
+const dzAll = () => [...DZ.slice(0, -1), ...(S.dzCustom || []).map(x => [x.id, x.l, x.a, x.m, x.t]), DZ[DZ.length - 1]];
+function dzForm(c) {
+  const md = modal(`<h1>${c ? 'Edit dzikir' : 'Dzikir baru'}</h1>
+    <label>Bacaan (latin)</label><input name="l" value="${esc(c?.l || '')}" placeholder="Misal Ya Hayyu Ya Qayyum">
+    <label>Teks Arab (opsional)</label><input name="a" dir="rtl" lang="ar" value="${esc(c?.a || '')}" placeholder="يَا حَيُّ يَا قَيُّوْمُ">
+    <label>Arti (opsional)</label><input name="m" value="${esc(c?.m || '')}" placeholder="Wahai Yang Maha Hidup, wahai Yang Maha Berdiri Sendiri">
+    <label>Target</label><input name="t" type="number" min="0" inputmode="numeric" value="${c ? c.t : 33}"><div class="muted" style="margin-top:6px">Isi 0 kalau gak pake target.</div>
+    <div class="row" style="margin-top:20px"><button class="btn" data-s>Simpan</button><button class="ghost" data-x>Batal</button>${c ? `<button class="icbtn" data-d title="Hapus" style="margin-left:auto">${ic('trash')}</button>` : ''}</div>`);
+  const v = n => md.querySelector(`[name=${n}]`).value.trim();
+  md.querySelector('[name=l]').focus();
+  md.querySelector('[data-x]').onclick = () => md.remove();
+  md.querySelector('[data-s]').onclick = () => {
+    if (!v('l')) return md.querySelector('[name=l]').focus();
+    S.dzCustom = S.dzCustom || [];
+    const o = c || { id: 'c_' + uid() };
+    Object.assign(o, { l: v('l'), a: v('a'), m: v('m'), t: Math.max(0, parseInt(v('t')) || 0) });
+    if (!c) S.dzCustom.push(o);
+    save();
+    md.remove();
+    pSholat();
+    toast(c ? 'Dzikir diubah' : 'Dzikir ditambah');
+  };
+  md.querySelector('[data-d]')?.addEventListener('click', () => {
+    if (!confirm(`Hapus ${c.l}?`)) return;
+    S.dzCustom = S.dzCustom.filter(x => x !== c);
+    save();
+    md.remove();
+    dzCur = null;
+    pSholat();
+  });
+}
+let dzCur = null,
+  dzSaveT = 0,
+  dzDay = '',
+  dzTick = 0;
+// hitungan per dzikir per hari (zona waktu perangkat); ganti hari = mulai dari 0 lagi, hari sebelumnya jadi riwayat
+const dzGet = (id, d = todayStr()) => ((S.dzlog || {})[d] || {})[id] || 0;
+// counter = total hari ini dikurangi titik reset; riwayat selalu pake total, jadi "Ulang dari 0" gak ngurangin riwayat
+const dzCnt = () => Math.max(0, dzGet(dzCur) - dzGet('_b_' + dzCur));
+function dzSet(id, n) {
+  const d = todayStr();
+  S.dzlog = S.dzlog || {};
+  const l = (S.dzlog[d] = S.dzlog[d] || {});
+  l[id] = n;
+  const cut = dkey(new Date(Date.now() - 366 * 864e5));
+  for (const k in S.dzlog) if (k < cut) delete S.dzlog[k];
+  clearTimeout(dzSaveT);
+  dzSaveT = setTimeout(save, 600);
+}
+const DZCUM = DZPAKET.reduce((a, [, n]) => [...a, (a[a.length - 1] || 0) + n], []);
+// paket: total tap dipecah jadi bagian ke berapa + hitungan di bagian itu
+function dzPos(T) {
+  for (let i = 0; i < DZCUM.length; i++)
+    if (T <= DZCUM[i]) {
+      const prev = DZCUM[i - 1] || 0;
+      if (T === DZCUM[i] && i < DZCUM.length - 1 && T > 0) return { step: i, n: T - prev };
+      return { step: i, n: T - prev };
+    }
+  return { step: DZCUM.length - 1, n: DZPAKET[DZPAKET.length - 1][1] };
+}
+function pDzikir() {
+  if (dzCur) return dzCounter();
+  const tl = (S.dzlog || {})[todayStr()] || {};
+  M.innerHTML =
+    head('', 'Pray') +
+    prayTabs(
+      `<button class="btn rnd" id="dzadd" style="margin-left:auto" title="Tambah dzikir">${ic('plus')}</button>`
+    ) +
+    `<div class="dzlist">${dzAll()
+      .map(
+        ([id, l, a, m, t]) => `<button class="card dzi ${id.startsWith('c_') ? 'own' : ''}" data-dz="${id}">
+    ${a ? `<div class="dzar" dir="rtl" lang="ar">${a}</div>` : ''}<b>${esc(l)}</b><span class="muted">${esc(m)}</span>
+    <span class="dzmeta">${t ? t + 'x' : id === 'paket' ? '33 · 33 · 33 · 1' : 'Tanpa target'}${tl[id] ? ` · hari ini ${tl[id]}` : ''}</span></button>`
+      )
+      .join('')}</div>`;
+  prayWire();
+  $('#dzadd').onclick = () => dzForm();
+  M.querySelectorAll('[data-dz]').forEach(
+    b =>
+      (b.onclick = () =>
+        navPush(() => {
+          dzCur = b.dataset.dz;
+          pSholat();
+        }))
+  );
+}
+function dzCounter() {
+  dzDay = todayStr();
+  const d = dzAll().find(x => x[0] === dzCur),
+    pk = dzCur === 'paket',
+    T = dzCnt(),
+    pos = pk ? dzPos(T) : { step: 0, n: T },
+    st = pk ? DZPAKET[pos.step] : null;
+  const cur = pk
+      ? st[0] === 'tahlil_akhir'
+        ? ['', DZEND[0], DZEND[1], DZEND[2]]
+        : dzAll().find(x => x[0] === st[0])
+      : d,
+    target = pk ? st[1] : d[4],
+    dzN = pos.n,
+    total = pk ? DZCUM[DZCUM.length - 1] : target,
+    doneAll = pk && T >= total;
+  const hist = [...Array(366)]
+    .map((_, i) => {
+      const x = new Date();
+      x.setDate(x.getDate() - i);
+      return { x, k: dkey(x), n: dzGet(dzCur, dkey(x)) };
+    })
+    .filter(h => h.n);
+  M.innerHTML =
+    head('', 'Pray') +
+    prayTabs(
+      dzCur.startsWith('c_')
+        ? `<button class="btn rnd" id="dzedit" title="Edit dzikir" style="margin-left:auto">${ic('quick')}</button>`
+        : ''
+    )
+      .replace(
+        /(data-pt="dzikir">[^]*?<\/button>)/,
+        `$1<button class="opt on nopen" title="${esc(d?.[1] || '')}">${esc(d?.[1] || 'Dzikir')}</button>`
+      )
+      .replace('opt on" data-pt="dzikir"', 'opt" data-pt="dzikir"') +
+    `${pk ? `<div class="row" style="margin:-4px 0 14px"><span class="muted">Bagian ${pos.step + 1} dari ${DZPAKET.length}</span></div>` : ''}
+  <button class="card dztap ${target && dzN >= target ? 'full' : ''}" id="dztap">
+    ${cur[2] ? `<div class="dzar big" dir="rtl" lang="ar">${cur[2]}</div>` : ''}<b>${esc(cur[1])}</b><span class="muted">${esc(cur[3])}</span>
+    <div class="dzn">${dzN}</div><div class="dzt">${target ? (dzN >= target ? (doneAll ? 'Selesai, alhamdulillah' : pk ? 'Tap lagi buat lanjut ke bagian berikutnya' : 'Target tercapai, boleh lanjut') : 'dari ' + target) : 'Tap di mana aja buat ngitung'}</div>
+    ${target ? `<div class="dzbar"><i style="width:${Math.min(100, (dzN / target) * 100)}%"></i></div>` : ''}</button>
+  <div class="row" style="margin-top:14px"><button class="ghost" id="dzreset">Ulang dari 0</button><span class="muted">Bisa juga pake Spasi atau Enter. Ulang dari 0 cuma ngereset counter, riwayat hari ini tetep nambah. Counter mulai dari 0 lagi jam 00.00.</span></div>
+  <h2>Riwayat</h2>${hist.length ? '' : '<div class="muted">Belum ada riwayat buat dzikir ini.</div>'}<div class="card pzlist" ${hist.length ? '' : 'hidden'}>${hist
+    .map(
+      h => `<div class="pzr" ${h.k === dzDay ? 'data-today' : ''}><span style="flex:1"><b>${h.k === dzDay ? 'Hari ini' : h.x.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short' })}</b></span>
+    <span class="${total && h.n >= total ? 'dzok' : 'muted'}">${h.n ? `${h.n}${total ? ' / ' + total : ''} kali` : 'Belum'}</span>${total && h.n >= total ? ic('check') : ''}</div>`
+    )
+    .join('')}</div>`;
+  prayWire();
+  $('#dzedit')?.addEventListener('click', () => dzForm((S.dzCustom || []).find(x => x.id === dzCur)));
+  $('#dzreset').onclick = () => {
+    dzSet('_b_' + dzCur, dzGet(dzCur));
+    dzCounter();
+  };
+  $('#dztap').onclick = dzTap;
+  clearInterval(dzTick);
+  dzTick = setInterval(() => {
+    if (S.page !== 'sholat' || prayTab !== 'dzikir' || !dzCur) return clearInterval(dzTick);
+    if (todayStr() !== dzDay) dzCounter();
+  }, 30000);
+}
+function dzTap() {
+  if (todayStr() !== dzDay) return dzCounter();
+  const pk = dzCur === 'paket',
+    T = dzCnt(),
+    tot = dzGet(dzCur);
+  if (pk && T >= DZCUM[DZCUM.length - 1]) return;
+  dzSet(dzCur, tot + 1);
+  const target = pk ? DZPAKET[dzPos(T + 1).step][1] : dzAll().find(x => x[0] === dzCur)[4],
+    n = pk ? dzPos(T + 1).n : T + 1;
+  if (target && n === target) navigator.vibrate?.([60, 40, 60]);
+  else navigator.vibrate?.(12);
+  if ((pk && dzPos(T + 1).step !== dzPos(T).step) || (target && n === target)) return dzCounter();
+  const el = $('.dzn');
+  if (el) {
+    el.textContent = n;
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+  }
+  const b = $('.dzbar i');
+  if (b && target) b.style.width = Math.min(100, (n / target) * 100) + '%';
+  const hr = $('.pzlist .pzr[data-today] span:nth-child(2)');
+  if (!hr) return dzCounter();
+  hr.textContent = `${tot + 1}${(pk ? DZCUM[DZCUM.length - 1] : target) ? ' / ' + (pk ? DZCUM[DZCUM.length - 1] : target) : ''} kali`;
+}
+addEventListener('keydown', e => {
+  if (S.page !== 'sholat' || prayTab !== 'dzikir' || !dzCur || document.querySelector('.modal')) return;
+  if (e.target?.matches?.('input,textarea,select,button')) return;
+  if (e.key === ' ' || e.key === 'Enter') {
+    e.preventDefault();
+    dzTap();
+  }
+});
+/* ---------- puasa: jadwal dari kalender Hijriah (Umm al-Qura), catatan lancar / tidak sempurna ---------- */
+const HM = [
+  'Muharram',
+  'Safar',
+  'Rabiul Awal',
+  'Rabiul Akhir',
+  'Jumadil Awal',
+  'Jumadil Akhir',
+  'Rajab',
+  'Syaban',
+  'Ramadan',
+  'Syawal',
+  'Dzulqaidah',
+  'Dzulhijjah'
+];
+const hfmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {
+  day: 'numeric',
+  month: 'numeric',
+  year: 'numeric'
+});
+const hij = d => {
+  d = new Date(d.getTime() - (S.hijriAdj || 0) * 864e5);
+  const p = Object.fromEntries(hfmt.formatToParts(d).map(x => [x.type, x.value]));
+  return [parseInt(p.year), +p.month, +p.day];
+};
+function yearDays(Y) {
+  const out = [];
+  for (let d = new Date(Y, 0, 1); d.getFullYear() === Y; d.setDate(d.getDate() + 1)) {
+    const x = new Date(d);
+    out.push({ d: x, k: dkey(x), h: hij(x) });
+  }
+  return out;
+}
+let puasaYear = 0;
+function pPuasa() {
+  const today = todayStr(),
+    now = new Date();
+  if (!puasaYear) {
+    const ram = yearDays(now.getFullYear()).filter(x => x.h[1] === 9);
+    puasaYear = ram.length && ram[ram.length - 1].k < today ? now.getFullYear() + 1 : now.getFullYear();
+  }
+  const Y = puasaYear,
+    days = yearDays(Y),
+    log = (S.puasa = S.puasa || {}),
+    rg = {};
+  days.filter(x => x.h[1] === 9).forEach(x => (rg[x.h[0]] = rg[x.h[0]] || []).push(x));
+  // kadang ada 2 Ramadan di satu tahun Masehi (misal 2030): pakai yang paling banyak harinya di tahun ini
+  const ram = Object.values(rg).sort((a, b) => b.length - a.length)[0] || [],
+    hy = ram[0]?.h[0];
+  const f = d => d.toLocaleDateString(LOC(), { weekday: 'short', day: 'numeric', month: 'short' });
+  const past = ram.filter(x => x.k <= today),
+    ok = past.filter(x => log[x.k] === 'ok').length,
+    pt = past.filter(x => log[x.k] === 'part').length,
+    un = past.length - ok - pt;
+  const btns = x =>
+    x.k > today
+      ? '<span class="muted pz-wait">Not yet</span>'
+      : `<button class="pzb ${log[x.k] === 'ok' ? 'on ok' : ''}" data-pz="${x.k}" data-v="ok" title="Completed">${ic('check')}</button><button class="pzb part ${log[x.k] === 'part' ? 'on' : ''}" data-pz="${x.k}" data-v="part">Incomplete</button>`;
+  // ringkasan
+  const segs = [
+    { n: 'Completed', v: ok, c: '#3f8a4a' },
+    { n: 'Incomplete', v: pt, c: '#d08a2e' },
+    { n: 'Not logged', v: un, c: 'color-mix(in srgb,var(--ink) 18%,transparent)' }
+  ].filter(x => x.v);
+  const T = past.length,
+    C = 2 * Math.PI * 84;
+  let a = 0;
+  const arcs = T
+    ? segs
+        .map(x => {
+          const fr = x.v / T,
+            o = `<circle cx="100" cy="100" r="84" stroke="${x.c}" stroke-dasharray="${Math.max(fr * C - (segs.length > 1 ? C * 0.012 : 0), 0.5)} ${C}" stroke-dashoffset="${-a * C}"></circle>`;
+          a += fr;
+          return o;
+        })
+        .join('')
+    : `<circle cx="100" cy="100" r="84" stroke="color-mix(in srgb,var(--ink) 12%,transparent)"></circle>`;
+  const toStart = ram[0]
+    ? Math.ceil((ram[0].d - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5)
+    : 0;
+  const debt = past.filter(x => log[x.k] === 'part');
+  const summary = `<div class="card"><div class="dwrap"><div class="dnut"><svg viewBox="0 0 200 200">${arcs}</svg><div class="dmid"><span class="step">Ramadan ${hy || ''} H</span><b>${T ? Math.round((ok / ram.length) * 100) + '%' : toStart > 0 ? toStart + ' days left' : '-'}</b><span class="muted" style="font-size:11px">${T ? `${ok} of ${ram.length} days completed` : 'Not started'}</span></div></div>
+    <div class="dleg">${[
+      ['Completed', ok, '#3f8a4a'],
+      ['Incomplete', pt, '#d08a2e'],
+      ['Not logged', un, 'color-mix(in srgb,var(--ink) 25%,transparent)'],
+      ['Not yet', ram.length - past.length, 'transparent']
+    ]
+      .map(
+        ([n, v, c]) =>
+          `<div class="lr"><span class="sw" style="background:${c};${c === 'transparent' ? 'border:1.5px solid var(--line)' : ''}"></span><span style="flex:1">${n}</span><b>${v} days</b><span class="pc2">${ram.length ? Math.round((v / ram.length) * 100) : 0}%</span></div>`
+      )
+      .join('')}
+    ${debt.length ? `<h4>Incomplete (needs qadha)</h4><div class="muted" style="font-size:13px;line-height:1.6">${debt.map(x => f(x.d)).join(', ')}</div>` : ''}</div></div></div>`;
+  // sunnah & hari penting
+  const pick = (m, dd) => days.filter(x => x.h[1] === m && x.h[2] === dd);
+  const ev = [
+    ...pick(10, 1).map(x => [x, 'Idul Fitri', 'haram']),
+    ...pick(12, 9).map(x => [x, 'Arafah fast', 'sunnah']),
+    ...pick(12, 10).map(x => [x, 'Idul Adha', 'haram']),
+    ...[11, 12, 13].flatMap(dd => pick(12, dd)).map(x => [x, 'Tasyrik days', 'haram']),
+    ...pick(1, 9).map(x => [x, "Tasu'a fast", 'sunnah']),
+    ...pick(1, 10).map(x => [x, 'Ashura fast', 'sunnah'])
+  ].sort((p, q) => (p[0].k < q[0].k ? -1 : 1));
+  const bidh = [];
+  days.forEach(x => {
+    if (x.h[2] >= 13 && x.h[2] <= 15 && x.h[1] !== 9 && !(x.h[1] === 12 && x.h[2] === 13)) {
+      const key = x.h[0] + '-' + x.h[1];
+      let g = bidh.find(b => b.key === key);
+      if (!g) bidh.push((g = { key, m: x.h[1], y: x.h[0], d: [] }));
+      g.d.push(x);
+    }
+  });
+  const chip = x =>
+    `<button class="pzc ${log[x.k] || ''}" data-pzc="${x.k}" ${x.k > today ? 'disabled' : ''} title="${x.k > today ? 'Not yet' : 'Click: completed, again: incomplete, again: clear'}">${x.d.getDate()} ${x.d.toLocaleDateString(LOC(), { month: 'short' })}</button>`;
+  const sunnahN = Object.entries(log).filter(
+    ([k, v]) => k.startsWith(Y + '-') && v === 'ok' && !ram.some(r => r.k === k)
+  ).length;
+  M.innerHTML =
+    head('', 'Pray') +
+    prayTabs() +
+    `<div class="row" style="margin:-4px 0 14px"><button class="icbtn" id="pzprev" title="Previous year">${ic('left')}</button><b style="font:900 20px var(--f)">${Y}</b><button class="icbtn" id="pznext" title="Next year" style="transform:scaleX(-1)">${ic('left')}</button></div>
+  ${summary}
+  <h2>Ramadan ${hy || ''} H</h2><div class="muted" style="margin:-6px 0 12px">${ram.length ? `${f(ram[0].d)} to ${f(ram[ram.length - 1].d)} ${Y}. ` : ''}Calculated from the Umm al-Qura Hijri calendar, so it works for any year. If Kemenag’s isbat decision differs, shift it here:
+  <span class="hadj">${[
+    [-1, '1 day earlier'],
+    [0, 'Calendar'],
+    [1, '1 day later']
+  ]
+    .map(([v, l]) => `<button class="pzc ${(S.hijriAdj || 0) === v ? 'ok' : ''}" data-adj="${v}">${l}</button>`)
+    .join('')}</span> Imsak and Maghrib follow your location in the Sholat tab.</div>
+  <div class="pzgrid">${ram
+    .map((x, i) => {
+      const t = getTimes(x.d);
+      return `<div class="card pzd ${x.k === today ? 'now' : ''} ${log[x.k] || ''}"><div class="pzh"><b>Day ${i + 1}</b><span class="muted">${f(x.d)}</span></div>
+    <div class="muted pzt">Imsak ${hm(t.imsak)} · Maghrib ${hm(t.maghrib)}</div><div class="pzbtns">${btns(x)}</div></div>`;
+    })
+    .join('')}</div>
+  <h2>Sunnah fasts ${Y}</h2><div class="muted" style="margin:-6px 0 12px">Click a past date: once for completed, twice for incomplete, three times to clear. Sunnah fasts completed this year: ${sunnahN} days. Monday and Thursday fasts are sunnah every week too.</div>
+  <div class="card pzlist">${ev
+    .filter(e => e[2] === 'sunnah')
+    .map(
+      ([x, n]) =>
+        `<div class="pzr"><span style="flex:1"><b>${n}</b><span class="muted"> · ${x.h[2]} ${HM[x.h[1] - 1]} ${x.h[0]} H</span></span>${chip(x)}</div>`
+    )
+    .join('')}
+    ${bidh.map(g => `<div class="pzr"><span style="flex:1"><b>Ayyamul Bidh</b><span class="muted"> · 13-15 ${HM[g.m - 1]} ${g.y} H</span></span><span class="pzchips">${g.d.map(chip).join('')}</span></div>`).join('')}</div>
+  <h2>Fasting not allowed</h2><div class="card pzlist">${ev
+    .filter(e => e[2] === 'haram')
+    .map(
+      ([x, n]) =>
+        `<div class="pzr"><span style="flex:1"><b>${n}</b><span class="muted"> · ${x.h[2]} ${HM[x.h[1] - 1]} ${x.h[0]} H</span></span><span class="muted">${f(x.d)}</span></div>`
+    )
+    .join('')}</div>`;
+  M.querySelectorAll('[data-adj]').forEach(
+    b =>
+      (b.onclick = () => {
+        S.hijriAdj = +b.dataset.adj;
+        save();
+        const y = M.scrollTop;
+        pPuasa();
+        M.scrollTop = y;
+        toast(
+          S.hijriAdj ? `All Hijri dates shifted 1 day ${S.hijriAdj > 0 ? 'later' : 'earlier'}` : 'Back to the calendar'
+        );
+      })
+  );
+  prayWire();
+  $('#pzprev').onclick = () => {
+    puasaYear--;
+    pPuasa();
+  };
+  $('#pznext').onclick = () => {
+    puasaYear++;
+    pPuasa();
+  };
+  M.querySelectorAll('[data-pz]').forEach(
+    b =>
+      (b.onclick = () => {
+        const k = b.dataset.pz,
+          v = b.dataset.v;
+        if (log[k] === v) delete log[k];
+        else log[k] = v;
+        save();
+        const y = M.scrollTop;
+        pPuasa();
+        M.scrollTop = y;
+      })
+  );
+  M.querySelectorAll('[data-pzc]').forEach(
+    b =>
+      (b.onclick = () => {
+        const k = b.dataset.pzc;
+        log[k] = !log[k] ? 'ok' : log[k] === 'ok' ? 'part' : undefined;
+        if (!log[k]) delete log[k];
+        save();
+        const y = M.scrollTop;
+        pPuasa();
+        M.scrollTop = y;
+      })
+  );
+}
+function pSholat() {
+  clearInterval(sholatTimer);
+  if (prayTab === 'dzikir') return pDzikir();
+  if (prayTab === 'puasa') return pPuasa();
+  const c = sholatCfg(),
+    now = new Date(),
+    t = getTimes(now),
+    today = dkey(now),
+    done = c.log[today] || [];
+  let next = PRAYERS.find(([k]) => t[k] > now),
+    nextT;
+  if (next) nextT = t[next[0]];
+  else {
+    next = PRAYERS[0];
+    const tm = new Date(now);
+    tm.setDate(tm.getDate() + 1);
+    nextT = getTimes(tm).subuh;
+  }
+  const cur = [...PRAYERS].reverse().find(([k]) => t[k] <= now);
+  const left = Math.max(0, Math.round((nextT - now) / 6e4)),
+    lh = Math.floor(left / 60),
+    lm = left % 60;
+  const week = [...Array(7)].map((_, i) => {
+    const d = new Date(now);
+    d.setDate(d.getDate() - 6 + i);
+    const k = dkey(d);
+    return { k, d, n: (c.log[k] || []).length };
+  });
+  M.innerHTML =
+    head('', 'Pray') +
+    prayTabs() +
+    `
+  <div class="card shnext"><div><div class="step">Next</div><div class="stat">${next[1]} · ${hm(nextT)}</div><div class="muted">${lh ? lh + ' h ' : ''}${lm} min left</div></div>
+    <div class="shloc"><button class="ghost" id="shcity">${ic('pin')} ${esc(c.mqId ? c.mqName : c.city)}</button></div></div>
+  <div class="shgrid">${PRAYERS.map(
+    ([
+      k,
+      n,
+      i
+    ]) => `<div class="card sh ${cur && cur[0] === k ? 'now' : ''} ${done.includes(k) ? 'done' : ''}" data-k="${k}">
+    <span class="pic">${ic(i)}</span><div class="step" style="margin-top:12px">${n}</div><div class="stat">${hm(t[k])}</div>
+    <button class="opt ${done.includes(k) ? 'on' : ''}" data-done style="margin-top:12px;width:100%">${ic('check')} ${done.includes(k) ? 'Done' : 'Mark'}</button></div>`
+  ).join('')}</div>
+  <div class="muted" style="margin-top:12px">Imsak ${hm(t.imsak)} · Sunrise ${hm(t.terbit)}${t.dhuha ? ' · Dhuha ' + hm(t.dhuha) : ''} · ${t.src === 'kemenag' ? 'Source: official Kemenag RI schedule (MyQuran)' : c.mqId ? 'Temporary offline calculation, the official schedule loads when online' : 'Offline calculation using the Kemenag method from coordinates of ' + esc(c.city)}</div>
+  <h2>Last 7 days</h2><div class="card shweek">${week.map(w => `<div class="shday ${w.k === today ? 'today' : ''}"><span class="step">${w.d.toLocaleDateString(LOC(), { weekday: 'short' })}</span><div class="dots">${PRAYERS.map((_, i) => `<i class="${i < w.n ? 'on' : ''}"></i>`).join('')}</div><b>${w.n}/5</b></div>`).join('')}</div>`;
+  prayWire();
+  $('#shcity').onclick = pickCity;
+  syncSholat();
+  M.querySelectorAll('.sh').forEach(
+    el =>
+      (el.querySelector('[data-done]').onclick = () => {
+        const k = el.dataset.k,
+          l = c.log[today] || [];
+        c.log[today] = l.includes(k) ? l.filter(x => x !== k) : [...l, k];
+        save();
+        pSholat();
+      })
+  );
+  sholatTimer = setInterval(() => {
+    if (S.page === 'sholat' && prayTab === 'sholat' && !document.querySelector('.modal')) pSholat();
+    else clearInterval(sholatTimer);
+  }, 30000);
+}
+
+/* ---------- motor ---------- */
+const PARTS = [
+  ['Engine oil', 2000, 2],
+  ['Gear oil', 8000, 8],
+  ['Air filter', 12000, 12],
+  ['Spark plug', 8000, 8],
+  ['CVT service (clean)', 8000, 6],
+  ['V-belt', 24000, 24],
+  ['Roller', 24000, 24],
+  ['Clutch shoes', 24000, 24],
+  ['Front brake pads', 10000, 12],
+  ['Rear brake pads', 10000, 12],
+  ['Brake fluid', 20000, 24],
+  ['Radiator coolant', 10000, 12],
+  ['Clean throttle body', 10000, 12],
+  ['Clean injector', 10000, 12],
+  ['Front tire', 20000, 36],
+  ['Rear tire', 15000, 36],
+  ['Battery', 0, 24],
+  ['Lights & horn (check)', 0, 3],
+  ['Tire pressure (check)', 0, 1],
+  ['Annual STNK tax', 0, 12],
+  ['Plate renewal (5 years)', 0, 60]
+];
+const PICONS = [
+  ['engine oil', 'oil'],
+  ['oli mesin', 'oil'],
+  ['gear oil', 'gear'],
+  ['gardan', 'gear'],
+  ['filter', 'wind'],
+  ['spark', 'zap'],
+  ['busi', 'zap'],
+  ['cvt', 'wrench'],
+  ['v-belt', 'belt'],
+  ['roller', 'roller'],
+  ['clutch', 'disc'],
+  ['kampas ganda', 'disc'],
+  ['brake pad', 'brake'],
+  ['kampas rem', 'brake'],
+  ['brake fluid', 'drops'],
+  ['minyak rem', 'drops'],
+  ['radiator', 'thermo'],
+  ['coolant', 'thermo'],
+  ['throttle', 'fan'],
+  ['inject', 'syringe'],
+  ['tekanan ban', 'gauge'],
+  ['ban', 'tire'],
+  ['aki', 'battery'],
+  ['lampu', 'bulb'],
+  ['stnk', 'receipt'],
+  ['pajak', 'receipt'],
+  ['plat', 'plate'],
+  ['oli', 'oil'],
+  ['rantai', 'chain'],
+  ['spion', 'mirror']
+];
+const partIcon = n => ic((PICONS.find(([k]) => n.toLowerCase().includes(k)) || [0, 'nut'])[1]);
+const DOCS = [
+  ['plat', 'License plate', '', 'B 1234 XYZ'],
+  ['owner', 'STNK owner name', '', 'Owner name'],
+  ['year', 'Year', '', '2021'],
+  ['color', 'Color', '', 'Black blue'],
+  ['tax', 'Annual tax valid until', 'date', ''],
+  ['stnk', 'STNK (5 years) valid until', 'date', ''],
+  ['rangka', 'Frame number', '', 'MH3...'],
+  ['mesin', 'Engine number', '', 'G3...'],
+  ['bpkb', 'BPKB number', '', 'opsional'],
+  ['sim', 'SIM C valid until', 'date', '']
+];
+// part tambahan yang cuma dipake motor tertentu (rantai, kampas tromol, karburator, listrik)
+const PARTS_X = [
+  ['Chain & sprocket', 15000, 18],
+  ['Chain (clean & lube)', 500, 1],
+  ['Clutch plates', 30000, 36],
+  ['Front brake shoes', 12000, 12],
+  ['Rear brake shoes', 12000, 12],
+  ['Carburetor service', 8000, 12],
+  ['EV battery health (check)', 0, 6],
+  ['Motor & controller (check)', 10000, 12]
+];
+const SPEC = [
+  [
+    'type',
+    'Type',
+    [
+      ['matic', 'Automatic (scooter)'],
+      ['manual', 'Semi-automatic (moped)'],
+      ['sport', 'Manual clutch (sport)'],
+      ['ev', 'Electric']
+    ]
+  ],
+  [
+    'fuel',
+    'Fuel system',
+    [
+      ['inj', 'Injection'],
+      ['carb', 'Carburetor']
+    ]
+  ],
+  [
+    'cool',
+    'Cooling',
+    [
+      ['air', 'Air cooled'],
+      ['liquid', 'Liquid cooled (radiator)']
+    ]
+  ],
+  [
+    'bf',
+    'Front brake',
+    [
+      ['disc', 'Disc'],
+      ['drum', 'Drum']
+    ]
+  ],
+  [
+    'br',
+    'Rear brake',
+    [
+      ['disc', 'Disc'],
+      ['drum', 'Drum']
+    ]
+  ]
+];
+function specParts(sp) {
+  const ev = sp.type === 'ev',
+    cvt = sp.type === 'matic',
+    ch = sp.type === 'manual' || sp.type === 'sport',
+    ice = !ev;
+  const ok = {
+    'Engine oil': ice,
+    'Gear oil': cvt,
+    'Air filter': ice,
+    'Spark plug': ice,
+    'CVT service (clean)': cvt,
+    'V-belt': cvt,
+    'Roller': cvt,
+    'Clutch shoes': cvt,
+    'Front brake pads': sp.bf === 'disc',
+    'Rear brake pads': sp.br === 'disc',
+    'Front brake shoes': sp.bf === 'drum',
+    'Rear brake shoes': sp.br === 'drum',
+    'Brake fluid': sp.bf === 'disc' || sp.br === 'disc',
+    'Radiator coolant': ice && sp.cool === 'liquid',
+    'Clean throttle body': ice && sp.fuel === 'inj',
+    'Clean injector': ice && sp.fuel === 'inj',
+    'Carburetor service': ice && sp.fuel === 'carb',
+    'Chain & sprocket': ch,
+    'Chain (clean & lube)': ch,
+    'Clutch plates': sp.type === 'sport',
+    'EV battery health (check)': ev,
+    'Motor & controller (check)': ev
+  };
+  const oil = sp.type === 'sport' ? 4000 : sp.type === 'manual' ? 3000 : 2000;
+  return [...PARTS, ...PARTS_X]
+    .filter(([n]) => ok[n] !== false)
+    .map(([n, km, mo]) => [n, n === 'Engine oil' ? oil : km, mo]);
+}
+// mobil: [nama, km, bulan]
+const CPARTS = [
+  ['Engine oil', 5000, 6],
+  ['Oil filter', 10000, 12],
+  ['Air filter', 20000, 12],
+  ['Cabin (AC) filter', 15000, 12],
+  ['Spark plugs', 40000, 24],
+  ['Fuel filter', 40000, 24],
+  ['Transmission fluid (manual)', 40000, 24],
+  ['Transmission fluid (automatic)', 40000, 24],
+  ['CVT fluid', 40000, 24],
+  ['Front brake pads', 30000, 24],
+  ['Rear brake pads', 30000, 24],
+  ['Rear brake shoes', 40000, 36],
+  ['Brake fluid', 40000, 24],
+  ['Radiator coolant', 40000, 24],
+  ['Timing belt', 100000, 60],
+  ['Drive belt', 60000, 48],
+  ['Clean throttle body', 20000, 12],
+  ['Tire rotation', 10000, 6],
+  ['Wheel alignment & balancing', 10000, 12],
+  ['Tires', 40000, 48],
+  ['Wiper blades', 0, 12],
+  ['AC service', 0, 12],
+  ['12V battery', 0, 24],
+  ['Hybrid battery (check)', 20000, 12],
+  ['EV battery health (check)', 0, 12],
+  ['Lights & horn (check)', 0, 3],
+  ['Tire pressure (check)', 0, 1],
+  ['Annual STNK tax', 0, 12],
+  ['Plate renewal (5 years)', 0, 60]
+];
+const CSPEC = [
+  [
+    'pw',
+    'Powertrain',
+    [
+      ['gas', 'Gasoline'],
+      ['diesel', 'Diesel'],
+      ['hybrid', 'Hybrid'],
+      ['ev', 'Electric']
+    ]
+  ],
+  [
+    'tr',
+    'Transmission',
+    [
+      ['at', 'Automatic'],
+      ['cvt', 'CVT'],
+      ['mt', 'Manual']
+    ]
+  ],
+  [
+    'tb',
+    'Timing',
+    [
+      ['chain', 'Timing chain'],
+      ['belt', 'Timing belt']
+    ]
+  ],
+  [
+    'br',
+    'Rear brake',
+    [
+      ['disc', 'Disc'],
+      ['drum', 'Drum']
+    ]
+  ]
+];
+function carParts(sp) {
+  const ev = sp.pw === 'ev',
+    ice = !ev,
+    ok = {
+      'Engine oil': ice,
+      'Oil filter': ice,
+      'Air filter': ice,
+      'Spark plugs': ice && sp.pw !== 'diesel',
+      'Fuel filter': ice,
+      'Transmission fluid (manual)': ice && sp.tr === 'mt',
+      'Transmission fluid (automatic)': ice && sp.tr === 'at',
+      'CVT fluid': ice && sp.tr === 'cvt',
+      'Rear brake pads': sp.br === 'disc',
+      'Rear brake shoes': sp.br === 'drum',
+      'Radiator coolant': ice,
+      'Timing belt': ice && sp.tb === 'belt',
+      'Drive belt': ice,
+      'Clean throttle body': ice && sp.pw !== 'diesel',
+      'Hybrid battery (check)': sp.pw === 'hybrid',
+      'EV battery health (check)': ev
+    };
+  return CPARTS.filter(([n]) => ok[n] !== false);
+}
+const isCar = () => S.page === 'car' || (S.page === 'veh' && motor()?.kind === 'car');
+// edit kendaraan tampil sebagai halaman, bukan pop up
+function vPage(h) {
+  M.innerHTML = head('', 'Vehicle') + vehTabs();
+  const b = document.createElement('div');
+  b.className = 'card';
+  b.innerHTML = h;
+  M.append(b);
+  b.remove = () => pMotor();
+  M.scrollTop = 0;
+  return b;
+}
+function specForm(nk) {
+  const isNew = typeof nk === 'string',
+    car = isNew ? nk === 'car' : isCar(),
+    m = isNew ? { id: uid(), kind: nk, name: '', odo: 0, items: [], log: [] } : motor(),
+    sp =
+      m.spec ||
+      (car
+        ? { pw: 'gas', tr: 'at', tb: 'chain', br: 'disc' }
+        : { type: 'matic', fuel: 'inj', cool: 'air', bf: 'disc', br: 'drum' }),
+    SP = car ? CSPEC : SPEC,
+    ALL = car ? CPARTS : [...PARTS, ...PARTS_X],
+    want = x => (car ? carParts(x) : specParts(x));
+  const fh = `<h1>Vehicle specs</h1><label>${car ? 'Car name' : 'Motorcycle name'}</label><input name="n" value="${esc(m.name)}" placeholder="${car ? 'Toyota Avanza 1.5' : 'Yamaha Aerox 155'}">
+    ${SP.map(([k, l, o]) => `<label>${l}</label><select name="${k}">${o.map(([v, t]) => `<option value="${v}" ${sp[k] === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`).join('')}
+    ${
+      isNew
+        ? ''
+        : `<div style="border-top:1.5px solid var(--line);margin:20px 0 4px"></div><label>Current odometer (km)</label><input name="odo" type="number" min="0" value="${m.odo || ''}" placeholder="12500">
+    <div class="grid2">${DOCS.map(([f, l, t, ph]) => `<div><label>${car && f === 'sim' ? 'SIM A valid until' : l}${t === 'date' && m.doc?.[f] ? ' ' + dueTag(m.doc[f]) : ''}</label><input data-doc="${f}" ${t ? `type="${t}"` : ''} value="${esc(m.doc?.[f] || '')}" placeholder="${ph}"></div>`).join('')}</div>`
+    }
+    <div class="muted" style="margin-top:12px">Parts will be matched to these specs. Your logged service data and your own custom parts are kept.</div>
+    <div class="row" style="margin-top:20px"><button class="btn" data-s>${isNew ? 'Add' : 'Save'}</button><button class="ghost" data-x>Cancel</button>${isNew ? '' : `<button class="icbtn" data-del title="Delete vehicle" style="margin-left:auto">${ic('trash')}</button>`}</div>`;
+  const md = isNew
+    ? modal(fh)
+    : vPage(fh.replace('<h1>Vehicle specs</h1>', '<h2 style="margin-top:0">Edit vehicle</h2>'));
+  md.querySelector('[data-del]')?.addEventListener('click', () => {
+    if (!confirm(`Delete ${vName(m)} and all its service data?`)) return;
+    S.vehicles = S.vehicles.filter(v => v !== m);
+    save();
+    md.remove();
+    go(m.kind);
+  });
+  const q = n => md.querySelector(`[name=${n}]`),
+    ev = () => {
+      if (car) {
+        const e = q('pw').value === 'ev';
+        ['tr', 'tb'].forEach(k => {
+          q(k).disabled = e;
+          q(k).previousElementSibling.style.opacity = e ? 0.4 : 1;
+          q(k).style.opacity = e ? 0.4 : 1;
+        });
+        return;
+      }
+      const e = q('type').value === 'ev';
+      ['fuel', 'cool'].forEach(k => {
+        q(k).disabled = e;
+        q(k).previousElementSibling.style.opacity = e ? 0.4 : 1;
+        q(k).style.opacity = e ? 0.4 : 1;
+      });
+    };
+  q(car ? 'pw' : 'type').onchange = ev;
+  ev();
+  md.querySelector('[data-x]').onclick = () => md.remove();
+  md.querySelector('[data-s]').onclick = () => {
+    const n = {};
+    SP.forEach(([k]) => (n[k] = q(k).value));
+    const W = want(n),
+      wn = new Set(W.map(x => x[0])),
+      known = new Set(ALL.map(x => x[0]));
+    const drop = m.items.filter(it => known.has(it.name) && !wn.has(it.name)),
+      add = W.filter(([nm]) => !m.items.some(it => it.name === nm));
+    m.items = m.items.filter(it => !drop.includes(it));
+    add.forEach(([nm, km, mo]) => m.items.push({ id: uid(), name: nm, km, mo, lastDate: '', lastKm: '' }));
+    const oil = !car && m.items.find(it => it.name === 'Engine oil'),
+      wo = W.find(x => x[0] === 'Engine oil');
+    if (oil && wo && (!m.spec || oil.km === specParts(m.spec).find(x => x[0] === 'Engine oil')?.[1])) oil.km = wo[1];
+    m.spec = n;
+    m.name = q('n').value.trim();
+    if (!isNew) {
+      m.odo = +q('odo').value || 0;
+      m.doc = m.doc || {};
+      md.querySelectorAll('[data-doc]').forEach(i => (m.doc[i.dataset.doc] = i.value.trim()));
+    }
+    if (isNew) {
+      S.vehicles.push(m);
+      S.vid = m.id;
+    }
+    save();
+    md.remove();
+    if (isNew) go('veh');
+    else pMotor();
+    toast(
+      isNew
+        ? 'Vehicle added'
+        : add.length || drop.length
+          ? `Parts updated: ${add.length} added, ${drop.length} removed`
+          : 'Specs saved'
+    );
+  };
+}
+function motor() {
+  return (S.vehicles || []).find(v => v.id === S.vid) || null;
+}
+const fuelVeh = id =>
+  (S.vehicles || []).find(v => v.id === (id || S.fuelVid)) ||
+  (S.vehicles || []).find(v => v.kind === 'motor') ||
+  (S.vehicles || [])[0] || { odo: 0 };
+// dropdown kendaraan buat isi bensin: semua motor & mobil jadi satu
+const vehSel = cur =>
+  (S.vehicles || []).length
+    ? `<label>Vehicle</label><select name="v">${S.vehicles.map(v => `<option value="${v.id}" ${v.id === cur ? 'selected' : ''}>${esc(vName(v))} · ${v.kind === 'car' ? 'Car' : 'Motorcycle'}</option>`).join('')}</select>`
+    : '';
+const vehSelWire = (md, odoEmpty) => {
+  const sv = md.querySelector('[name=v]'),
+    o = md.querySelector('[name=o]');
+  if (sv)
+    sv.onchange = () => {
+      if (!odoEmpty || !odoEmpty()) o.value = fuelVeh(sv.value).odo || '';
+    };
+};
+const vName = v => v.name || (v.kind === 'car' ? 'My car' : 'My motorcycle');
+function pVehKind(kind) {
+  const vs = S.vehicles.filter(v => v.kind === kind),
+    car = kind === 'car';
+  M.innerHTML =
+    head('', 'Vehicle') +
+    vehTabs(
+      `<button class="btn rnd" id="vadd" style="margin-left:auto" title="${car ? 'Add car' : 'Add motorcycle'}">${ic('plus')}</button>`
+    ) +
+    (vs.length
+      ? `<div class="pgrid">${vs
+          .map(v => {
+            const late = v.spec ? v.items.filter(i => dueOf(i, v.odo).cls === 'late').length : 0,
+              soon = v.spec ? v.items.filter(i => dueOf(i, v.odo).cls === 'soon').length : 0;
+            return `<div class="card fti" data-vid="${v.id}"><span class="pic">${ic(car ? 'car' : 'scooter')}</span><b>${esc(vName(v))}</b><span class="muted">${v.odo ? (+v.odo).toLocaleString(NLOC()) + ' km' : 'No odometer yet'}</span>
+    <div class="row" style="margin-top:8px">${!v.spec ? '<span class="dl">Parts locked</span>' : late ? `<span class="dl late">${late} overdue</span>` : soon ? `<span class="dl soon">${soon} due soon</span>` : `<span class="muted" style="display:inline-flex;gap:6px;align-items:center">${ic('ok')} All good</span>`}</div></div>`;
+          })
+          .join('')}</div>`
+      : `<div class="card"><div class="empty" style="padding:10px 0">${car ? 'No cars yet. Tap + to add your car and its specs.' : 'No motorcycles yet. Tap + to add your motorcycle and its specs.'}</div></div>`);
+  vehWire();
+  $('#vadd').onclick = () => specForm(kind);
+}
+function addMonths(d, m) {
+  const x = new Date(d);
+  x.setMonth(x.getMonth() + m);
+  return x;
+}
+function dueOf(it, odo) {
+  if (!it.lastDate && it.lastKm === '') return { score: 1e9, txt: 'Not logged', cls: '', pct: 0 };
+  let s = 1e9,
+    parts = [],
+    pct = 0;
+  if (it.mo && it.lastDate) {
+    const d = Math.ceil((addMonths(it.lastDate, it.mo) - new Date().setHours(0, 0, 0, 0)) / 864e5);
+    s = Math.min(s, d);
+    pct = Math.max(pct, 1 - d / (it.mo * 30.4));
+    parts.push(d < 0 ? `${-d} days late` : `${d} days left`);
+  }
+  if (it.km && it.lastKm !== '') {
+    const k = +it.lastKm + it.km - odo;
+    s = Math.min(s, k / 30);
+    pct = Math.max(pct, 1 - k / it.km);
+    parts.push(k < 0 ? `${(-k).toLocaleString(NLOC())} km over` : `${k.toLocaleString(NLOC())} km left`);
+  }
+  return {
+    score: s,
+    txt: parts.join(' · ') || '-',
+    cls: s < 0 ? 'late' : s <= 14 ? 'soon' : '',
+    pct: Math.min(100, Math.max(0, pct * 100))
+  };
+}
+
+// ---------- Fuel Check: catatan isi bensin, km/L dihitung dari jarak antar isi penuh ----------
+// [nama, harga/L per Des 2026 (0 = lagi gak dijual), RON, SPBU]. Harga terbaru ditarik dari fuel-prices.json sehari sekali
+const FUELS = [
+  ['Pertalite', 10000, 90, 'Pertamina'],
+  ['Vivo Revvo 90', 0, 90, 'Vivo'],
+  ['Pertamax', 15950, 92, 'Pertamina'],
+  ['Shell Super', 0, 92, 'Shell'],
+  ['BP 92', 16130, 92, 'BP'],
+  ['Vivo Revvo 92', 16130, 92, 'Vivo'],
+  ['Pertamax Green', 19150, 95, 'Pertamina'],
+  ['Shell V-Power', 0, 95, 'Shell'],
+  ['BP Ultimate', 19330, 95, 'BP'],
+  ['Vivo Revvo 95', 19330, 95, 'Vivo'],
+  ['Pertamax Turbo', 19600, 98, 'Pertamina'],
+  ['Shell V-Power Nitro+', 19600, 98, 'Shell'],
+  ['Other', 0, 0, '']
+];
+const RONS = [90, 92, 95, 98];
+function fuelSync() {
+  if (!net() || S.fuelLive?.day === todayStr()) return;
+  fetch('fuel-prices.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(j => {
+      if (!j?.prices) return;
+      const old = S.fuelLive?.prices || {};
+      S.fuelLive = { day: todayStr(), date: j.date || '', prices: j.prices };
+      for (const [k, v] of Object.entries(j.prices)) if (old[k] !== v && S.fuelPrice) delete S.fuelPrice[k];
+      save();
+      if (S.page === 'fuel') pFuel();
+    })
+    .catch(() => {});
+}
+const vehTabs = (extra = '') => {
+  const cur = S.page === 'veh' && motor()?.kind,
+    vb = k =>
+      k !== cur
+        ? ''
+        : (S.vehicles || [])
+            .filter(v => v.kind === k)
+            .map(
+              v =>
+                `<button class="opt ${S.page === 'veh' && S.vid === v.id ? 'on' : ''}" data-vid="${v.id}">${esc(vName(v))}</button>`
+            )
+            .join('');
+  return `<div class="row vtabs">${[
+    ['fuel', 'fuel', 'Fuel Check'],
+    ['motor', 'scooter', 'Motorcycle'],
+    ['car', 'car', 'Car']
+  ]
+    .map(
+      ([k, i, l]) =>
+        `<button class="opt ${S.page === k ? 'on' : ''}" data-veh="${k}">${ic(i)} ${l}</button>${k === 'fuel' ? '' : vb(k)}`
+    )
+    .join('')}${extra}</div>`;
+};
+const vehWire = () => {
+  M.querySelectorAll('[data-veh]').forEach(b => (b.onclick = () => go(b.dataset.veh)));
+  M.querySelectorAll('[data-vid]').forEach(
+    b =>
+      (b.onclick = () => {
+        S.vid = b.dataset.vid;
+        go('veh');
+      })
+  );
+};
+function fuelStats() {
+  const L = [...(S.fuel || [])].sort((a, b) => a.date.localeCompare(b.date) || (a.odo || 0) - (b.odo || 0)),
+    eff = {};
+  let prev = null,
+    acc = 0;
+  // km/L: jarak dari isi penuh sebelumnya dibagi total liter sampai isi penuh berikutnya
+  // dihitung per kendaraan biar odometer motor & mobil gak kecampur
+  let dist = 0,
+    spend = 0;
+  const cost = L.reduce((a, f) => a + (+f.total || 0), 0);
+  for (const g of new Set(L.map(f => f.vid || ''))) {
+    const G = L.filter(f => (f.vid || '') === g);
+    prev = null;
+    acc = 0;
+    for (const f of G) {
+      if (!f.odo) continue;
+      if (prev) {
+        acc += +f.liters || 0;
+        if (f.full !== false) {
+          const d = f.odo - prev.odo;
+          if (d > 0 && acc > 0) eff[f.id] = d / acc;
+          prev = f;
+          acc = 0;
+        }
+      } else if (f.full !== false) {
+        prev = f;
+        acc = 0;
+      }
+    }
+    const O = G.filter(f => f.odo);
+    if (O.length > 1) {
+      const d = Math.max(...O.map(f => f.odo)) - O[0].odo;
+      if (d > 0) {
+        dist += d;
+        spend += G.filter(f => f !== O[0]).reduce((a, f) => a + (+f.total || 0), 0);
+      }
+    }
+  }
+  const ef = Object.values(eff),
+    costKm = dist > 0 ? spend / dist : 0;
+  const mo = todayStr().slice(0, 7),
+    mon = L.filter(f => f.date.startsWith(mo));
+  return {
+    L,
+    eff,
+    avg: ef.length ? ef.reduce((a, b) => a + b, 0) / ef.length : 0,
+    last: ef.length ? eff[L.filter(f => eff[f.id]).pop().id] : 0,
+    costKm,
+    monCost: mon.reduce((a, f) => a + (+f.total || 0), 0),
+    monL: mon.reduce((a, f) => a + (+f.liters || 0), 0),
+    cost
+  };
+}
+function pFuel() {
+  fuelSync();
+  const st = fuelStats(),
+    n1 = x => x.toLocaleString(NLOC(), { maximumFractionDigits: 1 });
+  M.innerHTML =
+    head('', 'Vehicle') +
+    vehTabs(
+      `<button class="btn rnd" id="ftnew" style="margin-left:auto" title="New template">${ic('bookmark')}</button><button class="btn rnd" id="fadd" title="Log fill-up">${ic('plus')}</button>`
+    ) +
+    `${(S.fuelTpl || []).length ? `<h2>Templates</h2><div class="ftpl">${S.fuelTpl.map(t => `<div class="card fti" data-tpl="${t.id}" role="button" tabindex="0"><button class="icbtn ftx" data-tdel="${t.id}" title="Delete template">${ic('x')}</button><span class="pic">${ic('fuel')}</span><b>${esc(t.type)}</b><span class="stat">${rp(tplCalc(t).total)}</span><span class="muted">${n1(t.liters)} L${t.full ? ' · Full tank' : ''}</span></div>`).join('')}</div>` : ''}
+  <div class="fgrid">${[
+    ['Average', st.avg ? n1(st.avg) + ' km/L' : '-', 'Across all full tanks'],
+    ['Last tank', st.last ? n1(st.last) + ' km/L' : '-', 'Most recent full tank'],
+    ['Cost per km', st.costKm ? rp(Math.round(st.costKm)) : '-', 'Fuel spend over distance'],
+    ['This month', rp(st.monCost), n1(st.monL) + ' L']
+  ]
+    .map(
+      ([l, v, s2]) =>
+        `<div class="card"><div class="step">${l}</div><div class="stat">${v}</div><div class="muted" style="font-size:13px">${s2}</div></div>`
+    )
+    .join('')}</div>
+  <h2>History</h2>${
+    st.L.length
+      ? fuelDays(st.L)
+          .map(
+            ([d, fs]) =>
+              `<div class="fday">${dayLbl(d)}</div><div class="card">${fs.map(f => `<div class="task" data-id="${f.id}" style="cursor:pointer"><span class="ftime">${f.ts ? hhmm(f.ts) : '--:--'}</span><span class="tt"><b>${esc(f.type || '')}</b>${(S.vehicles || []).length > 1 && f.vid && S.vehicles.find(v => v.id === f.vid) ? ' · ' + esc(vName(S.vehicles.find(v => v.id === f.vid))) : ''}<br><span class="muted">${n1(+f.liters || 0)} L${f.price ? ' · ' + rp(f.price) + '/L' : ''}${f.odo ? ' · ' + (+f.odo).toLocaleString(NLOC()) + ' km' : ''}${f.full === false ? ' · Partial' : ''}${st.eff[f.id] ? ' · ' + n1(st.eff[f.id]) + ' km/L' : ''}</span></span><span style="margin-left:auto;font-weight:600">${rp(+f.total || 0)}</span></div>`).join('')}</div>`
+          )
+          .join('')
+      : '<div class="card"><div class="empty" style="padding:10px 0">No fill-ups yet. Log one each time you refuel with a full tank to see your km/L.</div></div>'
+  }</div>`;
+  vehWire();
+  $('#fadd').onclick = () => fuelForm();
+  $('#ftnew').onclick = tplForm;
+  M.querySelectorAll('[data-tdel]').forEach(
+    b =>
+      (b.onclick = ev => {
+        ev.stopPropagation();
+        if (!confirm('Delete this template?')) return;
+        S.fuelTpl = S.fuelTpl.filter(x => x.id !== b.dataset.tdel);
+        save();
+        pFuel();
+      })
+  );
+  M.querySelectorAll('[data-tpl]').forEach(
+    c => (c.onclick = () => useTpl(S.fuelTpl.find(x => x.id === c.dataset.tpl)))
+  );
+  M.querySelectorAll('.task[data-id]').forEach(
+    r => (r.onclick = () => fuelForm(S.fuel.find(x => x.id === r.dataset.id)))
+  );
+}
+// riwayat dikelompokin per tanggal, jam diambil dari jam device pas dicatat
+const hhmm = ts => new Date(ts).toLocaleTimeString(LOC(), { hour: '2-digit', minute: '2-digit', hour12: false });
+function fuelDays(L) {
+  const g = {};
+  for (const f of L) (g[f.date] = g[f.date] || []).push(f);
+  return Object.keys(g)
+    .sort()
+    .reverse()
+    .map(d => [d, g[d].sort((a, b) => (b.ts || 0) - (a.ts || 0))]);
+}
+function dayLbl(d) {
+  const t = todayStr(),
+    y = new Date();
+  y.setDate(y.getDate() - 1);
+  const full = new Date(d + 'T00:00').toLocaleDateString(LOC(), {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+  return d === t ? `Today · ${full}` : d === dkey(y) ? `Yesterday · ${full}` : full;
+}
+// harga ikut harga terakhir per jenis (atau harga bawaan), jadi template gak basi pas harga naik
+const fPrice = t => S.fuelPrice?.[t] || S.fuelLive?.prices?.[t] || FUELS.find(x => x[0] === t)?.[1] || 0,
+  tplCalc = t => {
+    const price = fPrice(t.type);
+    return { price, total: Math.round(price * t.liters) };
+  };
+const LITERS = [1, 2, 3, 4, 5, 10, 15, 20, 25, 30, 35];
+function tplForm() {
+  const md = modal(`<h1>New template</h1>
+    <label>Octane number (RON)</label><select name="r">${RONS.map(r => `<option value="${r}">RON ${r}</option>`).join('')}</select>
+    <label>Fuel</label><select name="t"></select>
+    <label>Liters</label><select name="l">${LITERS.map(n => `<option value="${n}">${n} L</option>`).join('')}</select>
+    <div class="muted" style="margin-top:8px" id="tpv"></div>
+    <label class="tgl" style="margin-top:16px"><input type="checkbox" name="f" checked><span class="tsw"></span><span>Full tank</span></label>
+    <label class="tgl" style="margin-top:12px"><input type="checkbox" name="fin" checked><span class="tsw"></span><span>Add to Finance (Fuel)</span></label>
+    <div class="row" style="margin-top:20px"><button class="btn" data-tpl>Save template</button><button class="ghost" data-x>Cancel</button></div>`);
+  const q = n => md.querySelector(`[name=${n}]`),
+    pv = () =>
+      (md.querySelector('#tpv').textContent =
+        (S.fuelLive?.date ? 'Prices as of ' + S.fuelLive.date + '. ' : '') +
+        'About ' +
+        rp(tplCalc({ type: q('t').value, liters: +q('l').value }).total));
+  const fill = () => {
+    q('t').innerHTML = FUELS.filter(x => x[2] === +q('r').value)
+      .map(([n]) => {
+        const p = fPrice(n);
+        return `<option value="${n}" ${p ? '' : 'disabled'}>${n} · ${p ? rp(p) + '/L' : 'Not sold now'}</option>`;
+      })
+      .join('');
+    const ok = [...q('t').options].find(o => !o.disabled);
+    if (ok) q('t').value = ok.value;
+    pv();
+  };
+  q('r').onchange = fill;
+  q('t').onchange = pv;
+  q('l').onchange = pv;
+  fill();
+  md.querySelector('[data-x]').onclick = () => md.remove();
+  md.querySelector('[data-tpl]').onclick = () => {
+    const t = {
+      id: uid(),
+      type: q('t').value,
+      liters: +q('l').value,
+      full: q('f').checked,
+      fin: q('fin').checked
+    };
+    S.fuelTpl = S.fuelTpl || [];
+    if (S.fuelTpl.some(x => x.type === t.type && x.liters === t.liters && x.full === t.full))
+      return toast('That template already exists');
+    S.fuelTpl.push(t);
+    save();
+    md.remove();
+    toast('Template saved');
+    pFuel();
+  };
+}
+function useTpl(t) {
+  if (!t) return;
+  const { price, total } = tplCalc(t);
+  t = { ...t, price, total };
+  if (!t) return;
+  const m = fuelVeh(),
+    n1 = x => x.toLocaleString(NLOC(), { maximumFractionDigits: 1 });
+  const md =
+    modal(`<h1>Log this fill-up?</h1><p style="font-size:15px;line-height:1.6;margin:4px 0 0"><b>${esc(t.type)}</b> · ${rp(t.total)} · ${n1(t.liters)} L${t.full ? ' · Full tank' : ''}<br><span class="muted">Today, ${fmt(todayStr())}${t.fin ? ' · Added to Finance' : ''}</span></p>
+    ${vehSel(m.id)}<label>Odometer now (km)</label><input name="o" type="number" min="0" inputmode="numeric" value="${m.odo || ''}" placeholder="12500">
+    <div class="row" style="margin-top:20px"><button class="btn" data-y>Yes, log it</button><button class="ghost" data-n>No</button></div>`);
+  vehSelWire(md);
+  md.querySelector('[data-n]').onclick = () => md.remove();
+  md.querySelector('[data-y]').onclick = () => {
+    const sv = md.querySelector('[name=v]')?.value,
+      vm = fuelVeh(sv),
+      odo = +md.querySelector('[name=o]').value || 0,
+      o = {
+        id: uid(),
+        ts: Date.now(),
+        vid: sv || '',
+        date: todayStr(),
+        odo,
+        type: t.type,
+        price: t.price,
+        total: t.total,
+        liters: t.liters,
+        full: t.full
+      };
+    S.fuel = S.fuel || [];
+    S.fuel.push(o);
+    if (sv) S.fuelVid = sv;
+    if (odo > (vm.odo || 0)) vm.odo = odo;
+    if (t.fin && t.total) {
+      o.exp = uid();
+      S.expense.push({ id: o.exp, name: 'Fuel', amount: t.total, date: o.date });
+    }
+    save();
+    md.remove();
+    pFuel();
+    toast('Fill-up logged');
+  };
+}
+function fuelForm(e) {
+  const m = fuelVeh(e?.vid),
+    last = [...(S.fuel || [])].sort((a, b) => a.date.localeCompare(b.date)).pop(),
+    type = e?.type || last?.type || 'Pertalite',
+    price = e?.price ?? (S.fuelPrice?.[type] || FUELS.find(x => x[0] === type)?.[1] || 0);
+  const md = modal(`<h1>${e ? 'Edit fill-up' : 'Log fill-up'}</h1>
+    ${vehSel(e ? e.vid : m.id)}<div class="grid2"><div><label>Date</label><input name="d" type="date" value="${e?.date || todayStr()}"></div><div><label>Odometer (km)</label><input name="o" type="number" min="0" inputmode="numeric" value="${e?.odo || m.odo || ''}" placeholder="12500"></div></div>
+    <label>Fuel</label><select name="t">${FUELS.map(([n]) => `<option ${n === type ? 'selected' : ''}>${n}</option>`).join('')}</select>
+    <div class="grid2"><div><label>Price per liter (Rp)</label><input name="p" type="number" min="0" inputmode="numeric" value="${price || ''}"></div><div><label>Total paid (Rp)</label><input name="tt" type="number" min="0" inputmode="numeric" value="${e?.total || ''}" placeholder="30000"></div></div>
+    <label>Liters</label><input name="l" type="number" min="0" step="0.01" inputmode="decimal" value="${e?.liters || ''}" placeholder="Filled in from total and price">
+    <label class="tgl" style="margin-top:16px"><input type="checkbox" name="f" ${e?.full === false ? '' : 'checked'}><span class="tsw"></span><span>Full tank</span></label>
+    <div class="muted" style="margin-top:6px">km/L is calculated between two full tanks, so turn this off if you only topped up a little.</div>
+    ${e ? '' : `<label class="tgl" style="margin-top:12px"><input type="checkbox" name="fin" checked><span class="tsw"></span><span>Add to Finance (Fuel)</span></label>`}
+    <div class="row" style="margin-top:20px"><button class="btn" data-s>Save</button><button class="ghost" data-x>Cancel</button>${e ? `<button class="icbtn" data-del title="Delete" style="margin-left:auto">${ic('trash')}</button>` : ''}</div>`);
+  const q = n => md.querySelector(`[name=${n}]`),
+    num = n => parseFloat(q(n).value) || 0;
+  let lastEd = 'tt';
+  if (!e) vehSelWire(md);
+  const calc = () => {
+    const p = num('p');
+    if (!p) return;
+    if (lastEd === 'l' && num('l')) q('tt').value = Math.round(num('l') * p);
+    else if (num('tt')) q('l').value = Math.round((num('tt') / p) * 100) / 100;
+  };
+  q('tt').oninput = () => {
+    lastEd = 'tt';
+    calc();
+  };
+  q('l').oninput = () => {
+    lastEd = 'l';
+    calc();
+  };
+  q('p').oninput = calc;
+  q('t').onchange = () => {
+    const t = q('t').value;
+    q('p').value = S.fuelPrice?.[t] || FUELS.find(x => x[0] === t)?.[1] || '';
+    calc();
+  };
+  md.querySelector('[data-x]').onclick = () => md.remove();
+  md.querySelector('[data-s]').onclick = () => {
+    if (!num('tt') && !num('l')) return toast('Enter the total paid or liters');
+    calc();
+    const o = e || { id: uid(), ts: Date.now() };
+    Object.assign(o, {
+      date: q('d').value || todayStr(),
+      odo: num('o'),
+      type: q('t').value,
+      price: num('p'),
+      total: num('tt') || Math.round(num('l') * num('p')),
+      liters: num('l') || (num('p') ? Math.round((num('tt') / num('p')) * 100) / 100 : 0),
+      full: q('f').checked
+    });
+    S.fuel = S.fuel || [];
+    if (!e) S.fuel.push(o);
+    if (o.price) (S.fuelPrice = S.fuelPrice || {})[o.type] = o.price;
+    const sv = q('v')?.value;
+    o.vid = sv || o.vid || '';
+    const vm = fuelVeh(o.vid);
+    if (sv && !e) S.fuelVid = sv;
+    if (o.odo > (vm.odo || 0)) vm.odo = o.odo;
+    if (!e && q('fin')?.checked && o.total) {
+      o.exp = uid();
+      S.expense.push({ id: o.exp, name: 'Fuel', amount: o.total, date: o.date });
+    }
+    // pengeluaran Finance yang nyambung ikut diubah
+    const lx = e && o.exp && S.expense.find(x => x.id === o.exp);
+    if (lx) Object.assign(lx, { amount: o.total, date: o.date });
+    save();
+    md.remove();
+    pFuel();
+    toast(e ? 'Fill-up updated' : 'Fill-up logged');
+  };
+  md.querySelector('[data-del]')?.addEventListener('click', () => {
+    if (
+      !confirm(
+        e.exp && S.expense.some(x => x.id === e.exp)
+          ? 'Delete this fill-up? Its Finance expense will be deleted too.'
+          : 'Delete this fill-up?'
+      )
+    )
+      return;
+    S.fuel = S.fuel.filter(x => x !== e);
+    if (e.exp) S.expense = S.expense.filter(x => x.id !== e.exp);
+    save();
+    md.remove();
+    pFuel();
+  });
+}
+function pMotor() {
+  const m = motor();
+  if (!m) return go('motor');
+  const lock = !m.spec,
+    items = lock
+      ? []
+      : m.items.filter(it => hit(it.name)).sort((a, b) => dueOf(a, m.odo).score - dueOf(b, m.odo).score);
+  const dd = DOCS.filter(d => d[2] === 'date' && m.doc?.[d[0]]).map(d =>
+    Math.ceil((new Date(m.doc[d[0]]) - new Date().setHours(0, 0, 0, 0)) / 864e5)
+  );
+  const late = items.filter(i => dueOf(i, m.odo).cls === 'late').length + dd.filter(x => x < 0).length,
+    soon = items.filter(i => dueOf(i, m.odo).cls === 'soon').length + dd.filter(x => x >= 0 && x <= 30).length;
+  M.innerHTML =
+    head('', 'Vehicle') +
+    vehTabs(
+      `<span style="margin-left:auto;display:flex;gap:8px;align-items:center"><button class="btn rnd" id="mspec" title="Edit specs">${ic('quick')}</button>${lock ? '' : `<button class="btn rnd" id="madd2" title="Add part">${ic('plus')}</button>${sbox()}`}</span>`
+    ) +
+    `<div class="card"><div class="row" style="align-items:center"><span class="muted">${[m.odo ? (+m.odo).toLocaleString(NLOC()) + ' km' : 'No odometer yet', m.doc?.plat].filter(Boolean).map(esc).join(' · ')}</span><span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center">${late ? `<span class="dl late">${late} overdue</span>` : ''}${soon ? `<span class="dl soon">${soon} due soon</span>` : ''}${!late && !soon ? `<span class="muted" style="display:inline-flex;gap:6px;align-items:center">${ic('ok')} All good</span>` : ''}<button class="link" id="etlecp">${ic('copy')} Copy plate, frame, engine</button><a class="link" href="https://samsatdigital.id/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;gap:8px;align-items:center">${ic('wallet')} Check tax</a><a class="btn live" href="https://konfirmasi-etle.polri.go.id/#/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;gap:8px;align-items:center">${ic('siren')} Check ETLE</a></span></div></div>
+  ${
+    lock
+      ? `<h2>Parts</h2><div class="card" style="text-align:center;padding:28px 20px"><span class="pic" style="margin:0 auto 10px">${ic('gear')}</span><b>Parts are locked</b><div class="muted" style="margin:6px 0 14px">Fill in this vehicle’s specs first so the parts list matches it.</div><button class="btn" id="munl">Fill in specs</button></div>`
+      : `<h2>Parts</h2>
+  <div class="pgrid">${items
+    .map(it => {
+      const d = dueOf(it, m.odo);
+      return `<div class="card pc" data-id="${it.id}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="pic">${partIcon(it.name)}</span><span style="flex:1;min-width:0"><b>${esc(it.name)}</b><br><span class="muted">Every ${[it.km && it.km.toLocaleString(NLOC()) + ' km', it.mo && it.mo + ' months'].filter(Boolean).join(' / ')}</span></span></div>
+    <div class="bar" style="margin:14px 0 8px"><div style="width:${d.pct}%;background:${d.cls === 'late' ? 'var(--live)' : d.cls === 'soon' ? '#d9a500' : 'var(--ink)'}"></div></div>
+    <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:13px">${it.lastDate || it.lastKm !== '' ? 'Last ' + [it.lastDate && fmt(it.lastDate), it.lastKm !== '' && (+it.lastKm).toLocaleString(NLOC()) + ' km'].filter(Boolean).join(', ') : 'No data yet'}</span><span class="dl ${d.cls}" style="margin-left:0">${d.txt}</span></div>
+    <div class="row" style="margin-top:12px"><button class="opt" data-done style="flex:1">${ic('check')} Replaced</button><button class="btn rnd" data-ed title="Edit">${ic('quick')}</button></div></div>`;
+    })
+    .join('')}</div>`
+  }
+  <h2>Service history</h2><div class="card">${
+    m.log.length
+      ? m.log
+          .filter(l => hit(l.name, l.note))
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .map(
+            l =>
+              `<div class="task"><span class="tt"><b>${esc(l.name)}</b><br><span class="muted">${fmt(l.date)}${l.km !== '' ? ' · ' + (+l.km).toLocaleString(NLOC()) + ' km' : ''}${l.note ? ' · ' + esc(l.note) : ''}</span></span><span style="margin-left:auto;font-weight:600">${l.cost ? rp(l.cost) : ''}</span></div>`
+          )
+          .join('')
+      : '<div class="empty" style="padding:10px 0">No history yet.</div>'
+  }</div>`;
+  $('#etlecp').onclick = () => {
+    const d = m.doc || {},
+      t = [
+        ['Plate', d.plat],
+        ['Frame', d.rangka],
+        ['Engine', d.mesin]
+      ]
+        .filter(x => x[1])
+        .map(x => x.join(': '))
+        .join('\n');
+    if (!t) return toast('Fill in plate, frame and engine numbers first');
+    navigator.clipboard?.writeText(t).then(
+      () => toast('Copied, just paste it on the ETLE site'),
+      () => toast('Couldn’t copy')
+    );
+  };
+  vehWire();
+  $('#mspec').onclick = () => specForm();
+  $('#munl') && ($('#munl').onclick = () => specForm());
+  if (lock) return;
+  $('#madd2').onclick = () => editPart();
+  M.querySelectorAll('.pc[data-id]').forEach(r => {
+    const it = m.items.find(x => x.id === r.dataset.id);
+    r.querySelector('[data-done]').onclick = () => donePart(it);
+    r.querySelector('[data-ed]').onclick = () => editPart(it);
+  });
+}
+function donePart(it) {
+  const m = motor(),
+    today = todayStr();
+  const md =
+    modal(`<h1>${esc(it.name)}</h1><div class="grid2"><div><label>Date</label><input type="date" name="d" value="${today}"></div><div><label>Odometer (km)</label><input type="number" name="k" value="${m.odo || ''}"></div></div>
+    <div class="grid2"><div><label>Cost (optional)</label><input type="number" name="c" min="0" placeholder="0"></div><div><label>Notes</label><input name="n" placeholder="Workshop, brand, etc."></div></div>
+    <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)"><input type="checkbox" name="f" checked style="width:18px;height:18px"> Add the cost to Finance (Motor service)</label>
+    <div class="row" style="margin-top:20px"><button class="btn" data-s>Save</button><button class="ghost" data-x>Cancel</button></div>`);
+  const v = n => md.querySelector(`[name=${n}]`).value;
+  md.querySelector('[data-x]').onclick = () => md.remove();
+  md.querySelector('[data-s]').onclick = () => {
+    const d = v('d') || today,
+      k = v('k'),
+      c = +v('c') || 0;
+    it.lastDate = d;
+    it.lastKm = k;
+    if (k && +k > m.odo) m.odo = +k;
+    m.log.push({ id: uid(), name: it.name, date: d, km: k, cost: c, note: v('n').trim() });
+    if (c && md.querySelector('[name=f]').checked)
+      S.expense.push({ id: uid(), name: isCar() ? 'Car service' : 'Motor service', amount: c, date: d });
+    save();
+    md.remove();
+    pMotor();
+  };
+}
+function editPart(it) {
+  const m = motor(),
+    e = it || { name: '', km: 0, mo: 0 };
+  const md = modal(`<h1>${it ? esc(it.name) : 'Baru'}</h1><label>Name</label><input name="n" value="${esc(e.name)}">
+    <div class="grid2"><div><label>Interval km (0 = none)</label><input type="number" name="k" value="${e.km}"></div><div><label>Interval months (0 = none)</label><input type="number" name="b" value="${e.mo}"></div></div>
+    <div class="grid2"><div><label>Last replaced</label><input type="date" name="ld" value="${esc(e.lastDate || '')}"></div><div><label>At km</label><input type="number" name="lk" value="${esc(e.lastKm ?? '')}"></div></div>
+    <div class="row" style="margin-top:20px"><button class="btn" data-s>Save</button><button class="ghost" data-x>Cancel</button>${it ? `<button class="icbtn" data-del title="Delete">${ic('trash')}</button>` : ''}</div>`);
+  const v = n => md.querySelector(`[name=${n}]`).value;
+  md.querySelector('[data-x]').onclick = () => md.remove();
+  md.querySelector('[data-del]')?.addEventListener('click', () => {
+    if (confirm(`Delete ${it.name}?`)) {
+      m.items = m.items.filter(x => x !== it);
+      save();
+      md.remove();
+      pMotor();
+    }
+  });
+  md.querySelector('[data-s]').onclick = () => {
+    if (!v('n').trim()) return;
+    const o = it || { id: uid() };
+    Object.assign(o, {
+      name: v('n').trim(),
+      km: +v('k') || 0,
+      mo: +v('b') || 0,
+      lastDate: v('ld'),
+      lastKm: v('lk')
+    });
+    if (!it) m.items.push(o);
+    save();
+    md.remove();
+    pMotor();
+  };
+}
+
+/* ---------- finance ---------- */
+const CATS = {
+  income: [
+    ['Salary', 'briefcase'],
+    ['Part-time', 'clock'],
+    ['Freelance', 'laptop'],
+    ['Allowance', 'coins'],
+    ['Bonus', 'award'],
+    ['Scholarship', 'grad'],
+    ['Sales', 'store'],
+    ['Investment', 'trend'],
+    ['Bank interest', 'bank'],
+    ['Cashback', 'percent'],
+    ['Refund', 'refund'],
+    ['Loan received', 'users'],
+    ['Gift', 'gift'],
+    ['Holiday bonus', 'sparkle'],
+    ['Other', 'package']
+  ],
+  expense: [
+    ['Food', 'utensils'],
+    ['Snacks & coffee', 'coffee'],
+    ['Groceries', 'cart'],
+    ['Fuel', 'fuel'],
+    ['Ride hailing & transport', 'scooter'],
+    ['Parking & tolls', 'parking'],
+    ['Motor service', 'wrench'],
+    ['Car service', 'car'],
+    ['Rent', 'home'],
+    ['Electricity & water', 'bulb'],
+    ['Phone & data', 'phone'],
+    ['Subscription', 'tv'],
+    ['Tuition', 'grad'],
+    ['Books & stationery', 'book'],
+    ['Printing & copies', 'printer'],
+    ['Clothing', 'shirt'],
+    ['Skincare & care', 'droplet'],
+    ['Health', 'pulse'],
+    ['Game', 'game'],
+    ['Entertainment', 'film'],
+    ['Travel', 'plane'],
+    ['Gifts for others', 'gift'],
+    ['Donations', 'heart'],
+    ['Debt payment', 'swap'],
+    ['Taxes & fees', 'receipt'],
+    ['Installments', 'card'],
+    ['Pets', 'paw'],
+    ['Other', 'package']
+  ]
+};
+const catName = n => String(n).replace(/^[^A-Za-z0-9]+\s*/, '');
+const catIcon = (k, n) => ic((CATS[k].find(c => c[0] === catName(n)) || [0, 'package'])[1]);
+const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+// warna tetap per kategori (income lanjut ke expense biar gak ada yang kembar)
+const catColor = (k, n) => {
+  const i = Math.max(
+      0,
+      CATS[k].findIndex(c => c[0] === catName(n))
+    ),
+    f = (i * 0.618034) % 1;
+  // income: hijau to biru, expense: ungu, merah, oranye, kuning. Jadi di slide Cashflow masuk/keluar gampang dibedain
+  return k === 'income'
+    ? `hsl(${Math.round(95 + f * 130)} ${i % 2 ? 55 : 65}% ${i % 3 ? 44 : 54}%)`
+    : `hsl(${Math.round(270 + f * 150) % 360} ${i % 2 ? 62 : 72}% ${i % 3 ? 50 : 58}%)`;
+};
+let finSlide = 0,
+  finMonth = '';
+function donut(segs, label, val, sign) {
+  const T = segs.reduce((t, x) => t + x.v, 0),
+    C = 2 * Math.PI * 84,
+    gap = segs.length > 1 ? C * 0.012 : 0;
+  let a = 0;
+  const hide = S.finHide,
+    amt = hide ? 'Rp ••••••' : (sign && val < 0 ? '-' : '') + rp(Math.abs(val));
+  const arcs = T
+    ? segs
+        .map(x => {
+          const f = x.v / T,
+            o = `<circle cx="100" cy="100" r="84" stroke="${x.c}" stroke-dasharray="${Math.max(f * C - gap, 0.5)} ${C}" stroke-dashoffset="${-a * C}"><title>${esc(x.n)}</title></circle>`;
+          x.mid = a + f / 2;
+          x.f = f;
+          a += f;
+          return o;
+        })
+        .join('')
+    : `<circle cx="100" cy="100" r="84" stroke="var(--line)"></circle>`;
+  const badges = T
+    ? segs
+        .filter(x => x.f >= 0.07)
+        .map(x => {
+          const t = x.mid * 2 * Math.PI - Math.PI / 2;
+          return `<span class="dbadge" style="left:${50 + Math.cos(t) * 42}%;top:${50 + Math.sin(t) * 42}%;color:${x.c}" title="${esc(x.n)}">${x.i}</span>`;
+        })
+        .join('')
+    : '';
+  return `<div class="dnut"><svg viewBox="0 0 200 200">${arcs}</svg>${badges}<div class="dmid"><span class="step">${label}</span><b style="${sign && !hide ? `color:${val < 0 ? 'var(--live)' : '#3f8a4a'}` : ''}">${T ? amt : 'No data yet'}</b>${T ? `<button class="deye" id="deye" title="${hide ? 'Show' : 'Hide'} amounts">${ic(hide ? 'eyeoff' : 'eye')}</button>` : ''}</div></div>`;
+}
+let finTab = 'cash';
+function pFinance() {
+  const today = todayStr();
+  const sum = a => a.reduce((t, x) => t + x.amount, 0);
+  const box = (
+    k,
+    title
+  ) => `<div class="fbox" data-k="${k}"><div class="card"><div class="step">${title}</div><div class="stat ${k === 'income' ? 'pos' : 'neg'}">${rp(sum(S[k]))}</div>
+    <div class="frow"><select data-n><option value="">Choose category</option>${CATS[k].map(c => `<option>${c[0]}</option>`).join('')}</select><input type="number" min="0" placeholder="Amount" data-a><input type="date" value="${today}" data-d><button class="btn rnd" data-add title="Add">${ic('plus')}</button></div></div>
+    <div class="card flist" style="margin-top:12px">${
+      [...S[k]]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map(
+          x =>
+            `<div class="task" data-id="${x.id}"><span class="pic sm">${catIcon(k, x.name)}</span><span class="tt">${esc(catName(x.name))}<br><span class="muted">${fmt(x.date)}</span></span><span style="margin-left:auto;font-weight:600">${rp(x.amount)}</span><button class="x" data-del>${ic('x')}</button></div>`
+        )
+        .join('') || '<div class="empty">No data yet.</div>'
+    }</div></div>`;
+  const months = {};
+  [...S.income.map(x => [x, 1]), ...S.expense.map(x => [x, -1])].forEach(([x, s]) => {
+    const m = x.date.slice(0, 7);
+    months[m] = months[m] || { i: 0, e: 0 };
+    s > 0 ? (months[m].i += x.amount) : (months[m].e += x.amount);
+  });
+  const ms = Object.keys(months).sort().reverse(),
+    I = sum(S.income),
+    E = sum(S.expense),
+    B = I - E;
+  const ftabs = `<div class="row vtabs">${[
+    ['cash', 'pie', 'Cashflow'],
+    ['income', 'up', 'Income'],
+    ['expense', 'down', 'Expense']
+  ]
+    .map(([k, i, l]) => `<button class="opt ${finTab === k ? 'on' : ''}" data-ft="${k}">${ic(i)} ${l}</button>`)
+    .join('')}</div>`;
+  if (finTab !== 'cash') {
+    M.innerHTML =
+      head('Money', 'Finance') +
+      ftabs +
+      `<div class="fin1">${box(finTab, finTab === 'income' ? 'Income' : 'Expense')}</div>`;
+    finWire();
+    return;
+  }
+  M.innerHTML =
+    head('Money', 'Finance') +
+    ftabs +
+    `<div class="card" id="dcard"></div>
+  <div class="card" style="margin-top:12px">${
+    ms
+      .map(m => {
+        const v = months[m],
+          n = v.i - v.e;
+        return `<div class="task"><span class="tt"><b>${new Date(m + '-01').toLocaleDateString(LOC(), { month: 'long', year: 'numeric' })}</b><br><span class="muted">In ${rp(v.i)} · Out ${rp(v.e)}</span></span><span class="dl" style="color:${n < 0 ? 'var(--live)' : '#3f8a4a'}">${n < 0 ? '-' : '+'}${rp(Math.abs(n))}</span></div>`;
+      })
+      .join('') || '<div class="empty">No data yet.</div>'
+  }</div>`;
+  const drawD = () => {
+    if (!months[finMonth]) finMonth = ms[0] || '';
+    const inM = x => !finMonth || x.date.startsWith(finMonth);
+    const grp = k => {
+      const g = {};
+      S[k].filter(inM).forEach(x => {
+        const n = catName(x.name);
+        g[n] = (g[n] || 0) + x.amount;
+      });
+      return Object.entries(g)
+        .sort((a, b) => b[1] - a[1])
+        .map(([n, v]) => ({ n, v, k, c: catColor(k, n), i: catIcon(k, n) }));
+    };
+    const gi = grp('income'),
+      ge = grp('expense'),
+      ti = gi.reduce((t, x) => t + x.v, 0),
+      te = ge.reduce((t, x) => t + x.v, 0);
+    const SL = [
+        ['Total Earning', gi, ti, 0],
+        ['Total Spending', ge, te, 0],
+        ['Total Cashflow', [...gi, ...ge], ti - te, 1]
+      ],
+      [lb, sg, val, sign] = SL[finSlide];
+    const tot = sg.reduce((t, x) => t + x.v, 0),
+      row = x =>
+        `<div class="lr"><span class="sw" style="background:${x.c}"></span><span style="flex:1">${esc(x.n)}</span><b>${S.finHide ? '••••' : rp(x.v)}</b><span class="pc2">${Math.round((x.v / tot) * 100)}%</span></div>`;
+    const leg = !tot
+      ? '<div class="empty">No data in this period.</div>'
+      : sign
+        ? `<h4>In · ${S.finHide ? '••••' : rp(ti)}</h4>${gi.map(row).join('')}<h4>Out · ${S.finHide ? '••••' : rp(te)}</h4>${ge.map(row).join('')}`
+        : sg.map(row).join('');
+    $('#dcard').innerHTML =
+      `${ms.length ? `<select id="dmon" style="max-width:260px">${ms.map(m => `<option value="${m}" ${m === finMonth ? 'selected' : ''}>${new Date(m + '-01').toLocaleDateString(LOC(), { month: 'long', year: 'numeric' })}</option>`).join('')}</select>` : ''}
+      <div class="dwrap"><div>${donut(sg, lb, val, sign)}<div class="dnav"><button id="dprev" ${finSlide ? '' : 'disabled'} title="Previous">${ic('left')}</button><span class="ddots">${SL.map((_, i) => `<i class="${i === finSlide ? 'on' : ''}" data-ds="${i}"></i>`).join('')}</span><button id="dnext" ${finSlide < 2 ? '' : 'disabled'} title="Next">${ic('right')}</button></div></div><div class="dleg">${leg}</div></div>`;
+    const go2 = i => {
+      finSlide = Math.max(0, Math.min(2, i));
+      drawD();
+    };
+    $('#dprev').onclick = () => go2(finSlide - 1);
+    $('#dnext').onclick = () => go2(finSlide + 1);
+    $('#dcard')
+      .querySelectorAll('[data-ds]')
+      .forEach(d => (d.onclick = () => go2(+d.dataset.ds)));
+    const dm = $('#dmon');
+    if (dm)
+      dm.onchange = e => {
+        finMonth = e.target.value;
+        drawD();
+      };
+    const ey = $('#deye');
+    if (ey)
+      ey.onclick = () => {
+        S.finHide = !S.finHide;
+        save();
+        drawD();
+      };
+  };
+  drawD();
+  finWire();
+  const byCat = {};
+  S.expense.forEach(x => (byCat[catName(x.name)] = (byCat[x.name] || 0) + x.amount));
+  const top = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+  if (top.length)
+    M.insertAdjacentHTML(
+      'beforeend',
+      `<h2>Expense by category</h2><div class="card">${top.map(([c, v]) => `<div class="task" style="flex-wrap:wrap"><span class="pic sm">${catIcon('expense', c)}</span><span class="tt">${esc(c)}</span><span style="margin-left:auto;font-weight:600">${rp(v)}</span><div class="bar" style="flex-basis:100%"><div style="width:${(v / E) * 100}%;background:var(--live)"></div></div></div>`).join('')}</div>`
+    );
+}
+function finWire() {
+  const today = todayStr();
+  M.querySelectorAll('[data-ft]').forEach(
+    b =>
+      (b.onclick = () => {
+        finTab = b.dataset.ft;
+        pFinance();
+      })
+  );
+  M.querySelectorAll('.fbox[data-k]').forEach(c => {
+    const k = c.dataset.k,
+      q = s => c.querySelector(s);
+    const add = () => {
+      const a = +q('[data-a]').value;
+      if (!q('[data-n]').value.trim() || !(a > 0)) return toast('Choose a category and enter an amount');
+      S[k].push({ id: uid(), name: q('[data-n]').value.trim(), amount: a, date: q('[data-d]').value || today });
+      save();
+      pFinance();
+    };
+    q('[data-add]').onclick = add;
+    c.querySelectorAll('[data-n],[data-a]').forEach(
+      i =>
+        (i.onkeydown = e => {
+          if (e.key === 'Enter') add();
+        })
+    );
+    c.querySelectorAll('[data-del]').forEach(
+      b =>
+        (b.onclick = () => {
+          if (!confirm('Delete this entry?')) return;
+          const id = b.closest('[data-id]').dataset.id;
+          S[k] = S[k].filter(x => x.id !== id);
+          save();
+          pFinance();
+        })
+    );
+  });
+}
+
+/* ---------- cloud sync (GitHub Gist rahasia, isinya dienkripsi pakai sync password) ----------
+   Semua data persona (S + cover) di-gzip, dienkripsi AES-GCM, terus disimpen di 1 gist.
+   Token & password cuma disimpen di device ini (persona.sync), gak ikut ke-upload atau ke-export. */
+const SYK = 'persona.sync',
+  GFILE = 'persona.enc';
+let syT = 0,
+  syBusy = false,
+  syApplying = false;
+const syncCfg = () => {
+  try {
+    return JSON.parse(localStorage.getItem(SYK) || 'null');
+  } catch (_) {
+    return null;
+  }
+};
+const setSync = c => {
+  try {
+    c ? localStorage.setItem(SYK, JSON.stringify(c)) : localStorage.removeItem(SYK);
+  } catch (_) {}
+};
+const b64e = u => {
+  let s = '';
+  for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
+  return btoa(s);
+};
+const b64d = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function syKey(pw, salt) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 200000, hash: 'SHA-256' },
+    k,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+const gz = t => new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+const ungz = b => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+async function syEnc(t, pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)),
+    iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await syKey(pw, salt), await gz(t));
+  return JSON.stringify({ v: 1, salt: b64e(salt), iv: b64e(iv), ct: b64e(new Uint8Array(ct)) });
+}
+async function syDec(t, pw) {
+  const o = JSON.parse(t);
+  return ungz(
+    await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(o.iv) }, await syKey(pw, b64d(o.salt)), b64d(o.ct))
+  );
+}
+async function gh(c, path, opt = {}) {
+  const r = await fetch('https://api.github.com' + path, {
+    ...opt,
+    cache: 'no-store',
+    headers: {
+      Authorization: 'Bearer ' + c.tok,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    }
+  });
+  if (r.status === 401) throw new Error('token');
+  if (!r.ok) {
+    const e = new Error('http ' + r.status);
+    e.status = r.status;
+    e.scopes = r.headers.get('x-oauth-scopes');
+    throw e;
+  }
+  return r.json();
+}
+async function syFind(c) {
+  for (let p = 1; p <= 10; p++) {
+    const l = await gh(c, `/gists?per_page=100&page=${p}`);
+    const g = l.find(x => x.description === 'persona-sync' && x.files?.[GFILE]);
+    if (g) return g.id;
+    if (l.length < 100) break;
+  }
+  return null;
+}
+async function syRead(c) {
+  const g = await gh(c, '/gists/' + c.gid),
+    f = g.files?.[GFILE];
+  if (!f) return null;
+  const txt = f.truncated ? await (await fetch(f.raw_url, { cache: 'no-store' })).text() : f.content;
+  return JSON.parse(await syDec(txt, c.pw));
+}
+const localT = () => +localStorage.getItem(KEY + '.t') || 0;
+async function syPush() {
+  const c = syncCfg();
+  if (!c?.gid || !net() || syBusy) return;
+  syBusy = true;
+  try {
+    const t = localT() || Date.now(),
+      content = await syEnc(JSON.stringify({ t, d: await serFull() }), c.pw);
+    await gh(c, '/gists/' + c.gid, {
+      method: 'PATCH',
+      body: JSON.stringify({ files: { [GFILE]: { content } } })
+    });
+    setSync({ ...syncCfg(), rt: t, last: Date.now(), err: '' });
+  } catch (e) {
+    setSync({ ...syncCfg(), err: e.message === 'token' ? 'token' : 'net' });
+  } finally {
+    syBusy = false;
+    syStat();
+  }
+}
+function syncSoon() {
+  if (syApplying || !syncCfg()?.gid) return;
+  clearTimeout(syT);
+  syT = setTimeout(syPush, 6000);
+}
+function syApply(p) {
+  syApplying = true;
+  try {
+    S = Object.assign({}, blank, JSON.parse(p.d));
+    normS();
+    save();
+    localStorage.setItem(KEY + '.t', p.t);
+    applyTheme();
+    applyZoom();
+    renderNav();
+    render();
+  } finally {
+    syApplying = false;
+  }
+}
+// ambil dari cloud: yang lebih baru menang (device ini atau cloud)
+async function syPull(force) {
+  const c = syncCfg();
+  if (!c?.gid || !net() || syBusy) return;
+  syBusy = true;
+  let p = null;
+  try {
+    p = await syRead(c);
+    setSync({ ...syncCfg(), err: '' });
+  } catch (e) {
+    setSync({ ...syncCfg(), err: e.message === 'token' ? 'token' : e.name === 'OperationError' ? 'pw' : 'net' });
+  } finally {
+    syBusy = false;
+  }
+  if (p && (force || p.t > localT())) {
+    syApply(p);
+    setSync({ ...syncCfg(), rt: p.t, last: Date.now() });
+    toast('Synced from cloud');
+  } else if (p && localT() > p.t) await syPush();
+  else if (p) setSync({ ...syncCfg(), last: Date.now() });
+  syStat();
+}
+// alasan gagal connect yang jelas, biar tau harus benerin apa
+function syWhy(e) {
+  const st = e.status;
+  if (e.message === 'token')
+    return 'GitHub rejected this token (401).\n\nThe token is wrong, expired, or was deleted. Make a new one and paste it again. Check there is no space at the start or end.';
+  if (st === 403 || st === 404)
+    return `This token can't use Gists (${st}).\n\nClassic token: tick the "gist" scope.\nFine-grained token: Account permissions > Gists > Read and write.\n\nThen paste the new token again.`;
+  if (e instanceof TypeError)
+    return 'Couldn’t reach GitHub. Check your internet, VPN, or content blocker, then try again.';
+  return 'Couldn’t connect to GitHub (' + (e.message || 'unknown error') + '). Try again.';
+}
+async function syConnect(tok, pw) {
+  const c = { tok: tok.trim(), pw };
+  if (!c.tok || pw.length < 6) return toast('Enter your token and a sync password (6+ characters)');
+  if (!net()) return toast(offMsg());
+  toast('Connecting…');
+  try {
+    c.gid = await syFind(c);
+    if (c.gid) {
+      let p;
+      try {
+        p = await syRead(c);
+      } catch (e) {
+        return toast(e.name === 'OperationError' ? 'Wrong sync password' : 'Couldn’t read cloud data');
+      }
+      setSync(c);
+      if (
+        p &&
+        confirm(
+          `Cloud data found (saved ${new Date(p.t).toLocaleString(LOC())}). Replace this device’s data with it?\n\nCancel keeps this device’s data and uploads it instead.`
+        )
+      ) {
+        syApply(p);
+        setSync({ ...c, rt: p.t, last: Date.now() });
+        toast('Synced from cloud');
+      } else await syPush();
+    } else {
+      const g = await gh(c, '/gists', {
+        method: 'POST',
+        body: JSON.stringify({
+          description: 'persona-sync',
+          public: false,
+          files: { [GFILE]: { content: '{}' } }
+        })
+      });
+      c.gid = g.id;
+      setSync(c);
+      await syPush();
+      toast('Cloud sync is on');
+    }
+  } catch (e) {
+    alert(syWhy(e));
+  }
+  if (S.page === 'settings') render();
+}
+function syStat() {
+  const el = $('#syst'),
+    c = syncCfg();
+  if (!el || !c?.gid) return;
+  el.textContent =
+    c.err === 'token'
+      ? 'GitHub token was rejected. Disconnect and connect again with a new token.'
+      : c.err === 'pw'
+        ? 'Wrong sync password. Disconnect and connect again.'
+        : c.err === 'net'
+          ? 'Last sync failed, will retry.'
+          : c.last
+            ? 'Last synced ' + new Date(c.last).toLocaleString(LOC())
+            : 'Not synced yet';
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') syPull();
+});
+addEventListener('online', () => syPull());
+setTimeout(() => syPull(), 2500);
+/* ---------- welcome & setup: muncul sekali pas pertama buka ---------- */
+let onbStep = 0;
+const onbD = {};
+const isFresh = () =>
+  !S.onb &&
+  !S.priv &&
+  !S.me.user &&
+  !(
+    S.notes.length ||
+    S.quick.length ||
+    S.movies.length ||
+    S.series.length ||
+    S.songs.length ||
+    S.books.length ||
+    S.courses.length
+  );
+function onbStart() {
+  if (!isFresh()) return;
+  onbStep = 0;
+  let o = $('#onb');
+  if (!o) {
+    o = document.createElement('div');
+    o.id = 'onb';
+    document.body.append(o);
+  }
+  document.body.classList.add('onbon');
+  onbRender();
+}
+function onbEnd() {
+  S.onb = 1;
+  save();
+  $('#onb')?.remove();
+  document.body.classList.remove('onbon');
+  renderNav();
+  // HP: abis setup langsung ke daftar Workspace, bukan Quick Notes
+  if (isMobile()) goHub('Workspace');
+  else render();
+}
+function onbRender() {
+  const o = $('#onb');
+  if (!o) return;
+  const v = k => esc(onbD[k] || '');
+  const dots = `<div class="onbdots">${[0, 1, 2].map(i => `<i class="${i === onbStep ? 'on' : ''}"></i>`).join('')}</div>`;
+  const pages = [
+    `<div class="onbmid"><span class="onblogo"><svg class="mark" viewBox="8 8 84 84" aria-hidden="true">${document.querySelector('aside .mark')?.innerHTML || ''}</svg></span>
+     <h1>Welcome to persona</h1><p class="muted">One private place for your notes, courses, movies, books, songs, money and vehicles. Everything is saved on this device and works offline.</p></div>
+     <div class="onbbot"><button class="btn onbbig" data-onb="next">Continue</button></div>`,
+    `<div class="onbmid onbform"><h1>About you</h1><p class="muted">Name and birthday are encrypted with a PIN only you know.</p>
+     <label>Username</label><input id="ob-user" value="${v('user')}" autocomplete="off">
+     <label>Name</label><input id="ob-name" value="${v('name')}" autocomplete="off">
+     <label>Birthday</label><input id="ob-birth" type="date" value="${v('birth')}">
+     <label>Religion</label><select id="ob-rel"><option value="">Choose</option>${AGAMA.map(a => `<option ${onbD.rel === a ? 'selected' : ''}>${a}</option>`).join('')}<option value="-" ${onbD.rel === '-' ? 'selected' : ''}>Prefer not to say</option></select>
+     <label>PIN</label><input id="ob-pin" type="password" placeholder="At least 4 characters" autocomplete="new-password" data-lpignore data-1p-ignore>
+     <input id="ob-pin2" type="password" placeholder="Repeat PIN" autocomplete="new-password" data-lpignore data-1p-ignore style="margin-top:10px">
+     <div class="muted" style="margin-top:6px">The PIN can’t be recovered if you forget it.</div></div>
+     <div class="onbbot"><button class="btn onbbig" data-onb="me">Continue</button></div>`,
+    `<div class="onbmid onbform"><h1>Connect</h1><p class="muted">Optional. You can do this later in Settings.</p>
+     <h2>Cloud backup</h2><div class="muted">A GitHub token with the gist permission keeps an encrypted backup of your data.</div>
+     <div class="row" style="margin-top:10px"><a class="btn" href="https://github.com/settings/tokens/new?scopes=gist&description=persona%20sync" target="_blank" rel="noopener">${ic('ext')} Create GitHub token</a></div>
+     <label>GitHub token</label><input id="ob-tok" type="password" autocomplete="off" data-lpignore data-1p-ignore placeholder="ghp_...">
+     <label>Sync password</label><input id="ob-spw" type="password" autocomplete="new-password" data-lpignore data-1p-ignore placeholder="At least 6 characters">
+     <h2>Movies & Series</h2><div class="muted">A free TMDB key adds titles, posters, ratings and trailers.</div>
+     <div class="row" style="margin-top:10px"><a class="btn" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">${ic('ext')} Get TMDB API key</a></div>
+     <label>TMDB API key</label><input id="ob-tmdb" type="password" autocomplete="off" data-lpignore data-1p-ignore placeholder="API key or read access token"></div>
+     <div class="onbbot"><button class="btn onbbig" data-onb="done">Finish</button><button class="btn onbbig onbskip" data-onb="skip">Skip</button></div>`
+  ];
+  o.innerHTML = `<div class="onbin">${onbStep ? `<button class="onbback" data-onb="back" aria-label="Back">${ic('left')}</button>` : ''}${dots}${pages[onbStep]}</div>`;
+  o.scrollTop = 0;
+  o.querySelectorAll('[data-onb]').forEach(b => (b.onclick = () => onbAct(b.dataset.onb, b)));
+}
+async function onbAct(a, b) {
+  const val = id => ($('#' + id)?.value || '').trim();
+  if (a === 'back') {
+    onbStep--;
+    return onbRender();
+  }
+  if (a === 'next') {
+    onbStep = 1;
+    return onbRender();
+  }
+  if (a === 'skip') return onbEnd();
+  if (a === 'me') {
+    const d = { user: val('ob-user'), name: val('ob-name'), birth: val('ob-birth'), rel: val('ob-rel') },
+      pin = $('#ob-pin').value,
+      pin2 = $('#ob-pin2').value;
+    Object.assign(onbD, d);
+    if (!d.user || !d.name || !d.birth || !d.rel) return toast('Fill in username, name, birthday and religion');
+    if (pin.length < 4) return toast('PIN needs at least 4 characters');
+    if (pin !== pin2) return toast('The PINs don’t match');
+    if (!crypto.subtle) return toast('This browser doesn’t support encryption');
+    b.disabled = true;
+    S.me.user = d.user;
+    S.me.agama = d.rel === '-' ? '' : d.rel;
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    PRIV = { key: await dKey(pin, salt), salt, data: { name: d.name, birth: d.birth } };
+    await privSave();
+    PRIV = { key: null, salt: null, data: null };
+    delete onbD.name;
+    delete onbD.birth;
+    save();
+    onbStep = 2;
+    return onbRender();
+  }
+  if (a === 'done') {
+    const tok = val('ob-tok'),
+      pw = $('#ob-spw').value,
+      tm = val('ob-tmdb');
+    if (tok && pw.length < 6) return toast('Sync password needs at least 6 characters');
+    if (tm) {
+      S.tmdb = tm;
+      save();
+    }
+    b.disabled = true;
+    onbEnd();
+    if (tok) await syConnect(tok, pw);
+  }
+}
+/* ---------- settings ---------- */
+let setTab = 'profil';
+const mbS = x => (x / 1048576).toLocaleString(NLOC(), { maximumFractionDigits: x < 1048576 ? 2 : 1 });
+// cache = respons yang disimpen service worker dari luar (API, poster, font), bukan data atau cover milik user
+async function cacheSize() {
+  if (!self.caches) return null;
+  let t = 0;
+  for (const k of await caches.keys()) {
+    const c = await caches.open(k);
+    for (const r of await c.keys())
+      if (new URL(r.url).origin !== location.origin) {
+        const x = await c.match(r);
+        t += x ? +x.headers.get('content-length') || (x.type === 'opaque' ? 0 : (await x.clone().blob()).size) : 0;
+      }
+  }
+  return t;
+}
+async function clearCache() {
+  const n = (await cacheSize()) || 0;
+  if (self.caches)
+    for (const k of await caches.keys()) {
+      const c = await caches.open(k);
+      for (const r of await c.keys()) if (new URL(r.url).origin !== location.origin) await c.delete(r);
+    }
+  for (const o of [provCache, itcache]) for (const k in o) delete o[k];
+  S.songs.forEach(x => {
+    delete x.cvTried;
+  });
+  save();
+  return n;
+}
+/* ---------- profil privat: dienkripsi AES-GCM pakai PIN yang cuma user tau. PIN dan isinya gak pernah disimpen polos ---------- */
+const PROVS = [
+  'Aceh',
+  'Sumatera Utara',
+  'Sumatera Barat',
+  'Riau',
+  'Kepulauan Riau',
+  'Jambi',
+  'Bengkulu',
+  'Sumatera Selatan',
+  'Kepulauan Bangka Belitung',
+  'Lampung',
+  'Banten',
+  'DKI Jakarta',
+  'Jawa Barat',
+  'Jawa Tengah',
+  'DI Yogyakarta',
+  'Jawa Timur',
+  'Bali',
+  'Nusa Tenggara Barat',
+  'Nusa Tenggara Timur',
+  'Kalimantan Barat',
+  'Kalimantan Tengah',
+  'Kalimantan Selatan',
+  'Kalimantan Timur',
+  'Kalimantan Utara',
+  'Sulawesi Utara',
+  'Gorontalo',
+  'Sulawesi Tengah',
+  'Sulawesi Barat',
+  'Sulawesi Selatan',
+  'Sulawesi Tenggara',
+  'Maluku',
+  'Maluku Utara',
+  'Papua',
+  'Papua Barat',
+  'Papua Barat Daya',
+  'Papua Selatan',
+  'Papua Tengah',
+  'Papua Pegunungan'
+];
+const CTRY =
+  'AF AX AL DZ AS AD AO AI AQ AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BA BW BR IO BN BG BF BI CV KH CM CA KY CF TD CL CN CX CC CO KM CG CD CK CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF GA GM GE DE GH GI GR GL GD GP GU GT GG GN GW GY HT VA HN HK HU IS IN ID IR IQ IE IM IL IT JM JP JE JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU NF MK MP NO OM PK PW PS PA PG PY PE PH PN PL PT PR QA RE RO RU RW BL SH KN LC MF PM VC WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA GS SS ES LK SD SR SJ SE CH SY TW TJ TZ TH TL TG TK TO TT TN TR TM TC TV UG UA AE GB US UY UZ VU VE VN VG VI WF EH YE ZM ZW'.split(
+    ' '
+  );
+const ctryName = c => {
+  try {
+    return new Intl.DisplayNames([S.lang === 'id' ? 'id' : 'en'], { type: 'region' }).of(c);
+  } catch (_) {
+    return c;
+  }
+};
+const cityLbl = n => n.toLowerCase().replace(/(^|[\s.(])\S/g, m => m.toUpperCase());
+const APP_VER = '1.5',
+  APP_DATE = '17 Dec 2026';
+const EDU = [
+  ['tk', 'Kindergarten (TK)'],
+  ['sd', 'Elementary (SD)'],
+  ['smp', 'Junior high (SMP)'],
+  ['sma', 'Senior high (SMA/SMK)'],
+  ['kuliah', 'College']
+];
+let PRIV = { key: null, salt: null, data: null },
+  pvT = 0,
+  eduEdit = null;
+const pvd = () => PRIV.data || {};
+async function privSave() {
+  const { key, salt, data } = PRIV;
+  if (!key) return;
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(data)));
+  S.priv = { salt: b64(salt), iv: b64(iv), ct: b64(ct) };
+  save();
+}
+const privSoon = () => {
+  clearTimeout(pvT);
+  pvT = setTimeout(privSave, 400);
+};
+function privLock() {
+  eduEdit = null;
+  if (!PRIV.key) return;
+  clearTimeout(pvT);
+  privSave();
+  PRIV = { key: null, salt: null, data: null };
+}
+function privGate() {
+  return S.priv
+    ? `<div class="muted">Locked. Enter your PIN to see and edit your private profile and education.</div>
+    <input type="password" data-pvpin placeholder="PIN" autocomplete="off" data-lpignore data-1p-ignore style="margin-top:12px"><div class="row" style="margin-top:12px"><button class="btn" data-pvopen>Unlock</button><button class="link" data-pvreset>Forgot PIN</button></div>`
+    : `<div class="muted">Name, NIM, address, country, region, gender, relationship, hobbies and education are encrypted with a PIN only you know. Nobody can read them without it, and it can’t be recovered if you forget it.</div>
+    <input type="password" data-pvpin placeholder="New PIN (at least 4 characters)" autocomplete="new-password" data-lpignore data-1p-ignore style="margin-top:12px"><input type="password" data-pvpin2 placeholder="Repeat PIN" autocomplete="new-password" data-lpignore data-1p-ignore style="margin-top:10px">
+    <div class="row" style="margin-top:12px"><button class="btn" data-pvnew>Create PIN</button></div>`;
+}
+function privWire() {
+  const re = () => {
+    const y = M.scrollTop;
+    pSettings();
+    M.scrollTop = y;
+  };
+  M.querySelectorAll('[data-pvnew]').forEach(
+    b =>
+      (b.onclick = async () => {
+        const sec = b.closest('section'),
+          a = sec.querySelector('[data-pvpin]').value,
+          c = sec.querySelector('[data-pvpin2]').value;
+        if (a.length < 4) return toast('PIN needs at least 4 characters');
+        if (a !== c) return toast('The PINs don’t match');
+        if (!crypto.subtle) return toast('This browser doesn’t support encryption');
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        PRIV = { key: await dKey(a, salt), salt, data: {} };
+        await privSave();
+        toast('Private profile is on');
+        re();
+      })
+  );
+  M.querySelectorAll('[data-pvopen]').forEach(b => {
+    const sec = b.closest('section'),
+      inp = sec.querySelector('[data-pvpin]');
+    const go2 = async () => {
+      const x = S.priv;
+      try {
+        const salt = ub64(x.salt),
+          key = await dKey(inp.value, salt);
+        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(x.iv) }, key, ub64(x.ct));
+        PRIV = { key, salt, data: JSON.parse(new TextDecoder().decode(pt)) };
+        re();
+      } catch (_) {
+        inp.value = '';
+        toast('Wrong PIN');
+      }
+    };
+    b.onclick = go2;
+    inp.onkeydown = e => {
+      if (e.key === 'Enter') go2();
+    };
+  });
+  M.querySelectorAll('[data-pvreset]').forEach(
+    b =>
+      (b.onclick = () => {
+        if (
+          !confirm(
+            'Delete your private profile and education? Without the PIN they can’t be recovered. This can’t be undone.'
+          )
+        )
+          return;
+        delete S.priv;
+        PRIV = { key: null, salt: null, data: null };
+        save();
+        re();
+      })
+  );
+  M.querySelectorAll('[data-pvlock]').forEach(
+    b =>
+      (b.onclick = () => {
+        eduEdit = null;
+        privLock();
+        re();
+      })
+  );
+  M.querySelectorAll('[data-edopen]').forEach(
+    c =>
+      (c.onclick = () => {
+        eduEdit = c.dataset.edopen;
+        re();
+        M.querySelector('[data-ed]')?.focus();
+      })
+  );
+  M.querySelectorAll('[data-edsave]').forEach(
+    b =>
+      (b.onclick = async () => {
+        clearTimeout(pvT);
+        await privSave();
+        eduEdit = null;
+        toast('Saved');
+        re();
+      })
+  );
+  M.querySelectorAll('[data-pv]').forEach(
+    i =>
+      (i[i.tagName === 'SELECT' ? 'onchange' : 'oninput'] = () => {
+        const k = i.dataset.pv,
+          was = PRIV.data.country;
+        PRIV.data[k] = i.value.trim();
+        if (k === 'country' && ((was || 'ID') === 'ID') !== ((i.value || 'ID') === 'ID')) {
+          PRIV.data.region = '';
+          privSoon();
+          return re();
+        }
+        privSoon();
+      })
+  );
+  M.querySelectorAll('[data-ed]').forEach(
+    i =>
+      (i.oninput = () => {
+        const e = (PRIV.data.edu = PRIV.data.edu || {}),
+          o = (e[i.dataset.ed] = e[i.dataset.ed] || {});
+        o[i.dataset.f] = i.value.trim();
+        privSoon();
+      })
+  );
+}
+// search isi Settings: nyari judul bagian, nama kolom, dan pilihan di semua tab Settings
+const STN = {
+  profil: 'Profile',
+  edu: 'Education',
+  tampilan: 'Appearance',
+  app: 'Apps',
+  data: 'Data',
+  about: 'About'
+};
+function setFind() {
+  const q = Q(),
+    st = M.querySelector('.stabs');
+  if (!q || !st) return;
+  const res = [];
+  st.querySelectorAll('section[data-sec]').forEach(sec =>
+    sec.querySelectorAll('h2,label').forEach(el => {
+      const t = el.textContent.trim();
+      if (t && t.toLowerCase().includes(q) && t.length < 80) res.push([sec.dataset.sec, t, el]);
+    })
+  );
+  st.style.display = 'none';
+  const box = document.createElement('div');
+  box.className = 'hub';
+  box.style.maxWidth = '460px';
+  box.innerHTML = res.length
+    ? res
+        .slice(0, 40)
+        .map(
+          ([sec, t], i) =>
+            `<div class="hi" data-sf="${i}"><span style="min-width:0"><b style="display:block;font-weight:600">${esc(t)}</b><span class="muted" style="font-size:13px">${STN[sec] || sec}</span></span><span class="chev" style="margin-left:auto">${ic('right')}</span></div>`
+        )
+        .join('')
+    : '<div class="empty pe">Nothing found in Settings.</div>';
+  st.before(box);
+  box.querySelectorAll('[data-sf]').forEach(
+    b =>
+      (b.onclick = () => {
+        const [sec, t] = res[+b.dataset.sf];
+        srch.open.settings = false;
+        srch.q.settings = '';
+        setTab = sec;
+        render();
+        const el = [...M.querySelectorAll(`section[data-sec="${sec}"] h2,section[data-sec="${sec}"] label`)].find(
+          x => x.textContent.trim() === t
+        );
+        if (el) {
+          el.scrollIntoView({ block: 'center' });
+          el.classList.add('sflash');
+          setTimeout(() => el.classList.remove('sflash'), 1600);
+        }
+      })
+  );
+}
+function pSettings() {
+  if (PRIV.key && S.me.name) {
+    if (!PRIV.data.name) PRIV.data.name = S.me.name;
+    delete S.me.name;
+    privSoon();
+    save();
+  }
+  if (PRIV.key && PRIV.data.user !== undefined) {
+    if (!S.me.user) S.me.user = PRIV.data.user;
+    delete PRIV.data.user;
+    privSoon();
+    save();
+  }
+  M.innerHTML =
+    head('', 'Settings') +
+    `<div class="row">${[
+      ['profil', 'notes', 'Profile'],
+      ['edu', 'grad', 'Education'],
+      ['tampilan', 'sun', 'Appearance'],
+      ['app', 'play', 'Apps'],
+      ['data', 'down', 'Data'],
+      ['about', 'info', 'About']
+    ]
+      .map(([v, i, l]) => `<button class="opt ${setTab === v ? 'on' : ''}" data-st="${v}">${ic(i)} ${l}</button>`)
+      .join('')}<span style="margin-left:auto;display:flex;gap:8px">${sbox()}</span></div>
+    <div class="stabs" data-on="${setTab}" style="max-width:460px"><section data-sec="profil">
+    <h2>Profile</h2><label>Username</label><input id="su" value="${esc(S.me.user || '')}" autocomplete="off"><label>Class</label><input id="sk" value="${esc(S.me.kelas)}" placeholder="TI 3A"><div class="muted" id="skh" style="margin-top:6px">${/\d/.test(S.me.kelas || '') ? `Courses will open on semester ${S.sem || 3}.` : ''}</div>
+    <label>City</label><select id="scity"><option>${esc(cityLbl(sholatCfg().mqName || sholatCfg().city || '') || 'Choose city')}</option></select>
+    <label>Religion</label><select id="sa"><option value="">Not set</option>${AGAMA.map(a => `<option ${S.me.agama === a ? 'selected' : ''}>${a}</option>`).join('')}</select>
+    <div class="muted" style="margin-top:6px">Choose Islam to show the Pray menu.</div>
+    <h2>Private</h2>${
+      PRIV.key
+        ? `<label>Name</label><input data-pv="name" value="${esc(pvd().name || '')}" autocomplete="off"><label>Birthday</label><input type="date" data-pv="birth" value="${esc(pvd().birth || '')}">
+    <label>NIM</label><input data-pv="nim" value="${esc(pvd().nim || '')}" inputmode="numeric" autocomplete="off">
+    <label>Address</label><textarea data-pv="addr" rows="3">${esc(pvd().addr || '')}</textarea>
+    <label>Country</label><select data-pv="country"><option value="">Not set</option>${CTRY.map(c => [c, ctryName(c)])
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([c, n]) => `<option value="${c}" ${pvd().country === c ? 'selected' : ''}>${esc(n)}</option>`)
+      .join('')}</select>
+    <label>Region</label>${!pvd().country || pvd().country === 'ID' ? `<select data-pv="region"><option value="">Not set</option>${PROVS.map(g => `<option ${pvd().region === g ? 'selected' : ''}>${g}</option>`).join('')}</select>` : `<input data-pv="region" value="${esc(pvd().region || '')}" placeholder="State or province" autocomplete="off">`}
+    <label>Gender</label><select data-pv="gender"><option value="">Not set</option>${['Male', 'Female'].map(g => `<option ${pvd().gender === g ? 'selected' : ''}>${g}</option>`).join('')}</select>
+    <label>Relationship</label><select data-pv="rel"><option value="">Not set</option>${['Single', 'In a relationship', 'Engaged', 'Married'].map(g => `<option ${pvd().rel === g ? 'selected' : ''}>${g}</option>`).join('')}</select>
+    <label>Hobbies</label><input data-pv="hobby" value="${esc(pvd().hobby || '')}" placeholder="Reading, futsal, music" autocomplete="off">
+    <div class="row" style="margin-top:16px"><button class="ghost" data-pvlock>${ic('lock')} Lock</button></div>`
+        : privGate()
+    }
+    </section><section data-sec="edu"><h2>Education</h2>${
+      PRIV.key
+        ? EDU.map(([k, l]) => {
+            const e = (pvd().edu || {})[k] || {};
+            return eduEdit === k
+              ? `<div class="card" style="margin-top:12px"><b>${l}</b>
+      <label>School</label><input data-ed="${k}" data-f="school" value="${esc(e.school || '')}" autocomplete="off">
+      <div class="grid2"><div><label>From</label><input data-ed="${k}" data-f="from" type="number" min="1950" max="2100" value="${esc(e.from || '')}" placeholder="2015"></div><div><label>To</label><input data-ed="${k}" data-f="to" type="number" min="1950" max="2100" value="${esc(e.to || '')}" placeholder="2021"></div></div>
+      <label>Notes</label><input data-ed="${k}" data-f="note" value="${esc(e.note || '')}" placeholder="Major, achievements" autocomplete="off">
+      <div class="row" style="margin-top:14px"><button class="btn" data-edsave>Save</button></div></div>`
+              : `<div class="ncard edcard" data-edopen="${k}" style="margin-top:12px"><b>${l}</b>${e.school ? `<p>${esc(e.school)}${e.note ? `<br><span class="muted">${esc(e.note)}</span>` : ''}</p>` : '<p class="muted">Not filled in yet</p>'}${e.from || e.to ? `<span>${esc([e.from, e.to].filter(Boolean).join(' – '))}</span>` : ''}</div>`;
+          }).join('') +
+          `<div class="row" style="margin-top:16px"><button class="ghost" data-pvlock>${ic('lock')} Lock</button></div>`
+        : privGate()
+    }
+    </section><section data-sec="tampilan"><h2>Display size</h2><div class="row">${[50, 75, 100, 125, 150].map(z => `<button class="opt ${(S.zoom || 100) === z ? 'on' : ''}" data-zoom="${z}">${z}%</button>`).join('')}</div>
+    <h2>Language</h2><div class="row">${[
+      ['en', 'English'],
+      ['id', 'Indonesia']
+    ]
+      .map(([v, l]) => `<button class="opt ${(S.lang || 'en') === v ? 'on' : ''}" data-lang="${v}">${l}</button>`)
+      .join('')}</div>
+    <h2>Appearance</h2><div class="row">${[
+      ['light', 'sun', 'Light'],
+      ['dark', 'moon', 'Dark'],
+      ['system', 'monitor', 'System']
+    ]
+      .map(([v, i, l]) => `<button class="opt ${S.theme === v ? 'on' : ''}" data-th="${v}">${ic(i)} ${l}</button>`)
+      .join('')}</div>
+    <h2>Sidebar</h2><div class="row"><button class="opt" id="rst">${ic('redo')} Reset order</button></div>
+    <div class="muted" style="margin-top:6px">Drag sidebar items to reorder them.</div>
+    </section><section data-sec="app"><h2>Movies & Series</h2><label>API key TMDB</label><input id="stm" type="password" autocomplete="off" data-lpignore data-1p-ignore value="${esc(S.tmdb || '')}" placeholder="API key or read access token">
+    <div class="muted" style="margin-top:6px">Free from themoviedb.org (Settings, API). Used for titles, ratings, posters and trailers. The key is only stored on this device.</div><div class="row" style="margin-top:10px"><a class="btn" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">${ic('ext')} Get TMDB API key</a></div>
+    <h2>Books</h2><label>Book folder</label><input id="sbd" value="${esc(S.bookDir || '')}" placeholder="/Users/kamu/Books">
+    <div class="muted" style="margin-top:6px">The folder that holds your book PDFs. Books dropped into the form are saved as this folder plus the file name.</div>
+    <h2>App default</h2><label>Music</label><select id="smu"><option value="">Ask every time</option>${Object.entries(
+      MUSIC
+    )
+      .map(([k, [n]]) => `<option value="${k}" ${S.musicApp === k ? 'selected' : ''}>${n}</option>`)
+      .join('')}</select>
+    <label>Movies & Series</label><select id="swa"><option value="">Ask every time</option>${Object.entries(WATCH)
+      .map(([k, [n]]) => `<option value="${k}" ${S.watchApp === k ? 'selected' : ''}>${n}</option>`)
+      .join('')}</select>
+    <label>Books</label><select id="srd"><option value="">Ask every time</option>${Object.entries(READ)
+      .map(([k, [n]]) => `<option value="${k}" ${S.readApp === k ? 'selected' : ''}>${n}</option>`)
+      .join('')}</select>
+    <div class="muted" style="margin-top:6px">Play and Read open this app directly. If a movie or series isn’t on your chosen app, you can still pick another.</div>
+    <h2>Trailer sound</h2><label class="tgl"><input type="checkbox" id="stsnd" ${S.trailerSound ? 'checked' : ''}><span class="tsw"></span><span>Play trailers with sound</span></label>
+    <div class="muted" style="margin-top:6px">When you open a movie or series, its trailer plays muted by default. Turn this on to hear it right away.</div>
+    </section><section data-sec="data"><h2>Cloud sync</h2>${
+      syncCfg()?.gid
+        ? `<div class="muted" id="syst" style="margin-bottom:10px"></div><div class="row"><button class="ghost" id="synow">Sync now</button><button class="ghost" id="sydc">Disconnect</button></div>`
+        : `<div class="muted" style="margin-bottom:6px">Saves all your Persona data to a private, encrypted GitHub Gist, so clearing cookies or switching devices never loses it.</div>
+      <label>GitHub token (gist permission)</label><input id="sytok" type="password" autocomplete="off" placeholder="ghp_...">
+      <div class="muted" style="margin-top:6px">Tick only "gist" and set no expiration.</div><div class="row" style="margin-top:10px"><a class="btn" href="https://github.com/settings/tokens/new?scopes=gist&description=persona%20sync" target="_blank" rel="noopener">${ic('ext')} Create GitHub token</a></div>
+      <label>Sync password</label><input id="sypw" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+      <div class="muted" style="margin-top:6px">Your data is encrypted with this password before upload. Remember it: you need it with the token to restore your data.</div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="syon">Turn on sync</button></div>`
+    }
+    <h2>Offline Mode</h2><label class="tgl"><input type="checkbox" id="soff" ${S.offline ? 'checked' : ''}><span class="tsw"></span><span>Turn off all internet connections in persona</span></label>
+    <div class="muted" style="margin-top:6px">No searches on TMDB, Open Library, iTunes or online prayer times, and no trailers. Everything you saved, covers included, still shows. Imported song covers that are only links are hidden.</div>
+    <h2>Data</h2><p class="muted" style="margin-bottom:6px">All data is stored offline on this device. Back up regularly to stay safe.</p><p class="muted" id="stor" style="margin-bottom:12px">Calculating data size...</p>
+    <div class="row"><button class="ghost" id="exp">Export backup</button><button class="ghost" id="imp">Import backup</button><button class="ghost" id="clc">Clear cache</button><input type="file" id="impf" accept=".json" hidden></div>
+    <div class="muted" style="margin-top:6px" id="cst">Cache: online search results, posters and fonts that were downloaded. Your data and covers are not deleted.</div>
+    </section><section data-sec="about"><div class="about"><span class="abico"><svg class="mark abmark" viewBox="8 8 84 84" aria-hidden="true"><g fill="currentColor"><path d="M50.00 51.40 L50.58 51.40 L51.16 51.40 L51.73 51.41 L52.31 51.42 L52.88 51.43 L53.46 51.44 L54.03 51.46 L54.60 51.48 L55.17 51.51 L55.74 51.55 L56.31 51.59 L56.88 51.63 L57.44 51.68 L58.01 51.73 L58.57 51.80 L59.13 51.86 L59.69 51.94 L60.25 52.02 L60.81 52.11 L61.36 52.20 L61.91 52.30 L62.47 52.41 L63.01 52.52 L63.56 52.65 L64.10 52.78 L64.64 52.91 L65.18 53.06 L65.71 53.21 L66.24 53.37 L66.77 53.54 L67.29 53.71 L67.81 53.89 L68.33 54.08 L68.84 54.28 L69.34 54.49 L69.84 54.70 L70.34 54.92 L70.83 55.15 L71.32 55.38 L71.80 55.63 L72.27 55.88 L72.74 56.13 L73.20 56.40 L73.66 56.67 L74.11 56.95 L74.55 57.24 L74.99 57.53 L75.42 57.83 L75.84 58.14 L76.25 58.45 L76.66 58.77 L77.06 59.10 L77.45 59.43 L77.83 59.76 L78.21 60.11 L78.57 60.45 L78.93 60.81 L79.28 61.17 L79.62 61.53 L79.95 61.90 L85.72 53.20 L85.11 53.00 L84.50 52.80 L83.89 52.61 L83.28 52.43 L82.67 52.25 L82.06 52.07 L81.46 51.90 L80.85 51.74 L80.25 51.58 L79.64 51.43 L79.04 51.28 L78.43 51.14 L77.83 51.00 L77.23 50.87 L76.63 50.74 L76.03 50.62 L75.43 50.50 L74.83 50.39 L74.23 50.28 L73.63 50.17 L73.03 50.07 L72.43 49.97 L71.84 49.88 L71.24 49.79 L70.64 49.71 L70.05 49.62 L69.45 49.55 L68.86 49.47 L68.26 49.40 L67.67 49.34 L67.08 49.28 L66.48 49.22 L65.89 49.16 L65.30 49.11 L64.71 49.06 L64.11 49.01 L63.52 48.97 L62.93 48.93 L62.34 48.89 L61.75 48.85 L61.16 48.82 L60.57 48.79 L59.98 48.77 L59.39 48.74 L58.80 48.72 L58.21 48.70 L57.62 48.68 L57.04 48.67 L56.45 48.65 L55.86 48.64 L55.27 48.63 L54.68 48.62 L54.10 48.62 L53.51 48.61 L52.93 48.61 L52.34 48.60 L51.75 48.60 L51.17 48.60 L50.58 48.60 L50.00 48.60Z"/><circle cx="84.00" cy="58.32" r="5.4"/><path d="M49.01 50.99 L49.42 51.40 L49.83 51.81 L50.23 52.22 L50.63 52.63 L51.03 53.05 L51.43 53.46 L51.82 53.88 L52.20 54.30 L52.59 54.73 L52.97 55.15 L53.34 55.58 L53.71 56.01 L54.08 56.45 L54.44 56.89 L54.79 57.33 L55.14 57.77 L55.48 58.22 L55.82 58.68 L56.15 59.13 L56.48 59.59 L56.80 60.05 L57.11 60.52 L57.42 60.99 L57.72 61.46 L58.01 61.93 L58.29 62.41 L58.57 62.89 L58.84 63.38 L59.10 63.87 L59.36 64.36 L59.60 64.85 L59.84 65.35 L60.07 65.84 L60.29 66.35 L60.51 66.85 L60.71 67.35 L60.90 67.86 L61.09 68.37 L61.27 68.88 L61.43 69.39 L61.59 69.90 L61.74 70.42 L61.88 70.93 L62.01 71.45 L62.13 71.96 L62.24 72.48 L62.34 72.99 L62.43 73.51 L62.52 74.02 L62.59 74.54 L62.65 75.05 L62.70 75.56 L62.74 76.07 L62.78 76.58 L62.80 77.09 L62.81 77.60 L62.81 78.10 L62.81 78.60 L62.79 79.10 L62.77 79.59 L72.99 77.52 L72.70 76.95 L72.41 76.37 L72.12 75.81 L71.82 75.25 L71.51 74.69 L71.21 74.14 L70.90 73.59 L70.58 73.05 L70.27 72.51 L69.95 71.97 L69.63 71.44 L69.30 70.91 L68.97 70.39 L68.64 69.87 L68.30 69.35 L67.97 68.84 L67.63 68.33 L67.28 67.83 L66.94 67.33 L66.59 66.83 L66.24 66.33 L65.88 65.84 L65.53 65.36 L65.17 64.87 L64.81 64.39 L64.44 63.91 L64.08 63.44 L63.71 62.96 L63.34 62.49 L62.96 62.03 L62.59 61.56 L62.21 61.10 L61.83 60.64 L61.45 60.19 L61.06 59.73 L60.68 59.28 L60.29 58.83 L59.90 58.39 L59.51 57.94 L59.12 57.50 L58.72 57.06 L58.33 56.62 L57.93 56.18 L57.53 55.75 L57.13 55.32 L56.73 54.89 L56.32 54.46 L55.92 54.03 L55.51 53.61 L55.10 53.18 L54.70 52.76 L54.29 52.34 L53.88 51.92 L53.47 51.50 L53.05 51.08 L52.64 50.67 L52.23 50.25 L51.82 49.84 L51.40 49.42 L50.99 49.01Z"/><circle cx="68.16" cy="79.92" r="5.4"/><path d="M48.60 50.00 L48.60 50.58 L48.60 51.16 L48.59 51.73 L48.58 52.31 L48.57 52.88 L48.56 53.46 L48.54 54.03 L48.52 54.60 L48.49 55.17 L48.45 55.74 L48.41 56.31 L48.37 56.88 L48.32 57.44 L48.27 58.01 L48.20 58.57 L48.14 59.13 L48.06 59.69 L47.98 60.25 L47.89 60.81 L47.80 61.36 L47.70 61.91 L47.59 62.47 L47.48 63.01 L47.35 63.56 L47.22 64.10 L47.09 64.64 L46.94 65.18 L46.79 65.71 L46.63 66.24 L46.46 66.77 L46.29 67.29 L46.11 67.81 L45.92 68.33 L45.72 68.84 L45.51 69.34 L45.30 69.84 L45.08 70.34 L44.85 70.83 L44.62 71.32 L44.37 71.80 L44.12 72.27 L43.87 72.74 L43.60 73.20 L43.33 73.66 L43.05 74.11 L42.76 74.55 L42.47 74.99 L42.17 75.42 L41.86 75.84 L41.55 76.25 L41.23 76.66 L40.90 77.06 L40.57 77.45 L40.24 77.83 L39.89 78.21 L39.55 78.57 L39.19 78.93 L38.83 79.28 L38.47 79.62 L38.10 79.95 L46.80 85.72 L47.00 85.11 L47.20 84.50 L47.39 83.89 L47.57 83.28 L47.75 82.67 L47.93 82.06 L48.10 81.46 L48.26 80.85 L48.42 80.25 L48.57 79.64 L48.72 79.04 L48.86 78.43 L49.00 77.83 L49.13 77.23 L49.26 76.63 L49.38 76.03 L49.50 75.43 L49.61 74.83 L49.72 74.23 L49.83 73.63 L49.93 73.03 L50.03 72.43 L50.12 71.84 L50.21 71.24 L50.29 70.64 L50.38 70.05 L50.45 69.45 L50.53 68.86 L50.60 68.26 L50.66 67.67 L50.72 67.08 L50.78 66.48 L50.84 65.89 L50.89 65.30 L50.94 64.71 L50.99 64.11 L51.03 63.52 L51.07 62.93 L51.11 62.34 L51.15 61.75 L51.18 61.16 L51.21 60.57 L51.23 59.98 L51.26 59.39 L51.28 58.80 L51.30 58.21 L51.32 57.62 L51.33 57.04 L51.35 56.45 L51.36 55.86 L51.37 55.27 L51.38 54.68 L51.38 54.10 L51.39 53.51 L51.39 52.93 L51.40 52.34 L51.40 51.75 L51.40 51.17 L51.40 50.58 L51.40 50.00Z"/><circle cx="41.68" cy="84.00" r="5.4"/><path d="M49.01 49.01 L48.60 49.42 L48.19 49.83 L47.78 50.23 L47.37 50.63 L46.95 51.03 L46.54 51.43 L46.12 51.82 L45.70 52.20 L45.27 52.59 L44.85 52.97 L44.42 53.34 L43.99 53.71 L43.55 54.08 L43.11 54.44 L42.67 54.79 L42.23 55.14 L41.78 55.48 L41.32 55.82 L40.87 56.15 L40.41 56.48 L39.95 56.80 L39.48 57.11 L39.01 57.42 L38.54 57.72 L38.07 58.01 L37.59 58.29 L37.11 58.57 L36.62 58.84 L36.13 59.10 L35.64 59.36 L35.15 59.60 L34.65 59.84 L34.16 60.07 L33.65 60.29 L33.15 60.51 L32.65 60.71 L32.14 60.90 L31.63 61.09 L31.12 61.27 L30.61 61.43 L30.10 61.59 L29.58 61.74 L29.07 61.88 L28.55 62.01 L28.04 62.13 L27.52 62.24 L27.01 62.34 L26.49 62.43 L25.98 62.52 L25.46 62.59 L24.95 62.65 L24.44 62.70 L23.93 62.74 L23.42 62.78 L22.91 62.80 L22.40 62.81 L21.90 62.81 L21.40 62.81 L20.90 62.79 L20.41 62.77 L22.48 72.99 L23.05 72.70 L23.63 72.41 L24.19 72.12 L24.75 71.82 L25.31 71.51 L25.86 71.21 L26.41 70.90 L26.95 70.58 L27.49 70.27 L28.03 69.95 L28.56 69.63 L29.09 69.30 L29.61 68.97 L30.13 68.64 L30.65 68.30 L31.16 67.97 L31.67 67.63 L32.17 67.28 L32.67 66.94 L33.17 66.59 L33.67 66.24 L34.16 65.88 L34.64 65.53 L35.13 65.17 L35.61 64.81 L36.09 64.44 L36.56 64.08 L37.04 63.71 L37.51 63.34 L37.97 62.96 L38.44 62.59 L38.90 62.21 L39.36 61.83 L39.81 61.45 L40.27 61.06 L40.72 60.68 L41.17 60.29 L41.61 59.90 L42.06 59.51 L42.50 59.12 L42.94 58.72 L43.38 58.33 L43.82 57.93 L44.25 57.53 L44.68 57.13 L45.11 56.73 L45.54 56.32 L45.97 55.92 L46.39 55.51 L46.82 55.10 L47.24 54.70 L47.66 54.29 L48.08 53.88 L48.50 53.47 L48.92 53.05 L49.33 52.64 L49.75 52.23 L50.16 51.82 L50.58 51.40 L50.99 50.99Z"/><circle cx="20.08" cy="68.16" r="5.4"/><path d="M50.00 48.60 L49.42 48.60 L48.84 48.60 L48.27 48.59 L47.69 48.58 L47.12 48.57 L46.54 48.56 L45.97 48.54 L45.40 48.52 L44.83 48.49 L44.26 48.45 L43.69 48.41 L43.12 48.37 L42.56 48.32 L41.99 48.27 L41.43 48.20 L40.87 48.14 L40.31 48.06 L39.75 47.98 L39.19 47.89 L38.64 47.80 L38.09 47.70 L37.53 47.59 L36.99 47.48 L36.44 47.35 L35.90 47.22 L35.36 47.09 L34.82 46.94 L34.29 46.79 L33.76 46.63 L33.23 46.46 L32.71 46.29 L32.19 46.11 L31.67 45.92 L31.16 45.72 L30.66 45.51 L30.16 45.30 L29.66 45.08 L29.17 44.85 L28.68 44.62 L28.20 44.37 L27.73 44.12 L27.26 43.87 L26.80 43.60 L26.34 43.33 L25.89 43.05 L25.45 42.76 L25.01 42.47 L24.58 42.17 L24.16 41.86 L23.75 41.55 L23.34 41.23 L22.94 40.90 L22.55 40.57 L22.17 40.24 L21.79 39.89 L21.43 39.55 L21.07 39.19 L20.72 38.83 L20.38 38.47 L20.05 38.10 L14.28 46.80 L14.89 47.00 L15.50 47.20 L16.11 47.39 L16.72 47.57 L17.33 47.75 L17.94 47.93 L18.54 48.10 L19.15 48.26 L19.75 48.42 L20.36 48.57 L20.96 48.72 L21.57 48.86 L22.17 49.00 L22.77 49.13 L23.37 49.26 L23.97 49.38 L24.57 49.50 L25.17 49.61 L25.77 49.72 L26.37 49.83 L26.97 49.93 L27.57 50.03 L28.16 50.12 L28.76 50.21 L29.36 50.29 L29.95 50.38 L30.55 50.45 L31.14 50.53 L31.74 50.60 L32.33 50.66 L32.92 50.72 L33.52 50.78 L34.11 50.84 L34.70 50.89 L35.29 50.94 L35.89 50.99 L36.48 51.03 L37.07 51.07 L37.66 51.11 L38.25 51.15 L38.84 51.18 L39.43 51.21 L40.02 51.23 L40.61 51.26 L41.20 51.28 L41.79 51.30 L42.38 51.32 L42.96 51.33 L43.55 51.35 L44.14 51.36 L44.73 51.37 L45.32 51.38 L45.90 51.38 L46.49 51.39 L47.07 51.39 L47.66 51.40 L48.25 51.40 L48.83 51.40 L49.42 51.40 L50.00 51.40Z"/><circle cx="16.00" cy="41.68" r="5.4"/><path d="M50.99 49.01 L50.58 48.60 L50.17 48.19 L49.77 47.78 L49.37 47.37 L48.97 46.95 L48.57 46.54 L48.18 46.12 L47.80 45.70 L47.41 45.27 L47.03 44.85 L46.66 44.42 L46.29 43.99 L45.92 43.55 L45.56 43.11 L45.21 42.67 L44.86 42.23 L44.52 41.78 L44.18 41.32 L43.85 40.87 L43.52 40.41 L43.20 39.95 L42.89 39.48 L42.58 39.01 L42.28 38.54 L41.99 38.07 L41.71 37.59 L41.43 37.11 L41.16 36.62 L40.90 36.13 L40.64 35.64 L40.40 35.15 L40.16 34.65 L39.93 34.16 L39.71 33.65 L39.49 33.15 L39.29 32.65 L39.10 32.14 L38.91 31.63 L38.73 31.12 L38.57 30.61 L38.41 30.10 L38.26 29.58 L38.12 29.07 L37.99 28.55 L37.87 28.04 L37.76 27.52 L37.66 27.01 L37.57 26.49 L37.48 25.98 L37.41 25.46 L37.35 24.95 L37.30 24.44 L37.26 23.93 L37.22 23.42 L37.20 22.91 L37.19 22.40 L37.19 21.90 L37.19 21.40 L37.21 20.90 L37.23 20.41 L27.01 22.48 L27.30 23.05 L27.59 23.63 L27.88 24.19 L28.18 24.75 L28.49 25.31 L28.79 25.86 L29.10 26.41 L29.42 26.95 L29.73 27.49 L30.05 28.03 L30.37 28.56 L30.70 29.09 L31.03 29.61 L31.36 30.13 L31.70 30.65 L32.03 31.16 L32.37 31.67 L32.72 32.17 L33.06 32.67 L33.41 33.17 L33.76 33.67 L34.12 34.16 L34.47 34.64 L34.83 35.13 L35.19 35.61 L35.56 36.09 L35.92 36.56 L36.29 37.04 L36.66 37.51 L37.04 37.97 L37.41 38.44 L37.79 38.90 L38.17 39.36 L38.55 39.81 L38.94 40.27 L39.32 40.72 L39.71 41.17 L40.10 41.61 L40.49 42.06 L40.88 42.50 L41.28 42.94 L41.67 43.38 L42.07 43.82 L42.47 44.25 L42.87 44.68 L43.27 45.11 L43.68 45.54 L44.08 45.97 L44.49 46.39 L44.90 46.82 L45.30 47.24 L45.71 47.66 L46.12 48.08 L46.53 48.50 L46.95 48.92 L47.36 49.33 L47.77 49.75 L48.18 50.16 L48.60 50.58 L49.01 50.99Z"/><circle cx="31.84" cy="20.08" r="5.4"/><path d="M51.40 50.00 L51.40 49.42 L51.40 48.84 L51.41 48.27 L51.42 47.69 L51.43 47.12 L51.44 46.54 L51.46 45.97 L51.48 45.40 L51.51 44.83 L51.55 44.26 L51.59 43.69 L51.63 43.12 L51.68 42.56 L51.73 41.99 L51.80 41.43 L51.86 40.87 L51.94 40.31 L52.02 39.75 L52.11 39.19 L52.20 38.64 L52.30 38.09 L52.41 37.53 L52.52 36.99 L52.65 36.44 L52.78 35.90 L52.91 35.36 L53.06 34.82 L53.21 34.29 L53.37 33.76 L53.54 33.23 L53.71 32.71 L53.89 32.19 L54.08 31.67 L54.28 31.16 L54.49 30.66 L54.70 30.16 L54.92 29.66 L55.15 29.17 L55.38 28.68 L55.63 28.20 L55.88 27.73 L56.13 27.26 L56.40 26.80 L56.67 26.34 L56.95 25.89 L57.24 25.45 L57.53 25.01 L57.83 24.58 L58.14 24.16 L58.45 23.75 L58.77 23.34 L59.10 22.94 L59.43 22.55 L59.76 22.17 L60.11 21.79 L60.45 21.43 L60.81 21.07 L61.17 20.72 L61.53 20.38 L61.90 20.05 L53.20 14.28 L53.00 14.89 L52.80 15.50 L52.61 16.11 L52.43 16.72 L52.25 17.33 L52.07 17.94 L51.90 18.54 L51.74 19.15 L51.58 19.75 L51.43 20.36 L51.28 20.96 L51.14 21.57 L51.00 22.17 L50.87 22.77 L50.74 23.37 L50.62 23.97 L50.50 24.57 L50.39 25.17 L50.28 25.77 L50.17 26.37 L50.07 26.97 L49.97 27.57 L49.88 28.16 L49.79 28.76 L49.71 29.36 L49.62 29.95 L49.55 30.55 L49.47 31.14 L49.40 31.74 L49.34 32.33 L49.28 32.92 L49.22 33.52 L49.16 34.11 L49.11 34.70 L49.06 35.29 L49.01 35.89 L48.97 36.48 L48.93 37.07 L48.89 37.66 L48.85 38.25 L48.82 38.84 L48.79 39.43 L48.77 40.02 L48.74 40.61 L48.72 41.20 L48.70 41.79 L48.68 42.38 L48.67 42.96 L48.65 43.55 L48.64 44.14 L48.63 44.73 L48.62 45.32 L48.62 45.90 L48.61 46.49 L48.61 47.07 L48.60 47.66 L48.60 48.25 L48.60 48.83 L48.60 49.42 L48.60 50.00Z"/><circle cx="58.32" cy="16.00" r="5.4"/><path d="M50.99 50.99 L51.40 50.58 L51.81 50.17 L52.22 49.77 L52.63 49.37 L53.05 48.97 L53.46 48.57 L53.88 48.18 L54.30 47.80 L54.73 47.41 L55.15 47.03 L55.58 46.66 L56.01 46.29 L56.45 45.92 L56.89 45.56 L57.33 45.21 L57.77 44.86 L58.22 44.52 L58.68 44.18 L59.13 43.85 L59.59 43.52 L60.05 43.20 L60.52 42.89 L60.99 42.58 L61.46 42.28 L61.93 41.99 L62.41 41.71 L62.89 41.43 L63.38 41.16 L63.87 40.90 L64.36 40.64 L64.85 40.40 L65.35 40.16 L65.84 39.93 L66.35 39.71 L66.85 39.49 L67.35 39.29 L67.86 39.10 L68.37 38.91 L68.88 38.73 L69.39 38.57 L69.90 38.41 L70.42 38.26 L70.93 38.12 L71.45 37.99 L71.96 37.87 L72.48 37.76 L72.99 37.66 L73.51 37.57 L74.02 37.48 L74.54 37.41 L75.05 37.35 L75.56 37.30 L76.07 37.26 L76.58 37.22 L77.09 37.20 L77.60 37.19 L78.10 37.19 L78.60 37.19 L79.10 37.21 L79.59 37.23 L77.52 27.01 L76.95 27.30 L76.37 27.59 L75.81 27.88 L75.25 28.18 L74.69 28.49 L74.14 28.79 L73.59 29.10 L73.05 29.42 L72.51 29.73 L71.97 30.05 L71.44 30.37 L70.91 30.70 L70.39 31.03 L69.87 31.36 L69.35 31.70 L68.84 32.03 L68.33 32.37 L67.83 32.72 L67.33 33.06 L66.83 33.41 L66.33 33.76 L65.84 34.12 L65.36 34.47 L64.87 34.83 L64.39 35.19 L63.91 35.56 L63.44 35.92 L62.96 36.29 L62.49 36.66 L62.03 37.04 L61.56 37.41 L61.10 37.79 L60.64 38.17 L60.19 38.55 L59.73 38.94 L59.28 39.32 L58.83 39.71 L58.39 40.10 L57.94 40.49 L57.50 40.88 L57.06 41.28 L56.62 41.67 L56.18 42.07 L55.75 42.47 L55.32 42.87 L54.89 43.27 L54.46 43.68 L54.03 44.08 L53.61 44.49 L53.18 44.90 L52.76 45.30 L52.34 45.71 L51.92 46.12 L51.50 46.53 L51.08 46.95 L50.67 47.36 L50.25 47.77 L49.84 48.18 L49.42 48.60 L49.01 49.01Z"/><circle cx="79.92" cy="31.84" r="5.4"/><circle cx="50" cy="50" r="3.0"/></g></svg></span><div><b class="abname">persona</b><div class="muted">Version ${APP_VER} · Updated ${APP_DATE}</div></div></div>
+    <p class="abtxt">An offline, all-in-one personal app: notes, reminders, courses, movies, series, songs, books, prayer times, finance and vehicle care in one place. No account and no server.</p>
+    <h2>Your data</h2><p class="abtxt">Everything stays on this device. Nothing leaves it unless you turn on Cloud sync, which uploads your data encrypted with a password only you know. Your private profile is encrypted with your PIN.</p>
+    <h2>Links</h2><div class="row"><a class="ghost" href="https://github.com/desrazaidaan/persona" target="_blank" rel="noopener" style="text-decoration:none">${ic('code')} Source code</a><a class="ghost" href="https://github.com/desrazaidaan/persona/blob/main/LICENSE" target="_blank" rel="noopener" style="text-decoration:none">${ic('notes')} MIT License</a></div>
+    <div class="muted" style="margin-top:22px">Made by desrazaidaan. Movie and series data from TMDB, books from Open Library, songs from iTunes, prayer times from Kemenag via myQuran.</div></section></div>`;
+  stickHead();
+  cacheSize().then(n => {
+    const e = $('#cst');
+    if (e && n != null)
+      e.textContent = `Cache ${mbS(n)} MB: online search results, posters and fonts that were downloaded. Your data and covers are not deleted.`;
+  });
+  $('#clc').onclick = async () => {
+    const n = await clearCache();
+    toast(`Cache cleared${n ? `, ${mbS(n)} MB freed` : ''}`);
+    pSettings();
+  };
+  M.querySelectorAll('[data-st]').forEach(
+    b =>
+      (b.onclick = () => {
+        setTab = b.dataset.st;
+        M.querySelectorAll('[data-st]').forEach(x => x.classList.toggle('on', x === b));
+        M.querySelector('.stabs').dataset.on = setTab;
+        M.scrollTop = 0;
+      })
+  );
+  setFind();
+  const pr = () => {
+    S.me = { ...S.me, user: $('#su').value.trim(), kelas: $('#sk').value.trim(), agama: $('#sa').value };
+    const sm = S.me.kelas.match(/\d+/);
+    if (sm && +sm[0] >= 1 && +sm[0] <= 14) S.sem = +sm[0];
+    const h = $('#skh');
+    if (h) h.textContent = sm ? `Courses will open on semester ${S.sem}.` : '';
+    save();
+    renderNav();
+  };
+  privWire();
+  const sc = $('#scity');
+  sc.onmousedown = e => e.preventDefault();
+  sc.onkeydown = e => {
+    if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      sc.click();
+    }
+  };
+  sc.onclick = () =>
+    pickCity(() => {
+      const y = M.scrollTop;
+      pSettings();
+      M.scrollTop = y;
+    });
+  $('#su').oninput = pr;
+  $('#sk').oninput = pr;
+  $('#sa').onchange = pr;
+  $('#stm').oninput = e => {
+    S.tmdb = e.target.value.trim();
+    save();
+    clearTimeout(window.__pvT);
+    if (S.tmdb.length > 20)
+      window.__pvT = setTimeout(() => {
+        ['movies', 'series'].forEach(c => (S[c] || []).forEach(x => delete x.pvTried));
+        posterQueue();
+      }, 1500);
+  };
+  $('#smu').onchange = e => {
+    S.musicApp = e.target.value;
+    save();
+  };
+  $('#swa').onchange = e => {
+    S.watchApp = e.target.value;
+    save();
+  };
+  $('#srd').onchange = e => {
+    S.readApp = e.target.value;
+    save();
+  };
+  $('#sbd').oninput = e => {
+    S.bookDir = e.target.value.trim();
+    save();
+  };
+  M.querySelectorAll('[data-zoom]').forEach(
+    b =>
+      (b.onclick = () => {
+        S.zoom = +b.dataset.zoom;
+        save();
+        applyZoom();
+        M.querySelectorAll('[data-zoom]').forEach(x => x.classList.toggle('on', x === b));
+      })
+  );
+  M.querySelectorAll('[data-lang]').forEach(
+    b =>
+      (b.onclick = () => {
+        if ((S.lang || 'en') === b.dataset.lang) return;
+        S.lang = b.dataset.lang;
+        save();
+        location.reload();
+      })
+  );
+  M.querySelectorAll('[data-th]').forEach(
+    b =>
+      (b.onclick = () => {
+        S.theme = b.dataset.th;
+        save();
+        applyTheme();
+        pSettings();
+      })
+  );
+  $('#rst').onclick = () => {
+    S.order = Object.keys(PAGES);
+    save();
+    renderNav();
+    toast('Order reset');
+  };
+  $('#stsnd').onchange = e => {
+    S.trailerSound = e.target.checked;
+    save();
+    toast(S.trailerSound ? 'Trailers will play with sound' : 'Trailers will play muted');
+  };
+  $('#soff').onchange = e => {
+    S.offline = e.target.checked;
+    save();
+    toast(S.offline ? 'Offline Mode on' : 'Offline Mode off');
+    if (!S.offline) coverQueue();
+  };
+  storStat().then(t => {
+    const e = $('#stor');
+    if (e) e.textContent = t;
+  });
+  $('#exp').onclick = async () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([await serFull()], { type: 'application/json' }));
+    a.download = `persona-backup-${todayStr()}.json`;
+    a.click();
+  };
+  $('#imp').onclick = () => $('#impf').click();
+  if ($('#syon')) $('#syon').onclick = () => syConnect($('#sytok').value, $('#sypw').value);
+  if ($('#synow'))
+    $('#synow').onclick = async () => {
+      toast('Syncing…');
+      await syPull();
+      await syPush();
+      toast('Synced');
+    };
+  if ($('#sydc'))
+    $('#sydc').onclick = () => {
+      if (!confirm('Turn off cloud sync on this device? Your data stays here and in the cloud.')) return;
+      setSync(null);
+      render();
+    };
+  syStat();
+  $('#impf').onchange = async e => {
+    try {
+      const d = JSON.parse(await e.target.files[0].text());
+      if (!confirm('Importing will replace your current data. Continue?')) return;
+      S = Object.assign({}, blank, d);
+      save();
+      applyTheme();
+      renderNav();
+      render();
+      toast('Backup restored');
+    } catch (_) {
+      toast('Invalid backup file');
+    }
+  };
+}
+
+const ADZAN_TXT = [
+  'It’s time for {s}',
+  '{s} adhan is calling',
+  'The adhan for {s} has started, get ready to pray',
+  '{s} is here, take a short break',
+  'The call to {s} prayer can be heard',
+  'Step away from the screen for a bit, it’s {s}',
+  'Time for {s}, go take wudhu',
+  '{s} time has arrived',
+  'Take a break, {s} is calling',
+  '{s} has begun, don’t delay it',
+  'Time to face the qibla, it’s {s}',
+  'The {s} adhan is echoing',
+  'Just a moment, it’s time for {s}',
+  'Pause for now, it’s {s} time',
+  '{s} first, continue later',
+  'Hayya alash sholah, it’s {s}',
+  'It’s {s} time, head to your prayer mat',
+  'Take a short pause for {s}',
+  '{s} is here, calm your heart for a moment',
+  'Pray {s} on time',
+  '{s} adhan, time to rest your eyes',
+  'The call to {s} has come',
+  'It’s {s}, may your affairs go smoothly',
+  'Roll out your prayer mat, it’s {s}',
+  '{s} has started, pray first',
+  '{s} is calling, it only takes a moment',
+  'Time for {s}, take a deep breath',
+  'The {s} adhan is on, let’s hurry',
+  '{s} has started, don’t forget',
+  'Stop for a moment, the {s} adhan is calling'
+];
+// kata-kata diacak per hari dan per waktu sholat (tetap sama selama hari itu)
+const adzanText = (day, k, n) => {
+  let h = 2166136261;
+  for (const ch of day) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const r = () => ((h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0), (h ^= h >>> 12), (h >>> 0) / 4294967296),
+    p = [...ADZAN_TXT.keys()];
+  for (let i = p.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [p[i], p[j]] = [p[j], p[i]];
+  }
+  return (isID() ? ADZAN_ID : ADZAN_TXT)[p[PRAYERS.findIndex(x => x[0] === k)]].replace('{s}', n);
+};
+// pemberitahuan adzan: dicek tiap 5 detik (jam perangkat = zona waktu lokal), sekali per waktu sholat, tampil 10 detik
+const ADZAN_SHOW = 10000,
+  ADZAN_FADE = 1500;
+let adzanOn = null;
+const adzanSeen = new Set(JSON.parse(sessionStorage.getItem('diary.adzanSeen') || '[]'));
+function adzanCheck() {
+  if (!isMuslim()) return;
+  const now = new Date(),
+    t = getTimes(now),
+    day = dkey(now);
+  const hit = PRAYERS.find(([k]) => t[k] <= now && now - t[k] < 60000);
+  if (!hit) return;
+  const key = day + '|' + hit[0];
+  if (adzanSeen.has(key)) return;
+  adzanSeen.add(key);
+  sessionStorage.setItem('diary.adzanSeen', JSON.stringify([...adzanSeen]));
+  adzanOn = { icon: hit[2], text: adzanText(day, hit[0], hit[1]), until: Date.now() + ADZAN_SHOW };
+  adzanApply();
+  setTimeout(adzanEnd, ADZAN_SHOW);
+}
+function adzanApply() {
+  if (!adzanOn || Date.now() > adzanOn.until) return;
+  const h = M.querySelector('h1');
+  if (!h || h.dataset.adz) return;
+  h.dataset.adz = 1;
+  const n = document.createElement('div');
+  n.className = 'adzan';
+  n.innerHTML = ic(adzanOn.icon) + `<span>${esc(adzanOn.text)}</span>`;
+  const box = h.parentElement;
+  if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+  const hr = h.getBoundingClientRect(),
+    br = box.getBoundingClientRect(),
+    x = hr.left - br.left - box.clientLeft;
+  n.style.left = x + 'px';
+  n.style.top = hr.top - br.top - box.clientTop + 'px';
+  n.style.height = hr.height + 'px';
+  n.style.maxWidth = box.clientWidth - x + 'px';
+  box.append(n);
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      h.classList.add('adzan-off');
+      n.classList.add('show');
+    })
+  );
+}
+function adzanEnd() {
+  adzanOn = null;
+  M.querySelectorAll('.adzan').forEach(n => {
+    n.classList.remove('show');
+    setTimeout(() => n.remove(), ADZAN_FADE);
+  });
+  M.querySelectorAll('h1[data-adz]').forEach(h => {
+    h.classList.remove('adzan-off');
+    delete h.dataset.adz;
+  });
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) adzanCheck();
+});
+setInterval(adzanCheck, 5000);
+stateBoot()
+  .then(imgBoot)
+  .finally(() => {
+    renderNav();
+    render();
+    onbStart();
+  });
+adzanCheck();
+setTimeout(coverQueue, 4000);
+setTimeout(posterQueue, 3000);
+addEventListener('online', () => posterQueue());
+addEventListener('pagehide', () => privLock());
+addEventListener('online', coverQueue);
+if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
+  navigator.serviceWorker.register('./sw.js').catch(() => {});

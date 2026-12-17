@@ -2,8 +2,8 @@
 // Halaman app: selalu cek versi terbaru ke server kalau online (no-cache), pakai cache kalau offline.
 // Font: pakai cache dulu, update di belakang.
 // Lainnya (trailer YouTube, dll): gak disentuh, tetap butuh internet.
-const CACHE = 'diary-v5';
-const APP = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-light.svg', './icon-dark.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png'];
+const CACHE = 'diary-v6';
+const APP = ['./', './index.html', './style.css?v=6', './app.js?v=6', './manifest.webmanifest', './icon.svg', './icon-light.svg', './icon-dark.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(APP)).then(() => self.skipWaiting()));
@@ -29,7 +29,7 @@ self.addEventListener('fetch', e => {
           if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
           return res;
         })
-        .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
     );
     return;
   }

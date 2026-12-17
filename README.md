@@ -48,7 +48,7 @@ Clearing your browser's site data deletes it, so keep it safe with one of these:
 
 ## Run it
 
-Persona is a single `index.html` with no build step.
+Persona is plain HTML, CSS and JavaScript with no build step.
 
 ```bash
 python3 -m http.server 4173
@@ -60,7 +60,9 @@ Then open http://localhost:4173. Any static host works too (Vercel, Netlify, Git
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole app: markup, styles and scripts |
+| `index.html` | Page markup |
+| `style.css` | All styles |
+| `app.js` | All app logic |
 | `sw.js` | Service worker for offline use |
 | `fuel-prices.json` | Current fuel prices, fetched once a day by Fuel Check |
 | `LICENSE` | MIT license |
