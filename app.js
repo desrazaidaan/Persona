@@ -10123,59 +10123,97 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 
 // sidebar ditarik lewat batas atas (scroll paksa ke atas / tarik ke bawah di layar sentuh):
-// isi sidebar turun kayak efek mantul, clover pindah ke atas tulisan persona, lalu balik saat dilepas
+// tarikan biasa cuma mantul; tarikan kuat banget = tarik untuk refresh: clover naik ke atas tulisan persona,
+// muter-muter, balik ke tempatnya, lalu app dimuat ulang. Tab Settings di bawah tidak ikut bergeser.
 (() => {
   const aside = document.querySelector('aside'),
-    star = aside?.querySelector('.logo .star'),
-    brand = aside?.querySelector('.logo .brand');
+    logo = aside?.querySelector('.logo'),
+    star = logo?.querySelector('.star'),
+    brand = logo?.querySelector('.brand');
   if (!aside || !star || !brand) return;
+  if (S.logoStack != null) {
+    delete S.logoStack;
+    save();
+  }
+  const movers = () => [...aside.children].filter(c => !c.classList.contains('navfoot') && !c.classList.contains('shead'));
   let raw = 0,
     shown = 0,
     raf = 0,
     idle = 0,
-    ty = null;
-  // r = seberapa kuat ditarik. Tarikan biasa cuma bikin sidebar mantul sedikit;
-  // clover baru pindah kalau tarikannya kuat banget (lewat ambang)
+    ty = null,
+    m = null;
+  // ukur posisi tujuan: pasang sementara susunan sebaliknya, catat selisih posisi clover, tulisan dan tinggi header
+  const measure = () => {
+    const h = aside.querySelector('.shead'),
+      s0 = star.getBoundingClientRect(),
+      b0 = brand.getBoundingClientRect(),
+      h0 = h.offsetHeight;
+    logo.classList.toggle('stack');
+    const s1 = star.getBoundingClientRect(),
+      b1 = brand.getBoundingClientRect(),
+      h1 = h.offsetHeight;
+    logo.classList.toggle('stack');
+    m = { sx: s1.left - s0.left, sy: s1.top - s0.top, bx: b1.left - b0.left, by: b1.top - b0.top, dh: h1 - h0 };
+  };
+  const prog = r => {
+    const t = Math.min(1, Math.max(0, (r - 170) / 110));
+    return t * t * (3 - 2 * t);
+  };
+  const paint = (band, q) => {
+    const on = band > 0.3 || q > 0.001;
+    movers().forEach(c => (c.style.transform = on ? `translateY(${band + m.dh * q}px)` : ''));
+    star.style.transform = on ? `translate(${m.sx * q}px, ${m.sy * q + band}px)` : '';
+    brand.style.transform = on ? `translate(${m.bx * q}px, ${m.by * q + band}px)` : '';
+  };
   const apply = r => {
     shown = r;
-    if (r < 0.5) {
-      star.style.transform = '';
-      [...aside.children].forEach(c => (c.style.transform = ''));
-      return;
-    }
-    const band = 16 * (1 - Math.exp(-r / 60)),
-      t = Math.min(1, Math.max(0, (r - 170) / 110)),
-      q = t * t * (3 - 2 * t),
-      lift = star._h + 8;
-    [...aside.children].forEach(c => (c.style.transform = `translateY(${band + lift * q}px)`));
-    star.style.transform = `translate(${star._dx * q}px, ${-lift * q}px) scale(${1 + 0.35 * q})`;
+    paint(16 * (1 - Math.exp(-r / 60)), prog(r));
   };
-  const measure = () => {
-    star.style.transform = '';
-    const s = star.getBoundingClientRect(),
-      b = brand.getBoundingClientRect();
-    star._dx = b.left + b.width / 2 - (s.left + s.width / 2);
-    star._h = s.height;
-  };
-  const target = () => raw;
-  const release = () => {
-    raw = 0;
-    const from = shown,
-      t0 = performance.now();
+  const animate = (from, to, done) => {
+    const t0 = performance.now();
     cancelAnimationFrame(raf);
     const step = now => {
       const k = Math.min(1, (now - t0) / 420),
         e = 1 - (1 - k) ** 3;
-      apply(from * (1 - e));
+      const band = from.band + (to.band - from.band) * e,
+        q = from.q + (to.q - from.q) * e;
+      paint(band, q);
       if (k < 1) raf = requestAnimationFrame(step);
+      else done?.();
     };
     raf = requestAnimationFrame(step);
   };
+  const release = () => {
+    if (refreshing) return;
+    const r = shown,
+      band = 16 * (1 - Math.exp(-r / 60)),
+      q = prog(r);
+    raw = 0;
+    shown = 0;
+    if (q >= 0.98) {
+      // lewat ambang: clover tetap di atas sambil muter, lalu balik ke samping dan app di-refresh
+      refreshing = true;
+      paint(band, 1);
+      const spin = star.querySelector('.mark').animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(720deg)' }], {
+        duration: 1100,
+        easing: 'cubic-bezier(.45,0,.55,1)'
+      });
+      const back = () =>
+        animate({ band, q: 1 }, { band: 0, q: 0 }, () => {
+          save();
+          location.reload();
+        });
+      spin.finished.then(back, back);
+      setTimeout(() => spin.playState !== 'finished' && spin.finish(), 1600);
+    } else animate({ band, q }, { band: 0, q: 0 });
+  };
+  let refreshing = false;
   const pull = add => {
+    if (refreshing) return;
     if (!raw) measure();
     cancelAnimationFrame(raf);
     raw = Math.max(0, Math.min(420, raw + add));
-    apply(target());
+    apply(raw);
   };
   aside.addEventListener(
     'wheel',
@@ -10194,12 +10232,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
   aside.addEventListener(
     'touchmove',
     e => {
-      if (ty == null) return;
+      if (ty == null || refreshing) return;
       const d = e.touches[0].clientY - ty;
       if (d <= 0) return;
       if (!raw) measure();
       raw = Math.min(420, d * 1.2);
-      apply(target());
+      apply(raw);
     },
     { passive: true }
   );
