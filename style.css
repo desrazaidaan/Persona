@@ -5312,23 +5312,3 @@ body.sidecol .wsbg {
     margin-top: 28px;
   }
 }
-/* susunan clover di atas tulisan persona: dipasang sebentar untuk mengukur posisi tujuan animasi tarik-refresh */
-.logo.stack {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  row-gap: 22px;
-  align-items: center;
-}
-.logo.stack .star {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: center;
-}
-.logo.stack .brand {
-  grid-column: 1;
-  grid-row: 2;
-}
-.logo.stack > :not(.star):not(.brand) {
-  grid-column: 2;
-  grid-row: 2;
-}

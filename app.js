@@ -10142,18 +10142,27 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
     idle = 0,
     ty = null,
     m = null;
-  // ukur posisi tujuan: pasang sementara susunan sebaliknya, catat selisih posisi clover, tulisan dan tinggi header
+  // ukur posisi tujuan: clover (diperbesar 1,4x) dan tulisan persona ditumpuk di tengah sidebar,
+  // lalu hitung seberapa jauh menu di bawahnya harus turun biar tidak ketiban
+  const SC = 1.4,
+    GAP = 16;
   const measure = () => {
-    const h = aside.querySelector('.shead'),
-      s0 = star.getBoundingClientRect(),
+    const s0 = star.getBoundingClientRect(),
       b0 = brand.getBoundingClientRect(),
-      h0 = h.offsetHeight;
-    logo.classList.toggle('stack');
-    const s1 = star.getBoundingClientRect(),
-      b1 = brand.getBoundingClientRect(),
-      h1 = h.offsetHeight;
-    logo.classList.toggle('stack');
-    m = { sx: s1.left - s0.left, sy: s1.top - s0.top, bx: b1.left - b0.left, by: b1.top - b0.top, dh: h1 - h0 };
+      l0 = logo.getBoundingClientRect(),
+      ar = aside.getBoundingClientRect(),
+      cx = ar.left + aside.clientLeft + aside.clientWidth / 2,
+      sh = s0.height * SC,
+      // tengah clover yang sudah diperbesar, dihitung dari atas logo
+      sTop = l0.top,
+      bTop = sTop + sh + GAP;
+    m = {
+      sx: cx - (s0.left + s0.width / 2),
+      sy: sTop + sh / 2 - (s0.top + s0.height / 2),
+      bx: cx - (b0.left + b0.width / 2),
+      by: bTop - b0.top,
+      dh: bTop + b0.height - l0.bottom
+    };
   };
   const prog = r => {
     const t = Math.min(1, Math.max(0, (r - 170) / 110));
@@ -10165,7 +10174,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
   const paint = (band, q, rot = q * 360) => {
     const on = band > 0.3 || q > 0.001;
     movers().forEach(c => (c.style.transform = on ? `translateY(${band + m.dh * q}px)` : ''));
-    star.style.transform = on ? `translate(${m.sx * q}px, ${m.sy * q + band}px) scale(${1 + 0.4 * q})` : '';
+    star.style.transform = on ? `translate(${m.sx * q}px, ${m.sy * q + band}px) scale(${1 + (SC - 1) * q})` : '';
     mark.style.transform = on && rot % 360 ? `rotate(${rot}deg)` : '';
     brand.style.transform = on ? `translate(${m.bx * q}px, ${m.by * q + band}px)` : '';
   };
