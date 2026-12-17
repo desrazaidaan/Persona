@@ -9222,7 +9222,23 @@ function onbRender() {
   o.querySelectorAll('[data-onb]').forEach(b => (b.onclick = () => onbAct(b.dataset.onb, b)));
   if (onbStep === 0) onbIntro(o);
   onbDotsAlign();
+  // pindah langkah: isi baru masuk halus dari arah langkahnya (maju dari kanan, mundur dari kiri)
+  if (onbPrev != null && onbPrev !== onbStep && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const dir = onbStep > onbPrev ? 1 : -1,
+      ease = 'cubic-bezier(.22,1,.36,1)';
+    o.querySelectorAll('.onbmid, .onbbot').forEach(el =>
+      el.animate(
+        [
+          { opacity: 0, transform: `translateX(${dir * 48}px)` },
+          { opacity: 1, transform: 'none' }
+        ],
+        { duration: 520, easing: ease }
+      )
+    );
+  }
+  onbPrev = onbStep;
 }
+let onbPrev = null;
 // desktop: titik langkah sejajar tengah kotak isian paling bawah
 function onbDotsAlign() {
   const d = document.querySelector('#onb .onbdots2'),
@@ -9283,13 +9299,34 @@ function onbIntro(o) {
   A(o.querySelector('.ow2'), [{ opacity: 0 }, { opacity: 1 }], 5400, 700);
   rest.forEach(el => A(el, [{ opacity: 0 }, { opacity: 1 }], 8100, 700));
 }
+// isi langkah lama keluar halus ke arah berlawanan sebelum langkah baru digambar
+function onbOut(dir) {
+  const o = $('#onb');
+  if (!o || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+  o.style.pointerEvents = 'none';
+  const an = [...o.querySelectorAll('.onbmid, .onbbot')].map(el =>
+    el.animate(
+      [
+        { opacity: 1, transform: 'none' },
+        { opacity: 0, transform: `translateX(${-dir * 48}px)` }
+      ],
+      { duration: 260, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }
+    )
+  );
+  // batas waktu cadangan: kalau tab lagi di latar belakang animasi bisa tertahan, jangan sampai tombol macet
+  return Promise.race([Promise.all(an.map(x => x.finished.catch(() => 0))), new Promise(r => setTimeout(r, 320))]).then(
+    () => (o.style.pointerEvents = '')
+  );
+}
 async function onbAct(a, b) {
   const val = id => ($('#' + id)?.value || '').trim();
   if (a === 'back') {
+    await onbOut(-1);
     onbStep--;
     return onbRender();
   }
   if (a === 'next') {
+    await onbOut(1);
     onbStep = 1;
     return onbRender();
   }
@@ -9327,6 +9364,7 @@ async function onbAct(a, b) {
     delete onbD.name;
     delete onbD.birth;
     save();
+    await onbOut(1);
     onbStep = 2;
     return onbRender();
   }
