@@ -890,6 +890,14 @@ function hubFind(ks,name,icon){const q=Q(),has=t=>(t||'').toLowerCase().includes
     else if(has(name(k)))add(k,'',name(k),hubG)}
   return res.length?`<div class="hub">${res.slice(0,60).join('')}</div>`:`<div class="empty pe">Nothing found in ${esc(hubG)}.</div>`}
 // HP: animasi pindah halaman ala iOS. Halaman lama geser ke kanan, halaman tujuan (udah ke-render) masuk dari kiri
+// HP: masuk ke halaman = kebalikan animasi back. Halaman baru masuk dari kanan di atas, halaman lama geser dikit ke kiri dan agak gelap
+function navPush(fn){if(!MOB.matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return fn();
+  const r=M.getBoundingClientRect(),old=M.cloneNode(true),ref=M.firstElementChild,rt=ref&&ref.getBoundingClientRect().top;old.setAttribute('aria-hidden','true');old.className=M.className+' navold';
+  Object.assign(old.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:0,pointerEvents:'none',zIndex:1,background:'var(--bg)',minHeight:(innerHeight-r.top)+'px'});
+  document.body.append(old);const c=old.firstElementChild;if(c&&ref)old.style.top=(parseFloat(old.style.top)+rt-c.getBoundingClientRect().top)+'px';
+  fn();const ease='cubic-bezier(.65,0,.35,1)',d=320,pz=M.style.position,zi=M.style.zIndex,bg=M.style.background,mh=M.style.minHeight;M.style.position='relative';M.style.zIndex=2;M.style.background='var(--bg)';M.style.minHeight='100vh';
+  M.animate([{transform:'translateX(100%)',boxShadow:'-8px 0 24px rgba(0,0,0,0)'},{transform:'none',boxShadow:'-8px 0 24px rgba(0,0,0,.18)'}],{duration:d,easing:ease});
+  old.animate([{transform:'none',filter:'none'},{transform:'translateX(-30%)',filter:'brightness(.85)'}],{duration:d,easing:ease}).onfinish=()=>{old.remove();M.style.position=pz;M.style.zIndex=zi;M.style.background=bg;M.style.minHeight=mh}}
 function navBack(fn,dir,dx=0,inner=false){if(!MOB.matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return fn();
   const sw=window.__swiped;window.__swiped=false;let old=null;
   if(!sw){const r=M.getBoundingClientRect();old=M.cloneNode(true);/* id #main tetep dipakai biar style-nya sama persis; elemen asli tetep yang pertama */old.setAttribute('aria-hidden','true');old.className=M.className+' navold';
@@ -978,7 +986,7 @@ function pHub(){
     if(ENT.includes(pg)||pg==='courses'){srch.open[pg]=true;srch.q[pg]=qq}go(pg==='finance'?'finance':pg)});
   M.querySelectorAll('.hi[data-k]').forEach(el=>el.onclick=e=>{const k=el.dataset.k,mv=e.target.closest('[data-mv]');
     if(mv){const n=ks[ks.indexOf(k)+ +mv.dataset.mv],A=hubG==='Life'?S.sorder:S.order,i=A.indexOf(k),j=A.indexOf(n);[A[i],A[j]]=[A[j],A[i]];save();renderNav();pHub();return}
-    if(!hubEdit)go(k==='motor'?'fuel':k)});
+    if(!hubEdit)navPush(()=>go(k==='motor'?'fuel':k))});
 }
 // hemat memori: cover yang jauh dari layar (lebih dari ~1,5 layar) dilepas src-nya biar gambarnya keluar dari RAM, dipasang lagi pas mendekat
 const IMG_SEL='.mgrid img,.plcard img,.dupi img';
