@@ -608,6 +608,25 @@ body.sidecol .wsbg{width:0}.wsbg{transition:opacity .8s,width .22s ease}
 #ndel{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
 /* HP (percobaan): judul halaman disetarain sama judul bagian, 20px */
 @media(max-width:760px){#main h1,#main .h1row h1,#main .nhead h1{font-size:20px!important;line-height:1.15!important}}
+/* detail lagu/podcast gaya Now Playing iOS */
+.smodal{padding:0!important;align-items:center!important;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",var(--f)}
+.smodal .ssin{position:relative;width:100%;max-width:430px;max-height:calc(100vh - 48px);overflow:auto;border-radius:22px;padding:12px 26px 30px;color:#fff;--ink:#fff;--muted:rgba(255,255,255,.62);--line:rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.35);animation:sopen .32s cubic-bezier(.2,.8,.2,1);transition:background .4s}
+@keyframes sopen{from{opacity:0;transform:scale(.96)}}
+@media(max-width:760px){.smodal .ssin{max-width:none;max-height:none;height:100%;border-radius:0;padding:calc(env(safe-area-inset-top) + 8px) 24px calc(env(safe-area-inset-bottom) + 28px);animation:sup .38s cubic-bezier(.2,.8,.2,1)}@keyframes sup{from{transform:translateY(100%)}}}
+.sgrab{display:block;width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.4);border:0;margin:6px auto 22px;cursor:pointer;padding:0}
+.scov{aspect-ratio:1;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font:700 22px var(--f);text-align:center;padding:0}
+.scov img{width:100%;height:100%;object-fit:cover;display:block}
+.shead{display:flex;align-items:center;gap:6px;margin:26px 0 18px}.stt{flex:1;min-width:0}
+.shead h2{margin:0;font:600 22px/1.2 -apple-system,BlinkMacSystemFont,var(--f);letter-spacing:-.2px;text-transform:none}
+.sart{font-size:20px;color:var(--muted);margin-top:2px}
+.sexp{font:700 11px var(--f);font-style:normal;background:rgba(255,255,255,.5);color:#000;border-radius:3px;padding:1px 4px;vertical-align:3px}
+.sic{width:40px;height:40px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.sic .i{width:24px;height:24px}
+.splay{width:100%;height:52px;border:0;border-radius:999px;background:#fff;color:#111;font:600 17px -apple-system,var(--f);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.splay .i{width:20px;height:20px}
+.slinks{display:flex;gap:10px;margin:12px 0 22px}.slinks button{flex:1;height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:600 15px -apple-system,var(--f);display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}.slinks .i{width:18px;height:18px}
+.slinks button:active,.splay:active{opacity:.75}
+.sinfo{background:rgba(255,255,255,.1);border-radius:14px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:15px;position:relative}.srow+.srow::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.srow span{color:var(--muted);flex:none}.srow b{margin-left:auto;font-weight:500;text-align:right;min-width:0;overflow-wrap:anywhere}.srow[data-go]{cursor:pointer}.srow[data-go]:active{background:rgba(255,255,255,.08)}.srow>.i{width:16px;height:16px;color:var(--muted);flex:none;transform:rotate(-90deg)}
 /* samain ukuran visual ikon tab bar (bentuk aslinya beda-beda besarnya) */
 @media(max-width:760px){
   #tabbar [data-tab=Entertainment] svg{transform:scale(1.25) translateX(.4px)}
@@ -1639,7 +1658,7 @@ async function tmdb(path,params){const k=S.tmdb||'',u=new URL('https://api.themo
   const h={accept:'application/json'};if(k.length>40)h.Authorization='Bearer '+k;else u.searchParams.set('api_key',k);
   const r=await fetch(u,{headers:h});if(!r.ok)throw new Error(r.status);return r.json()}
 function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m&&m[1]}
-function detail(k,it){
+function detail(k,it){if(k==='songs')return songSheet(it);
   if(k==='movies'||k==='series'){const c=M.querySelector(`.mi[data-id="${it.id}"] .cover`);
     return morph(c,()=>watchDetail(k,it),()=>M.querySelector('.wbanner'))}
   const isW=k==='movies'||k==='series',yt=ytId(it.trailer);
@@ -1667,6 +1686,75 @@ function detail(k,it){
   m.querySelector('[data-edit]')?.addEventListener('click',()=>{m.remove();form(k,it)});
   const dl=m.querySelector('[data-del]');if(dl)dl.onclick=()=>{if(confirm(`Delete ${it.title}?`)){S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);S.playlists.forEach(p=>p.songs=p.songs.filter(id=>id!==it.id));save();m.remove();pMedia(k)}};
 }
+// ---------- detail lagu & podcast gaya Now Playing iOS: cover rounded, latar ikut warna cover, info lengkap ----------
+Object.entries({more:'<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',chev:'<path d="M9 6l6 6-6 6"/>'}).forEach(([k,v])=>{if(!IC[k])IC[k]=v});
+async function songInfo(it){if(it.info&&it.info.v===1)return it.info;if(!net())return it.info||null;
+  const inf={v:1},J=async u=>(await fetch(u)).json(),n=x=>(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  try{let r=null;
+    if(it.itunesId)r=(await J(`https://itunes.apple.com/lookup?id=${it.itunesId}&country=ID`)).results?.[0];
+    if(!r){const q=[it.title,it.artist].filter(Boolean).join(' ');const d=await J(`https://itunes.apple.com/search?media=${it.pod?'podcast&entity=podcast':'music&entity=song'}&limit=6&country=ID&term=${encodeURIComponent(q)}`);
+      r=(d.results||[]).find(x=>n(it.pod?x.collectionName:x.trackName)===n(it.title))||d.results?.[0]||null}
+    if(r){Object.assign(inf,{artist:r.artistName,album:it.pod?'':(r.collectionName||'').replace(/ - (Single|EP)$/,''),genre:r.primaryGenreName,date:r.releaseDate,ms:it.pod?null:r.trackTimeMillis,no:r.trackNumber,of:r.trackCount,
+      explicit:r.trackExplicitness==='explicit'||r.collectionExplicitness==='explicit',albumUrl:r.collectionViewUrl,artistUrl:r.artistViewUrl,eps:it.pod?r.trackCount:null,art:(r.artworkUrl100||'').replace('100x100bb','600x600bb')});
+      if(!it.pod&&r.collectionId){try{const a=(await J(`https://itunes.apple.com/lookup?id=${r.collectionId}&country=ID`)).results?.[0];if(a)inf.label=(a.copyright||'').replace(/^[℗©]\s*\d{4}\s*/,'')}catch(_){}}}
+  }catch(_){}
+  if(!it.pod)try{// penulis lagu dan rating dari MusicBrainz (database musik terbuka). Data diambil dari "work" (lagunya), bukan rekaman tertentu
+    const ar=(it.artist||inf.artist||'').replace(/"/g,''),q=`recording:"${it.title.replace(/"/g,'')}"`+(ar?` AND artist:"${ar}"`:''),wait=()=>new Promise(r=>setTimeout(r,1100));
+    const recs=((await J(`https://musicbrainz.org/ws/2/recording?fmt=json&limit=5&query=${encodeURIComponent(q)}`)).recordings||[]).filter(x=>x.score>=90).slice(0,3);
+    let wk=null;for(const rc of recs){await wait();const rr=await J(`https://musicbrainz.org/ws/2/recording/${rc.id}?fmt=json&inc=work-rels`);wk=(rr.relations||[]).find(x=>x.work)?.work;if(wk)break}
+    if(wk){await wait();const w=await J(`https://musicbrainz.org/ws/2/work/${wk.id}?fmt=json&inc=artist-rels+ratings`);const W=new Set();
+      (w.relations||[]).forEach(x=>{if(['composer','lyricist','writer'].includes(x.type)&&x.artist)W.add(x.artist.name)});if(W.size)inf.writers=[...W];
+      if(w.rating?.value!=null&&w.rating['votes-count'])inf.rating=[w.rating.value,w.rating['votes-count']]}}catch(_){}
+  it.info=inf;save();return inf}
+// buka album / artis / lagu di app musik default user (Settings > Apps)
+function musicOpen(it,kind){if(kind==='track')return songPlay(it);if(!net())return toast(offMsg());
+  const inf=it.info||{},term=(kind==='album'?[inf.album||it.album||(it.pod?it.title:''),inf.artist||it.artist]:[inf.artist||it.artist]).filter(Boolean).join(' '),q=encodeURIComponent(term);
+  const U={apple:()=>(kind==='album'?inf.albumUrl:inf.artistUrl)||(it.pod?'https://podcasts.apple.com/search?term=':'https://music.apple.com/search?term=')+q,spotify:()=>'https://open.spotify.com/search/'+q,ytmusic:()=>'https://music.youtube.com/search?q='+q,soundcloud:()=>'https://soundcloud.com/search?q='+q};
+  const go=k=>{const u=U[k](),a=k==='apple'?u.replace(/^https:\/\//,/podcasts\.apple/.test(u)?'podcasts://':'music://'):k==='spotify'?'spotify:search:'+q:null;if(a)location.href=a;else window.open(u,'_blank','noopener')};
+  if(U[S.musicApp])return go(S.musicApp);
+  const md=modal(`<h1>Open in</h1><div class="row">${Object.entries(MUSIC).map(([k,[nm]])=>`<button class="ghost" data-m="${k}">${nm}</button>`).join('')}</div><div class="muted" style="margin-top:12px">You can set a default app in Settings.</div>`);
+  md.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{md.remove();go(b.dataset.m)})}
+// warna rata-rata cover (diberatin ke warna yang lebih "hidup"), lalu digelapin biar teks putih tetep kontras
+function coverTint(src){return new Promise(res=>{if(!src)return res(null);const im=new Image();if(!/^(data|blob):/.test(src))im.crossOrigin='anonymous';
+  im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,w=0;
+    for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]),k=1+(mx-mn)/30;r+=d[i]*k;g+=d[i+1]*k;b+=d[i+2]*k;w+=k}res([r/w,g/w,b/w])}catch(_){res(null)}};im.onerror=()=>res(null);im.src=src})}
+function tintBg(c){if(!c)return'linear-gradient(180deg,#3a332b,#17140f)';const L=([r,g,b])=>{const f=v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+  let top=c.slice();while(L(top)>.16)top=top.map(v=>v*.92);const bot=top.map(v=>v*.42);const s=a=>`rgb(${a.map(Math.round).join(',')})`;return`linear-gradient(180deg,${s(top)},${s(bot)})`}
+function songSheet(it){const k='songs';let src=im(it.cover)||it.info?.art||'';
+  const w=document.createElement('div');w.className='modal smodal';
+  const dur=ms=>ms?`${Math.floor(ms/60000)}:${String(Math.round(ms/1000)%60).padStart(2,'0')}`:'';
+  const rows=inf=>{const a=[];const R=(l,v,act)=>v&&a.push(`<div class="srow"${act?` data-go="${act}"`:''}><span>${l}</span><b>${esc(v)}</b>${act?ic('chev'):''}</div>`);
+    if(it.pod){R('Publisher',inf.artist||it.artist,'artist');R('Category',inf.genre);R('Episodes',inf.eps&&String(inf.eps));R('Latest episode',inf.date&&fmt(inf.date.slice(0,10)))}
+    else{R('Artist',inf.artist||it.artist,'artist');R('Album',inf.album||it.album,'album');R('Written by',inf.writers?.join(', '));R('Genre',inf.genre);
+      R('Released',inf.date?fmt(inf.date.slice(0,10)):it.year);R('Duration',dur(inf.ms));R('Track',inf.no&&inf.of?`${inf.no} of ${inf.of}`:'');R('Label',inf.label);
+      R('Rating',inf.rating?`${(+inf.rating[0]).toFixed(1)} / 5 · ${inf.rating[1]} vote${inf.rating[1]>1?'s':''} (MusicBrainz)`:'')}
+    if(it.rating)a.push(`<div class="srow"><span>Your rating</span><b>${stars(it.rating)}</b></div>`);
+    return a.join('')||'<div class="srow"><span>No extra info found.</span></div>'};
+  const draw=inf=>{w.innerHTML=`<div class="ssin" style="background:${w.__bg||tintBg(null)}"><button class="sgrab" data-x aria-label="Close"></button>
+    <div class="scov">${src?`<img src="${src}" alt="">`:`<span>${esc(it.title)}</span>`}</div>
+    <div class="shead"><div class="stt"><h2>${esc(it.title)}${inf?.explicit?' <i class="sexp">E</i>':''}</h2><div class="sart">${esc(inf?.artist||it.artist||'')}</div></div>
+      <button class="sic" data-fv title="${it.fav?'Unfavorite':'Favorite'}">${ic('star',it.fav?'fill':'')}</button><button class="sic" data-more title="More">${ic('more')}</button></div>
+    <button class="splay" data-song>${ic('play','fill')} Play</button>
+    <div class="slinks">${it.pod?`<button data-go="album">${ic('mic')} Show</button>`:`<button data-go="album">${ic('music')} Album</button>`}<button data-go="artist">${ic('user')} ${it.pod?'Publisher':'Artist'}</button></div>
+    <div class="sinfo">${inf?rows(inf):'<div class="srow"><span>Loading info...</span></div>'}</div></div>`;wire()};
+  const close=()=>{const s=w.querySelector('.ssin');if(!s){w.remove();return}s.style.transition='transform .3s cubic-bezier(.65,0,.35,1),opacity .3s';s.style.transform=MOB.matches?'translateY(100%)':'scale(.96)';s.style.opacity=MOB.matches?'1':'0';w.style.transition='background .3s';w.style.background='transparent';setTimeout(()=>w.remove(),300)};
+  const wire=()=>{w.querySelector('[data-x]').onclick=close;w.querySelector('[data-song]').onclick=()=>songPlay(it);
+    w.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>musicOpen(it,b.dataset.go));
+    w.querySelector('[data-fv]').onclick=()=>{it.fav=!it.fav;save();pMedia(k);draw(it.info)};
+    w.querySelector('[data-more]').onclick=()=>{const md=modal(`<h1>${esc(it.title)}</h1><div class="row"><button class="btn" data-e>${ic('quick')} Edit</button><button class="ghost" data-d>${ic('trash')} Delete</button></div>`);
+      md.querySelector('[data-e]').onclick=()=>{md.remove();w.remove();form(k,it)};
+      md.querySelector('[data-d]').onclick=()=>{if(confirm(`Delete ${it.title}?`)){S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);S.playlists.forEach(p=>p.songs=p.songs.filter(id=>id!==it.id));save();md.remove();w.remove();pMedia(k)}}};
+    // tarik ke bawah buat nutup (HP)
+    const s=w.querySelector('.ssin');let st=null;
+    s.addEventListener('touchstart',e=>{st=null;if(e.touches.length>1||s.scrollTop>2)return;st={y:e.touches[0].clientY,x:e.touches[0].clientX,on:false,dy:0}},{passive:true});
+    s.addEventListener('touchmove',e=>{if(!st)return;const dy=e.touches[0].clientY-st.y,dx=e.touches[0].clientX-st.x;if(!st.on){if(dy<0||Math.abs(dx)>Math.abs(dy)){st=null;return}if(dy<8)return;st.on=true}
+      if(e.cancelable)e.preventDefault();st.dy=dy;s.style.transition='none';s.style.transform=`translateY(${dy}px)`},{passive:false});
+    s.addEventListener('touchend',()=>{if(!st)return;const k2=st;st=null;if(!k2.on)return;if(k2.dy>110)return close();s.style.transition='transform .28s cubic-bezier(.65,0,.35,1)';s.style.transform=''})};
+  w.onclick=e=>{if(e.target===w)close()};const esck=e=>{if(e.key==='Escape'){close();removeEventListener('keydown',esck)}};addEventListener('keydown',esck);
+  document.body.append(w);draw(it.info&&it.info.v===1?it.info:null);
+  coverTint(src).then(c=>{w.__bg=tintBg(c);const s=w.querySelector('.ssin');if(s)s.style.background=w.__bg});
+  if(!(it.info&&it.info.v===1))songInfo(it).then(inf=>{if(w.isConnected&&inf){if(!src&&inf.art){src=inf.art;coverTint(src).then(c=>{w.__bg=tintBg(c);const s2=w.querySelector('.ssin');if(s2)s2.style.background=w.__bg})}const y=w.querySelector('.ssin')?.scrollTop||0;draw(inf);const s=w.querySelector('.ssin');if(s){s.style.animation='none';s.scrollTop=y}}});
+  return w}
 // tampilan detail ala streaming: banner trailer autoplay (mute) + info di bawahnya
 // animasi cover <-> banner pakai View Transitions (fallback: langsung ganti)
 function morph(from,update,to){
