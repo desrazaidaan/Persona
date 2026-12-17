@@ -9196,7 +9196,7 @@ function onbRender() {
      <label>PIN</label><input id="ob-pin" type="password" placeholder="At least 4 characters" autocomplete="new-password" data-lpignore data-1p-ignore>
      <input id="ob-pin2" type="password" placeholder="Repeat PIN" autocomplete="new-password" data-lpignore data-1p-ignore style="margin-top:10px">
      <div class="muted" style="margin-top:6px">The PIN can’t be recovered if you forget it.</div></div>
-     <div class="onbbot"><button class="btn onbbig" data-onb="me">Continue</button></div>`,
+     <div class="onbbot"><button class="btn onbbig onbgo" data-onb="me" aria-label="Continue"><span class="obt">Continue</span>${ic('right')}</button></div>`,
     `<div class="onbmid onbform"><h1>Connect</h1><p class="muted">Optional. You can do this later in Settings.</p>
      <h2>Cloud backup</h2><div class="muted">A GitHub token with the gist permission keeps an encrypted backup of your data.</div>
      <div class="row" style="margin-top:10px"><a class="btn" href="https://github.com/settings/tokens/new?scopes=gist&description=persona%20sync" target="_blank" rel="noopener">${ic('ext')} Create GitHub token</a></div>
@@ -9205,8 +9205,16 @@ function onbRender() {
      <h2>Movies & Series</h2><div class="muted">A free TMDB key adds titles, posters, ratings and trailers.</div>
      <div class="row" style="margin-top:10px"><a class="btn" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">${ic('ext')} Get TMDB API key</a></div>
      <label>TMDB API key</label><input id="ob-tmdb" type="password" autocomplete="off" data-lpignore data-1p-ignore placeholder="API key or read access token"></div>
-     <div class="onbbot"><button class="btn onbbig" data-onb="done">Finish</button><button class="btn onbbig onbskip" data-onb="skip">Skip</button></div>`
+     <div class="onbbot"><button class="btn onbbig onbgo" data-onb="done" aria-label="Finish"><span class="obt">Finish</span>${ic('right')}</button><button class="btn onbbig onbskip" data-onb="skip">Skip</button></div>`
   ];
+  // desktop: judul dan tombol back besar di kolom kiri, isian di kolom kanan
+  if (onbStep)
+    pages[onbStep] = pages[onbStep]
+      .replace(
+        /<div class="onbmid onbform"><h1>(.*?)<\/h1><p class="muted">(.*?)<\/p>/,
+        `<div class="onbmid onbform"><div class="onbl"><h1>$1</h1><p class="muted">$2</p><button class="onbbk2" data-onb="back" aria-label="Back">${ic('left')}</button></div><div class="onbr">`
+      )
+      .replace(/<\/div>\s*<div class="onbbot">/, '</div></div><div class="onbbot">');
   o.innerHTML = `<div class="onbin">${onbStep ? `<button class="onbback" data-onb="back" aria-label="Back">${ic('left')}</button>` : ''}${dots}${pages[onbStep]}</div>`;
   o.scrollTop = 0;
   o.querySelectorAll('[data-onb]').forEach(b => (b.onclick = () => onbAct(b.dataset.onb, b)));
@@ -9279,9 +9287,23 @@ async function onbAct(a, b) {
       pin = $('#ob-pin').value,
       pin2 = $('#ob-pin2').value;
     Object.assign(onbD, d);
-    if (!d.user || !d.name || !d.birth || !d.rel) return toast('Fill in username, name, birthday and religion');
-    if (pin.length < 4) return toast('PIN needs at least 4 characters');
-    if (pin !== pin2) return toast('The PINs don’t match');
+    // tunjuk kolom yang bermasalah: pesan spesifik, kolom ditandai dan difokuskan
+    const bad = (id, m) => {
+      const e = $('#' + id);
+      e.classList.add('obbad');
+      e.focus();
+      e.addEventListener('input', () => e.classList.remove('obbad'), { once: true });
+      e.addEventListener('change', () => e.classList.remove('obbad'), { once: true });
+      toast(m);
+    };
+    if (!d.user) return bad('ob-user', 'Fill in your username');
+    if (!d.name) return bad('ob-name', 'Fill in your name');
+    // Safari nampilin tanggal hari ini sebagai contoh kalau tanggal belum lengkap, jadi kelihatannya terisi padahal kosong
+    if (!d.birth) return bad('ob-birth', 'Set your full birthday: day, month and year');
+    if (d.birth > todayStr()) return bad('ob-birth', 'Birthday can’t be in the future');
+    if (!d.rel) return bad('ob-rel', 'Choose your religion');
+    if (pin.length < 4) return bad('ob-pin', 'PIN needs at least 4 characters');
+    if (pin !== pin2) return bad('ob-pin2', 'The PINs don’t match');
     if (!crypto.subtle) return toast('This browser doesn’t support encryption');
     b.disabled = true;
     S.me.user = d.user;

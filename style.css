@@ -2603,8 +2603,15 @@ a.btn {
   inset: 0;
   z-index: 200;
   background: var(--bg);
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
+  /* welcome dan setup ukurannya tetap: gak bisa di-scroll atau digeser ke mana pun */
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+#onb .onbin {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 body.onbon {
   overflow: hidden;
@@ -5128,4 +5135,119 @@ body.sidecol .wsbg {
 /* saat setup, pesan muncul di atas tombol Continue biar gak nutupin */
 #onb ~ .toast {
   bottom: 110px;
+}
+/* kolom setup yang belum benar */
+#onb .obbad {
+  border-color: #e5484d !important;
+  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.18) !important;
+}
+/* setup di desktop: judul + back besar di kiri, isian di kanan, tombol lanjut bulat besar di kanan bawah */
+.onbbk2,
+.onbgo .i {
+  display: none;
+}
+@media (min-width: 1001px) {
+  .onbin:has(.onbl) {
+    max-width: 1040px;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+  .onbin:has(.onbl) > .onbback {
+    display: none;
+  }
+  .onbform:has(.onbl) {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 440px);
+    gap: 64px;
+    align-items: start;
+  }
+  .onbl {
+    position: sticky;
+    top: 40px;
+  }
+  .onbl h1 {
+    font-size: clamp(56px, 6vw, 84px);
+    line-height: 0.95;
+  }
+  .onbl .muted {
+    max-width: 380px;
+  }
+  .onbr > label:first-child,
+  .onbr > h2:first-child {
+    margin-top: 0;
+  }
+  .onbbk2,
+  .onbgo {
+    width: 72px !important;
+    height: 72px !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .onbbk2 {
+    margin-top: 32px;
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+  }
+  .onbbk2:hover,
+  .onbgo:hover {
+    transform: scale(1.06);
+  }
+  .onbbk2 .i,
+  .onbgo .i {
+    display: block;
+    width: 30px;
+    height: 30px;
+  }
+  .onbgo .obt {
+    display: none;
+  }
+  .onbin:has(.onbl) .onbbot {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px;
+    background: none;
+  }
+  .onbin:has(.onbl) .onbskip {
+    width: auto;
+    padding: 0 28px;
+  }
+}
+/* layar pendek: rapatkan setup biar muat tanpa scroll */
+@media (max-height: 760px) {
+  #onb .onbmid {
+    padding: 14px 0;
+  }
+  #onb .onbform label {
+    margin-top: 8px;
+  }
+  #onb .onbform input,
+  #onb .onbform select {
+    height: 42px;
+  }
+  #onb .onbform h2 {
+    margin-top: 12px;
+  }
+  #onb .onbbig {
+    height: 48px;
+  }
+}
+@media (max-height: 700px) {
+  #onb .onbform h1 {
+    font-size: 34px;
+    margin-bottom: 4px;
+  }
+  #onb .onbform .row {
+    margin-top: 6px !important;
+  }
+  #onb .onbbot {
+    gap: 6px;
+    padding-top: 8px;
+  }
 }
