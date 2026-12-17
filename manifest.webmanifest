@@ -1,6 +1,6 @@
 {
-  "name": "persona",
-  "short_name": "persona",
+  "name": "Persona",
+  "short_name": "Persona",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

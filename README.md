@@ -1,4 +1,4 @@
-# persona
+# Persona
 
 An offline, all-in-one personal app that runs in your browser. Notes, media library, prayer times, finance and vehicle care in one place, with no account and no server.
 
@@ -48,7 +48,7 @@ Clearing your browser's site data deletes it, so keep it safe with one of these:
 
 ## Run it
 
-persona is a single `index.html` with no build step.
+Persona is a single `index.html` with no build step.
 
 ```bash
 python3 -m http.server 4173
@@ -67,7 +67,7 @@ Then open http://localhost:4173. Any static host works too (Vercel, Netlify, Git
 
 ## Updating fuel prices
 
-Edit `fuel-prices.json` with the latest official prices and push. persona picks up the new prices within a day.
+Edit `fuel-prices.json` with the latest official prices and push. Persona picks up the new prices within a day.
 
 ```json
 {
