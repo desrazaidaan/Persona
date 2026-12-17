@@ -114,7 +114,7 @@ aside,aside *{scrollbar-width:none!important}aside::-webkit-scrollbar,aside *::-
 .navfoot .sidetg{opacity:0;transition:opacity .2s,background .2s,border-color .2s}aside:hover .navfoot .sidetg,.navfoot .sidetg:focus-visible{opacity:1}
 @media(hover:none){.navfoot .sidetg{opacity:1}}
 aside{transition:width .22s ease,padding .22s ease;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
-.sideopen{position:fixed;top:30px;left:18px;z-index:4;display:none}
+.sideopen{position:fixed;top:30px;left:18px;z-index:4;display:none}body.sideinl-on .sideopen{display:none!important}.sideinl{width:34px;height:34px;background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.sideinl:hover{opacity:.85}.sideinl .i,.sideinl svg{width:16px!important;height:16px!important}
 body.sidecol aside{width:0;padding-left:0;padding-right:0;border-right-width:0}
 body.sidecol aside>*{opacity:0;pointer-events:none}
 body.sidecol .sideopen{display:inline-flex}
@@ -800,6 +800,11 @@ $('#nav').addEventListener('drop',e=>{e.preventDefault();const to=e.target.close
 document.querySelector('aside').addEventListener('click',e=>{const n=e.target.closest('.nav');if(n)go(n.dataset.id==='motor'?'fuel':n.dataset.id)});
 function go(p){if(S.page==='settings'&&p!=='settings')privLock();wbgOff();if(p===S.page&&M.__wclose&&M.querySelector('.wpage'))return M.__wclose();if(S.page==='quick'&&p!=='quick')qDraft=null;if(p!==S.page&&(p==='movies'||p==='series'||p==='books'))delete tab[p];S.page=p;{const g=grpOf(p);if(g)lastIn[g]=p}save();renderNav();render();M.scrollTop=0;scrollTo(0,0)}
 function toggleSide(){S.sideCol=!S.sideCol;save();applySide()}
+// desktop: pas sidebar ketutup, tombol buka sidebar pindah ke kiri tombol search halaman
+{const place=()=>{const old=M.querySelector('.sideinl');const sb=M.querySelector('#sbtn');const want=document.body.classList.contains('sidecol')&&!MOB.matches&&sb;
+  document.body.classList.toggle('sideinl-on',!!want);if(!want){old?.remove();return}if(old&&old.nextElementSibling===sb)return;old?.remove();
+  const b=document.querySelector('.sideopen').cloneNode(true);b.classList.remove('sideopen');b.classList.add('sideinl');b.onclick=()=>toggleSide();sb.before(b)};
+  setTimeout(()=>{new MutationObserver(()=>place()).observe(M,{childList:true,subtree:false});new MutationObserver(()=>place()).observe(document.body,{attributes:true,attributeFilter:['class']});MOB.addEventListener('change',place);place()},0)}
 // HP: geser dari tepi kiri ke tengah layar = back (kayak app iPhone)
 {let sx=0,sy=0,on=false,dx=0;const bk=()=>MOB.matches&&!document.body.classList.contains('msrch')&&M.querySelector('.h1row>.back');
   document.addEventListener('touchstart',e=>{const t=e.touches[0];on=e.touches.length===1&&t.clientX<28&&!!bk();if(on){sx=t.clientX;sy=t.clientY;dx=0}},{passive:true});
@@ -1841,6 +1846,16 @@ function watchDetail(k,it){
   {const c=getComputedStyle(M);m.style.margin=`-${c.paddingTop} -${c.paddingRight} 0 -${c.paddingLeft}`;m.style.setProperty('--px',c.paddingLeft)}
   const close=()=>{if(m.__closing)return;m.__closing=1;removeEventListener('keydown',ek);m.removeEventListener('wheel',wh);wbgOff();morph(M.querySelector('.wbanner'),()=>pMedia(k),()=>M.querySelector(`.mi[data-id="${it.id}"] .cover`))};const ek=e=>{if(e.key==='Escape'&&M.contains(m))close()};addEventListener('keydown',ek);
   m.querySelector('[data-x]').onclick=close;M.__wclose=close;
+  // HP: tarik dari atas ke bawah buat nutup detail (kayak sheet iOS)
+  {let st=null;const ease='cubic-bezier(.65,0,.35,1)';
+    m.addEventListener('touchstart',e=>{st=null;if(!MOB.matches||e.touches.length>1||scrollY>2||e.target.closest('input,textarea,iframe,.wside'))return;const t=e.touches[0];st={x:t.clientX,y:t.clientY,on:false,dy:0}},{passive:true});
+    m.addEventListener('touchmove',e=>{if(!st)return;const t=e.touches[0],dx=t.clientX-st.x,dy=t.clientY-st.y;
+      if(!st.on){if(dy<0||Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){st=null;return}if(dy<8)return;st.on=true}
+      if(e.cancelable)e.preventDefault();st.dy=dy;const s=Math.max(.9,1-dy/3000);m.style.transition='none';m.style.transformOrigin='50% 0';m.style.transform=`translateY(${dy*.85}px) scale(${s})`;m.style.borderRadius=Math.min(28,dy/4)+'px';m.style.overflow='hidden'},{passive:false});
+    const end=()=>{if(!st)return;const k=st;st=null;if(!k.on)return;
+      if(k.dy>110){close();return}
+      m.style.transition=`transform .28s ${ease},border-radius .28s ${ease}`;m.style.transform='';m.style.borderRadius='';setTimeout(()=>{m.style.transition='';m.style.overflow=''},300)};
+    m.addEventListener('touchend',end);m.addEventListener('touchcancel',end)}
   // scroll (desktop) = tutup, sama kayak tombol X
   const t0=Date.now();let acc=0;const wh=e=>{if(innerWidth<=760)return;e.preventDefault();if(Date.now()-t0<700)return;acc+=Math.abs(e.deltaY)+Math.abs(e.deltaX);if(acc>60)close()};
   m.addEventListener('wheel',wh,{passive:false});
