@@ -840,9 +840,11 @@ function toggleSide(){S.sideCol=!S.sideCol;save();applySide()}
   const paint=x=>{top.style.transform=`translateX(${x}px)`;const p=x/W();M.style.transform=`translateX(${(-.3*(1-p))*100}%)`;M.style.filter=`brightness(${.85+.15*p})`};
   const start=()=>{const b=bk();if(!b)return false;
     snap={page:S.page,hubG,curNote,curPl,prevCur,dzCur,noteTab,plEdit,tab:JSON.parse(JSON.stringify(tab)),y:scrollY,my:M.scrollTop};
-    const r=M.getBoundingClientRect();top=M.cloneNode(true);top.setAttribute('aria-hidden','true');top.className=M.className+' navold';
+    const r=M.getBoundingClientRect(),ref0=M.firstElementChild,rt0=ref0&&ref0.getBoundingClientRect().top;
+    // elemen ASLI dipindah ke lapisan atas (bukan disalin). Di iPhone, kalau elemen yang lagi disentuh dibuang dari halaman, sisa gerakan jari gak nyampe lagi dan layar nyangkut
+    top=M.cloneNode(false);top.removeAttribute('id');top.id='main';top.setAttribute('aria-hidden','true');top.className=M.className+' navold';top.append(...M.childNodes);top.scrollTop=0;
     Object.assign(top.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',margin:0,pointerEvents:'none',zIndex:4,background:'var(--bg)',minHeight:(W()&&innerHeight-r.top)+'px',boxShadow:'-8px 0 24px rgba(0,0,0,.18)'});
-    document.body.append(top);const ref=M.firstElementChild,c=top.firstElementChild;if(c&&ref)top.style.top=(parseFloat(top.style.top)+ref.getBoundingClientRect().top-c.getBoundingClientRect().top)+'px';
+    document.body.append(top);const c=top.firstElementChild;if(c&&ref0)top.style.top=(parseFloat(top.style.top)+rt0-c.getBoundingClientRect().top)+'px';
     window.__instant=true;b.click();window.__instant=false;M.style.transition='none';M.style.willChange='transform';return true};
   const clean=()=>{M.style.transform='';M.style.filter='';M.style.transition='';M.style.willChange='';top?.remove();top=null};
   document.addEventListener('touchstart',e=>{const t=e.touches[0];on=e.touches.length===1&&t.clientX<28&&!!bk();live=false;if(on){sx=t.clientX;sy=t.clientY;dx=0}},{passive:true});
