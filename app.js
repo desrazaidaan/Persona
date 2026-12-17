@@ -10159,25 +10159,30 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
     const t = Math.min(1, Math.max(0, (r - 170) / 110));
     return t * t * (3 - 2 * t);
   };
-  const paint = (band, q) => {
+  const mark = star.querySelector('.mark'),
+    eio = k => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
+  // rot = sudut putar clover (derajat); sambil pindah, clover juga muter dan membesar (q sudah ease-in-out)
+  const paint = (band, q, rot = q * 360) => {
     const on = band > 0.3 || q > 0.001;
     movers().forEach(c => (c.style.transform = on ? `translateY(${band + m.dh * q}px)` : ''));
-    star.style.transform = on ? `translate(${m.sx * q}px, ${m.sy * q + band}px)` : '';
+    star.style.transform = on ? `translate(${m.sx * q}px, ${m.sy * q + band}px) scale(${1 + 0.4 * q})` : '';
+    mark.style.transform = on && rot % 360 ? `rotate(${rot}deg)` : '';
     brand.style.transform = on ? `translate(${m.bx * q}px, ${m.by * q + band}px)` : '';
   };
   const apply = r => {
     shown = r;
     paint(16 * (1 - Math.exp(-r / 60)), prog(r));
   };
-  const animate = (from, to, done) => {
+  const animate = (from, to, done, D = 420) => {
     const t0 = performance.now();
     cancelAnimationFrame(raf);
     const step = now => {
-      const k = Math.min(1, (now - t0) / 420),
-        e = 1 - (1 - k) ** 3;
+      const k = Math.min(1, (now - t0) / D),
+        e = eio(k);
       const band = from.band + (to.band - from.band) * e,
-        q = from.q + (to.q - from.q) * e;
-      paint(band, q);
+        q = from.q + (to.q - from.q) * e,
+        rot = from.rot == null ? undefined : from.rot + (to.rot - from.rot) * e;
+      paint(band, q, rot);
       if (k < 1) raf = requestAnimationFrame(step);
       else done?.();
     };
@@ -10193,18 +10198,22 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
     if (q >= 0.98) {
       // lewat ambang: clover tetap di atas sambil muter, lalu balik ke samping dan app di-refresh
       refreshing = true;
-      paint(band, 1);
-      const spin = star.querySelector('.mark').animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(720deg)' }], {
-        duration: 1100,
-        easing: 'cubic-bezier(.45,0,.55,1)'
-      });
-      const back = () =>
-        animate({ band, q: 1 }, { band: 0, q: 0 }, () => {
-          save();
-          location.reload();
-        });
-      spin.finished.then(back, back);
-      setTimeout(() => spin.playState !== 'finished' && spin.finish(), 1600);
+      // muter 2 putaran di atas (ease-in-out), lalu turun ke tempat semula sambil terus muter satu putaran dan mengecil
+      animate(
+        { band, q: 1, rot: 360 },
+        { band: 0, q: 1, rot: 1080 },
+        () =>
+          animate(
+            { band: 0, q: 1, rot: 1080 },
+            { band: 0, q: 0, rot: 1440 },
+            () => {
+              save();
+              location.reload();
+            },
+            700
+          ),
+        1100
+      );
     } else animate({ band, q }, { band: 0, q: 0 });
   };
   let refreshing = false;
