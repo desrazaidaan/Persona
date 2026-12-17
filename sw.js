@@ -2,8 +2,8 @@
 // Halaman app: selalu cek versi terbaru ke server kalau online (no-cache), pakai cache kalau offline.
 // Font: pakai cache dulu, update di belakang.
 // Lainnya (trailer YouTube, dll): gak disentuh, tetap butuh internet.
-const CACHE = 'diary-v6';
-const APP = ['./', './index.html', './style.css?v=6', './app.js?v=6', './manifest.webmanifest', './icon.svg', './icon-light.svg', './icon-dark.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png'];
+const CACHE = 'diary-v7';
+const APP = ['./', './index.html', './style.css?v=7', './app.js?v=7', './manifest.webmanifest', './icon.svg', './icon-light.svg', './icon-dark.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(APP)).then(() => self.skipWaiting()));

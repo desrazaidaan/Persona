@@ -4614,17 +4614,19 @@ body.sidecol .wsbg {
   object-fit: cover;
   display: block;
 }
-.shead {
+.ssin .shead {
   display: flex;
   align-items: center;
   gap: 6px;
   margin: 26px 0 18px;
+  position: static;
+  padding: 0;
 }
 .stt {
   flex: 1;
   min-width: 0;
 }
-.shead h2 {
+.ssin .shead h2 {
   margin: 0;
   font:
     600 22px/1.2 -apple-system,
