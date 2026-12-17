@@ -9208,18 +9208,30 @@ function onbRender() {
      <div class="onbbot"><button class="btn onbbig onbgo" data-onb="done" aria-label="Finish"><span class="obt">Finish</span>${ic('right')}</button><button class="btn onbbig onbskip" data-onb="skip">Skip</button></div>`
   ];
   // desktop: judul dan tombol back besar di kolom kiri, isian di kolom kanan
+  // tombol Continue/Finish (dan Skip) ikut ditaruh di sebelah kanan tombol back (khusus desktop)
+  const navBtns = onbStep ? (pages[onbStep].match(/<div class="onbbot">([\s\S]*?)<\/div>\s*$/) || [])[1] || '' : '';
   if (onbStep)
     pages[onbStep] = pages[onbStep]
       .replace(
         /<div class="onbmid onbform"><h1>(.*?)<\/h1><p class="muted">(.*?)<\/p>/,
-        `<div class="onbmid onbform"><div class="onbl"><h1>$1</h1><p class="muted">$2</p><button class="onbbk2" data-onb="back" aria-label="Back">${ic('left')}</button></div><div class="onbr">`
+        `<div class="onbmid onbform"><div class="onbl"><h1>$1</h1><p class="muted">$2</p><div class="onbnav"><button class="onbbk2" data-onb="back" aria-label="Back">${ic('left')}</button>${navBtns}</div>${dots.replace('onbdots', 'onbdots onbdots2')}</div><div class="onbr">`
       )
       .replace(/<\/div>\s*<div class="onbbot">/, '</div></div><div class="onbbot">');
   o.innerHTML = `<div class="onbin">${onbStep ? `<button class="onbback" data-onb="back" aria-label="Back">${ic('left')}</button>` : ''}${dots}${pages[onbStep]}</div>`;
   o.scrollTop = 0;
   o.querySelectorAll('[data-onb]').forEach(b => (b.onclick = () => onbAct(b.dataset.onb, b)));
   if (onbStep === 0) onbIntro(o);
+  onbDotsAlign();
 }
+// desktop: titik langkah sejajar tengah kotak isian paling bawah
+function onbDotsAlign() {
+  const d = document.querySelector('#onb .onbdots2'),
+    box = [...document.querySelectorAll('#onb .onbr input, #onb .onbr select')].pop();
+  if (!d || !box || !d.offsetParent) return;
+  // blok kiri sekarang di tengah vertikal, titik ikut alur di bawah tombol (tidak perlu digeser)
+  d.style.top = '';
+}
+addEventListener('resize', () => onbDotsAlign());
 // intro Welcome (sekali per buka app): logo muter pelan-kenceng-pelan di tengah layar, mengecil ke tempatnya,
 // "Welcome to" fade in lalu fade out, "Persona" fade in, 2 detik kemudian deskripsi dan tombol fade in
 let onbIntroDone = false;

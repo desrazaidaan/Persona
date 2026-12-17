@@ -5251,3 +5251,62 @@ body.sidecol .wsbg {
     padding-top: 8px;
   }
 }
+/* desktop: titik langkah di kolom kiri, sejajar bawah isian terakhir */
+.onbdots2 {
+  display: none;
+}
+@media (min-width: 1001px) {
+  .onbin:has(.onbl) > .onbdots {
+    display: none;
+  }
+  .onbl {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: static;
+  }
+  .onbdots2 {
+    display: flex;
+  }
+}
+.onbnav {
+  display: contents;
+}
+.onbnav > :not(.onbbk2) {
+  display: none !important;
+}
+@media (min-width: 1001px) {
+  .onbnav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 32px;
+  }
+  .onbnav > :not(.onbbk2) {
+    display: inline-flex !important;
+  }
+  .onbnav .onbbk2 {
+    margin-top: 0;
+  }
+  .onbnav .onbskip {
+    width: auto !important;
+    max-width: none;
+    padding: 0 28px !important;
+    order: 3;
+  }
+  .onbin:has(.onbl) > .onbbot {
+    display: none;
+  }
+}
+/* desktop: blok kiri (judul, back, lanjut) di tengah vertikal; titik langkah melayang sejajar kotak terakhir */
+@media (min-width: 1001px) {
+  .onbform:has(.onbl) {
+    align-items: center;
+  }
+  .onbl {
+    position: relative;
+  }
+  .onbdots2 {
+    margin-top: 28px;
+  }
+}
