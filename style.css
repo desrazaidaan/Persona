@@ -3289,7 +3289,8 @@ label {
   padding: 11px 20px;
   border-radius: 999px;
   font: 600 13px var(--f);
-  z-index: 20;
+  /* di atas semua lapisan (setup, sheet, modal) biar pesan error selalu keliatan */
+  z-index: 10000;
 }
 #tabbar,
 .back,
@@ -5123,4 +5124,8 @@ body.sidecol .wsbg {
 }
 .fbk .ghost {
   align-self: flex-start;
+}
+/* saat setup, pesan muncul di atas tombol Continue biar gak nutupin */
+#onb ~ .toast {
+  bottom: 110px;
 }
